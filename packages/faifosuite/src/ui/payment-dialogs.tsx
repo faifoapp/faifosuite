@@ -288,6 +288,7 @@ export const PaymentProofSection = (props: {
         )}
         <input
           type="file"
+          autocomplete="off"
           data-sale-pay-proof-file=""
           accept="image/png,image/jpeg,image/webp,application/pdf"
           hidden
@@ -363,6 +364,7 @@ export const PaymentSourceList = (props: {
         <label class="sale-pay-source">
           <input
             type="checkbox"
+            autocomplete="off"
             value={src.id}
             checked={src.checked}
             disabled={props.disabled === true}

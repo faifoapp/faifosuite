@@ -1333,10 +1333,12 @@ test('product page: a fact each variant holds points at the variants card, so th
   const section = rail.slice(rail.indexOf('ws.missing'))
   assert.equal([...section.matchAll(/data-ui="action"[^>]*data-size="compact"/g)].length, 3)
   const page = render(templateModalDefinition.body!(contextOf(withVariants)))
+  assert.equal([...page.matchAll(/\bid="product-record-variants"/g)].length, 1)
   assert.match(
     page,
-    /data-ui="surface"[^>]*id="product-record-variants"|id="product-record-variants"[^>]*data-ui="surface"/,
+    /<section\b[^>]*\bid="product-record-variants"[^>]*aria-labelledby="product-record-variants-title"/,
   )
+  assert.match(page, /<h2\b[^>]*\bid="product-record-variants-title"[^>]*>.*?p27\.title/s)
   // Without the right to change variants there is nowhere to send the reader: plain words.
   const reader = render(
     templateModalDefinition.pageAside!(
