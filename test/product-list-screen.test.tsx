@@ -154,7 +154,7 @@ test('product list: the frame keeps one title, the create action and contributed
   assert.match(page.slice(page.indexOf('data-ui="list-page-footer"')), /data-product-list-footer="true"/)
   assert.doesNotMatch(
     body,
-    /data-ui="ft-row" data-row="(?!loading-)/,
+    /data-ui="ft-row"(?: class="[^"]*")? data-row="(?!loading-)/,
     'the server renders placeholders, no rows',
   )
   assert.doesNotMatch(page, /data-key="\{/, 'the islands are keyed by their read and URL, not by every prop')
@@ -442,7 +442,7 @@ const harness = (t: TestContext, start = '/admin/product/templates', previousPag
 
 const settled = () => new Promise<void>((resolve) => setImmediate(resolve))
 const shownRows = (markup: string) =>
-  [...markup.matchAll(/data-ui="ft-row" data-row="([^"]+)"/g)].map((match) => match[1])
+  [...markup.matchAll(/data-ui="ft-row"(?: class="[^"]*")? data-row="([^"]+)"/g)].map((match) => match[1])
 
 test('product list: a fragment keeps the requested list URL while the previous record is still in location', async (t) => {
   const href = '/admin/product/templates?lang=en'
@@ -665,7 +665,7 @@ test('product list island: a failed, offline or refused read says so and keeps w
   await settled()
   assert.match(
     list.html(),
-    /data-ui="empty" data-visual="locked"[\s\S]*?Bạn không có quyền xem danh sách sản phẩm/,
+    /data-ui="empty"(?: class="[^"]*")? data-visual="locked"[\s\S]*?Bạn không có quyền xem danh sách sản phẩm/,
   )
   assert.deepEqual(shownRows(list.html()), [], 'a refused reader is shown no rows')
 })
@@ -674,20 +674,28 @@ test('product list island: a card keeps its picture beside the name, with the pr
   const list = harness(t, '/admin/product/templates?view=kanban')
   await settled()
   const markup = list.html().replace(/<!--[\s\S]*?-->/g, '')
-  assert.match(markup, /data-ui="card-grid" data-minimum="wide"/, 'the column count follows the width')
+  assert.match(
+    markup,
+    /data-ui="card-grid"(?: class="[^"]*")? data-minimum="wide"/,
+    'the column count follows the width',
+  )
   const cards = [...markup.matchAll(/<article data-ui="content-card"([^>]*)>([\s\S]*?)<\/article>/g)]
   assert.equal(cards.length, 2)
   const [attributes, alpha] = [cards[0]![1]!, cards[0]![2]!]
   assert.match(attributes, /data-media="start"/)
-  assert.match(alpha, /^<div data-ui="card-media"><span data-ui="thumbnail"/, 'the picture leads the card')
   assert.match(
     alpha,
-    /<div data-ui="card-content"><header data-ui="card-head">[\s\S]*?Alpha[\s\S]*?<p data-ui="card-summary">A-1<\/p>/,
+    /^<div data-ui="card-media"(?: class="[^"]*")?><span data-ui="thumbnail"/,
+    'the picture leads the card',
+  )
+  assert.match(
+    alpha,
+    /<div data-ui="card-content"(?: class="[^"]*")?><header data-ui="card-head"(?: class="[^"]*")?>[\s\S]*?Alpha[\s\S]*?<p data-ui="card-summary"(?: class="[^"]*")?>A-1<\/p>/,
   )
   assert.ok(alpha.includes(labels['card.available'].replace('{count}', '3')))
   assert.match(
     alpha,
-    /<div data-ui="card-meta"><div data-ui="inline"[^>]*data-align="between"[^>]*>[\s\S]*?data-variant="headingLg"[^>]*>100\s₫<\/span>[\s\S]*?data-ui="badge"[\s\S]*?Đang bán/,
+    /<div data-ui="card-meta"(?: class="[^"]*")?><div data-ui="inline"[^>]*data-align="between"[^>]*>[\s\S]*?data-variant="headingLg"[^>]*>100\s₫<\/span>[\s\S]*?data-ui="badge"[\s\S]*?Đang bán/,
     'the price leads the last row and the status closes it',
   )
 })

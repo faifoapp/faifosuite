@@ -85,7 +85,7 @@ test('flow project issues: URL-owned create modal preserves list state, validati
   const createHtml = await create.text()
   assert.equal(create.status, 200)
   assert.match(createHtml, /data-ui="list-page"/)
-  assert.match(createHtml, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(createHtml, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(createHtml, /id="flow-issue-create-form"/)
   assert.match(
     createHtml,
@@ -117,7 +117,7 @@ test('flow project issues: URL-owned create modal preserves list state, validati
   assert.match(invalidLocation, /columnId=missing/)
   assert.match(invalidLocation, /priority=high/)
   const invalidHtml = await (await app.client.get(invalidLocation)).text()
-  assert.match(invalidHtml, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(invalidHtml, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(invalidHtml, /name="title"[^>]*value="Rejected draft"/)
   assert.match(invalidHtml, /<option value="missing" selected="true">/)
   assert.match(invalidHtml, /<option value="high" selected="true">/)
@@ -261,7 +261,7 @@ test('flow project issues route: a filter that stopped short reaches the screen 
   const warned = await (
     await app.client.get(`/admin/flow/projects/platform/issues?${filtered.toString()}`)
   ).text()
-  assert.match(warned, /data-ui="notice" data-tone="warning"/)
+  assert.match(warned, /data-ui="notice"(?: class="[^"]*")? data-tone="warning"/)
   assert.match(warned, /This result is incomplete/)
 
   // The same screen without the field rule says nothing, so the warning is

@@ -76,7 +76,7 @@ test('flow page detail: FormPage preserves Live Doc, versioned title save, trail
   const html = renderToString(pageDetailScreen(translate, {}, baseOptions))
   const textContent = html.replace(/<!--k\[?-->/g, '')
 
-  assert.match(html, /data-ui="form-page" data-scope="flow-page-detail-form-page"/)
+  assert.match(html, /data-ui="form-page"(?: class="[^"]*")? data-scope="flow-page-detail-form-page"/)
   assert.doesNotMatch(withoutGlobalSearchDialog(html), /data-ui="record-workspace"|data-ui="modal-layer"/)
   assert.match(textContent, /data-ui="form-page-title"[^>]*>Local setup/)
   assert.match(textContent, /data-ui="form-page-meta"[\s\S]*?Internal platform/)
@@ -119,7 +119,7 @@ test('flow page detail: rejected child creation stays in its URL-owned modal', (
   )
 
   assert.match(html, /data-ui="form-page"/)
-  assert.match(html, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(html, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(html, /id="flow-page-addChild-form"/)
   assert.match(html, /action="\/admin\/flow\/pages\/setup\?lang=en&amp;dialog=addChild"/)
   assert.match(html, /name="action" value="addChild"/)
@@ -127,7 +127,7 @@ test('flow page detail: rejected child creation stays in its URL-owned modal', (
   assert.match(html, /name="idempotencyKey" value="page-detail-once"/)
   assert.match(html, /name="title"[^>]*value="Rejected draft"/)
   assert.match(html, /Child could not be created/)
-  assert.match(html, /data-ui="modal-close" href="\/admin\/flow\/pages\/setup\?lang=en"/)
+  assert.match(html, /data-ui="modal-close"(?: class="[^"]*")? href="\/admin\/flow\/pages\/setup\?lang=en"/)
 })
 
 test('flow page detail: rejected move retains its parent choice without changing the Live Doc', () => {

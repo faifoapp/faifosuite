@@ -261,7 +261,7 @@ test('partner-e2e: directory, defaults, roles and accounting bridge cross real H
   const accountingForm = await (
     await e2e.client.get('/admin/partner/partners/customer/accounting?lang=vi')
   ).text()
-  assert.match(accountingForm, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(accountingForm, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(accountingForm, /id="partner-accounting-terms-form"/)
   assert.match(accountingForm, /data-ui="form-actions"[\s\S]*?type="submit"/)
   assert.match(accountingForm, /action="\/admin\/partner\/partners\/customer\/accounting\?lang=vi"/)

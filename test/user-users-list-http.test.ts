@@ -90,7 +90,7 @@ test('the create action opens a person in the record modal, while a row opens th
     /href="\/admin\/users\?q=user&amp;archived=1&amp;page=2&amp;lang=en&amp;record=user\.user%3Anew"/,
   )
   // The closed host is what opens that link once the page hydrates.
-  assert.match(page, /data-ui="record-modal-host" data-record-kind="user\.user"/)
+  assert.match(page, /data-ui="record-modal-host"(?: class="[^"]*")? data-record-kind="user\.user"/)
   // A row is the other way in: the island opens the person's own page, whose way back is the list.
   const props = page.match(/data-island="backend\.row-list"[^>]*data-props="([^"]*)"/)?.[1] ?? ''
   const open = JSON.parse(props.replaceAll('&quot;', '"').replaceAll('&amp;', '&')).open

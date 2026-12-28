@@ -78,7 +78,7 @@ test('account defaults HTTP keeps relations, locale, CSRF, rejected values and s
   )
   const rejectedHtml = await rejected.text()
   assert.equal(rejected.status, 200)
-  assert.match(rejectedHtml, /data-ui="form-errors" role="alert"/)
+  assert.match(rejectedHtml, /data-ui="form-errors"(?: class="[^"]*")? role="alert"/)
   assert.match(rejectedHtml, /&quot;value&quot;:&quot;missing-account&quot;/)
   assert.match(rejectedHtml, /&quot;value&quot;:&quot;also-missing&quot;/)
 
@@ -246,7 +246,7 @@ for (const { name, included, inferred, sentence } of [
       // The message sits under the field itself, which is marked invalid.
       assert.match(
         refusedHtml,
-        /<small data-ui="form-error" id="[^"]*-taxPriceMode-error">(?:<!--[^>]*-->)*Chọn cách nhập giá của công ty trước khi lưu\./,
+        /<small data-ui="form-error"(?: class="[^"]*")? id="[^"]*-taxPriceMode-error">(?:<!--[^>]*-->)*Chọn cách nhập giá của công ty trước khi lưu\./,
       )
       assert.equal(selected(refusedHtml), '')
       assert.deepEqual(await held(app), before)

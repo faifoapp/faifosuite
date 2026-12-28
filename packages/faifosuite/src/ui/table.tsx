@@ -114,17 +114,18 @@ const columnMenu = <R,>(_: Translator, table: DataTable<R>): TemplateResult => {
   const optional = table.columns.filter((column) => column.optional)
   const shown = new Set(table.shown ?? [])
   return (
-    <details data-ui="col-config">
-      <summary data-ui="col-config-open" aria-label={_('backend.table.columns')}>
+    <details data-ui="col-config" class="ks-col-config">
+      <summary data-ui="col-config-open" class="ks-col-config-open" aria-label={_('backend.table.columns')}>
         {icon('sliders-horizontal')}
       </summary>
-      <div data-ui="col-config-menu">
+      <div data-ui="col-config-menu" class="ks-col-config-menu">
         {each(
           optional,
           (column) => column.key,
           (column) => (
             <a
               data-ui="col-toggle"
+              class="ks-col-toggle"
               data-on={String(shown.has(column.key))}
               href={table.colsHref!(
                 shown.has(column.key)
@@ -132,7 +133,7 @@ const columnMenu = <R,>(_: Translator, table: DataTable<R>): TemplateResult => {
                   : [...shown, column.key],
               )}
             >
-              <span data-ui="col-toggle-mark" aria-hidden="true">
+              <span data-ui="col-toggle-mark" class="ks-col-toggle-mark" aria-hidden="true">
                 {shown.has(column.key) ? icon('check') : null}
               </span>
               {column.label}
@@ -195,6 +196,7 @@ export const dataTable = <R,>(_: Translator, table: DataTable<R>): TemplateResul
   return (
     <div
       data-ui="table-scroll"
+      class="fd-table-scroll"
       // The design system's data-table rules are all scoped to this pattern, so
       // without it the application table drew none of them: the row link kept the
       // browser's default underline because nothing set `text-decoration`.
@@ -202,14 +204,19 @@ export const dataTable = <R,>(_: Translator, table: DataTable<R>): TemplateResul
       data-gutter={table.gutter ?? null}
       data-responsive={table.responsive ?? 'scroll'}
     >
-      <table data-ui="table">
-        {!!table.caption && <caption data-ui="table-caption">{table.caption}</caption>}
+      <table data-ui="table" class="fd-table">
+        {!!table.caption && (
+          <caption data-ui="table-caption" class="fd-table-caption">
+            {table.caption}
+          </caption>
+        )}
         <thead>
           <tr>
             {!!table.selection && (
-              <th data-ui="select-col">
+              <th data-ui="select-col" class="fd-select-col">
                 <input
                   data-ui="select-all"
+                  class="fd-select-all"
                   type="checkbox"
                   autocomplete="off"
                   aria-label={_('backend.table.selectAll')}
@@ -222,6 +229,7 @@ export const dataTable = <R,>(_: Translator, table: DataTable<R>): TemplateResul
               (column) => (
                 <th
                   data-ui="col"
+                  class="fd-col"
                   data-col={column.key}
                   data-align={column.align ?? 'start'}
                   data-kind={column.kind ?? 'text'}
@@ -231,13 +239,14 @@ export const dataTable = <R,>(_: Translator, table: DataTable<R>): TemplateResul
                   {column.sort ? (
                     <a
                       data-ui="sort-link"
+                      class="fd-sort-link"
                       href={column.sort.href}
                       aria-label={column.sort.label}
                       aria-current={column.sort.direction ? 'true' : null}
                     >
                       {column.label}
                       {!!column.sort.direction && (
-                        <span data-ui="sort-icon">
+                        <span data-ui="sort-icon" class="fd-sort-icon">
                           {icon(column.sort.direction === 'asc' ? 'arrow-up' : 'arrow-down')}
                         </span>
                       )}
@@ -248,7 +257,11 @@ export const dataTable = <R,>(_: Translator, table: DataTable<R>): TemplateResul
                 </th>
               ),
             )}
-            {configurable && <th data-ui="col-actions">{columnMenu(_, table)}</th>}
+            {configurable && (
+              <th data-ui="col-actions" class="ks-col-actions">
+                {columnMenu(_, table)}
+              </th>
+            )}
           </tr>
         </thead>
         <tbody>
@@ -272,14 +285,16 @@ const rowViews = <R,>(
     {each(rows, table.id, (row) => (
       <tr
         data-ui="row"
+        class="fd-row"
         data-row={table.id(row)}
         data-row-href={table.rowHref ? table.rowHref(row) : null}
         tabindex={table.rowHref && table.rowLink === false ? 0 : null}
       >
         {!!table.selection && (
-          <td data-ui="select-cell">
+          <td data-ui="select-cell" class="fd-select-cell">
             <input
               data-ui="row-select"
+              class="fd-row-select"
               type="checkbox"
               name={`${table.selection.field ?? 'selected'}.${table.id(row)}`}
               autocomplete="off"
@@ -295,6 +310,7 @@ const rowViews = <R,>(
           (column) => (
             <td
               data-ui="cell"
+              class="fd-cell"
               data-col={column.key}
               data-align={column.align ?? 'start'}
               data-kind={column.kind ?? 'text'}
@@ -302,7 +318,7 @@ const rowViews = <R,>(
               data-label={table.responsive === 'stack' ? column.label : null}
             >
               {table.rowHref && table.rowLink !== false && column === columns[0] ? (
-                <a data-ui="row-link" href={table.rowHref(row)}>
+                <a data-ui="row-link" class="fd-row-link" href={table.rowHref(row)}>
                   {column.cell(row)}
                 </a>
               ) : (
@@ -311,7 +327,7 @@ const rowViews = <R,>(
             </td>
           ),
         )}
-        {configurable && <td data-ui="cell-actions" />}
+        {configurable && <td data-ui="cell-actions" class="ks-cell-actions" />}
       </tr>
     ))}
   </>
@@ -330,20 +346,31 @@ const groupRows = <R,>(
         (group) => group.id,
         (group) => (
           <>
-            <tr data-ui="group-row" data-depth={String(group.depth)}>
+            <tr data-ui="group-row" class="fd-group-row" data-depth={String(group.depth)}>
               <td colspan={String(columns.length + (configurable ? 1 : 0) + (table.selection ? 1 : 0))}>
-                <a data-ui="group-link" href={group.href} aria-expanded={String(group.open)}>
-                  <span data-ui="group-indent" style={`--group-depth:${group.depth}`} />
+                <a
+                  data-ui="group-link"
+                  class="fd-group-link"
+                  href={group.href}
+                  aria-expanded={String(group.open)}
+                >
+                  <span
+                    data-ui="group-indent"
+                    class="fd-group-indent"
+                    style={`--group-depth:${group.depth}`}
+                  />
                   {icon(group.open ? 'chevron-down' : 'chevron-right')}
                   <span>{group.label}</span>
-                  <span data-ui="group-count">{String(group.count)}</span>
+                  <span data-ui="group-count" class="fd-group-count">
+                    {String(group.count)}
+                  </span>
                 </a>
               </td>
             </tr>
             {group.open && !!group.children?.length && visit(group.children)}
             {group.open && !!group.rows?.length && rowViews(_, group.rows, table, columns, configurable)}
             {group.open && group.pager && (
-              <tr data-ui="group-pager">
+              <tr data-ui="group-pager" class="fd-group-pager">
                 <td colspan={String(columns.length + (configurable ? 1 : 0) + (table.selection ? 1 : 0))}>
                   <span>{group.pager.label}</span>
                   {group.pager.prev ? (

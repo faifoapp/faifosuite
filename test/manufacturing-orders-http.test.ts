@@ -77,7 +77,7 @@ test('manufacturing orders HTTP: split list/create preserves validation, locale,
   const create = await (await e2e.client.get('/admin/manufacturing/new?lang=vi')).text()
   assert.match(
     create,
-    /data-ui="record-page" data-scope="manufacturing-order-create-form-page" data-has-aside="false"/,
+    /data-ui="record-page"(?: class="[^"]*")? data-scope="manufacturing-order-create-form-page" data-has-aside="false"/,
   )
   assert.match(create, /id="manufacturing-order-create-form"/)
   assert.match(create, /data-island="manufacturing\.order-page"/)
@@ -130,7 +130,7 @@ test('manufacturing orders HTTP: split list/create preserves validation, locale,
   const detail = await (await e2e.client.get(`/admin/manufacturing/orders/${createdId}?lang=en`)).text()
   assert.match(
     detail,
-    /data-ui="record-page" data-scope="manufacturing-order-execution-form-page" data-has-aside="false"/,
+    /data-ui="record-page"(?: class="[^"]*")? data-scope="manufacturing-order-execution-form-page" data-has-aside="false"/,
   )
   assert.match(detail, new RegExp(`action="/admin/manufacturing/orders/${createdId}\\?lang=en"`))
   assert.match(detail, /name="action" value="confirm"/)

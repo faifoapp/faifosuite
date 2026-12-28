@@ -23,15 +23,16 @@ export const ListSearchForm = ({
   label: string
   submitLabel: string
 }) => (
-  <form data-ui="list-search" action={action} method="get" role="search">
+  <form data-ui="list-search" class="fd-list-search" action={action} method="get" role="search">
     {keep.map(([field, kept]) => (
       <input type="hidden" name={field} value={kept} autocomplete="off" />
     ))}
-    <label data-ui="list-search-label" for={id}>
+    <label data-ui="list-search-label" class="fd-list-search-label" for={id}>
       {label}
     </label>
     <input
       data-ui="list-search-input"
+      class="fd-list-search-input"
       id={id}
       type="search"
       name={name}
@@ -39,7 +40,7 @@ export const ListSearchForm = ({
       placeholder={label}
       autocomplete="off"
     />
-    <span data-ui="list-search-submit">
+    <span data-ui="list-search-submit" class="fd-list-search-submit">
       <Button type="submit" label={submitLabel} variant="tertiary" />
     </span>
   </form>

@@ -43,7 +43,8 @@ test('global search requires authentication, keeps native URLs and enforces reco
   const response = await app.client.get('/admin/search?q=Needle&lang=vi')
   assert.equal(response.status, 200)
   const html = await response.text()
-  const sidebar = (page: string) => page.match(/<aside data-ui="app-sidebar">[\s\S]*?<\/aside>/u)?.[0]
+  const sidebar = (page: string) =>
+    page.match(/<aside data-ui="app-sidebar"(?: class="[^"]*")?>[\s\S]*?<\/aside>/u)?.[0]
   const legacyMenu = await (
     await app.client.get('/admin/search?q=Needle&lang=vi&menu=nonexistent-menu')
   ).text()

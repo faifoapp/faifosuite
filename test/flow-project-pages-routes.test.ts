@@ -81,13 +81,16 @@ test('flow project pages route: specialized tree and URL-owned create preserve h
   assert.equal(create.status, 200)
   assert.match(createHtml, /data-ui="list-page"[^>]*data-variant="operational"/)
   assert.match(createHtml, /data-ui="doc-tree"/)
-  assert.match(createHtml, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(createHtml, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(createHtml, /id="flow-project-page-create-form"/)
   assert.match(createHtml, /action="\/admin\/flow\/projects\/platform\/pages\?lang=en&amp;create=1"/)
   assert.match(createHtml, /name="action" value="save"/)
   assert.match(createHtml, /name="id" value="[^"]+"/)
   assert.match(createHtml, /name="idempotencyKey" value="[^"]+"/)
-  assert.match(createHtml, /data-ui="modal-close" href="\/admin\/flow\/projects\/platform\/pages\?lang=en"/)
+  assert.match(
+    createHtml,
+    /data-ui="modal-close"(?: class="[^"]*")? href="\/admin\/flow\/projects\/platform\/pages\?lang=en"/,
+  )
 
   const invalid = await app.client.post(
     `${collection}&create=1`,
@@ -109,7 +112,7 @@ test('flow project pages route: specialized tree and URL-owned create preserve h
   assert.equal(invalidUrl.searchParams.get('title'), 'Draft runbook')
   assert.equal(invalidUrl.searchParams.get('parentPageId'), 'missing')
   const invalidHtml = await (await app.client.get(invalidLocation)).text()
-  assert.match(invalidHtml, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(invalidHtml, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(invalidHtml, /name="id" value="page-record-invalid"/)
   assert.match(invalidHtml, /name="idempotencyKey" value="page-invalid"/)
   assert.match(invalidHtml, /name="title"[^>]*value="Draft runbook"/)

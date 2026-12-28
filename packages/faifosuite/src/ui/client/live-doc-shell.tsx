@@ -213,12 +213,12 @@ const inlineHtml = (delta?: Delta): string =>
     .map((op) => {
       const attributes = op.attributes ?? {}
       let out = withBreaks(op.insert)
-      if (attributes.code) out = `<code data-ui="flow-editor-code">${out}</code>`
+      if (attributes.code) out = `<code data-ui="flow-editor-code" class="ks-flow-editor-code">${out}</code>`
       if (attributes.bold) out = `<b>${out}</b>`
       if (attributes.italic) out = `<i>${out}</i>`
       if (attributes.strike) out = `<s>${out}</s>`
       if (attributes.link)
-        out = `<a data-ui="flow-editor-link" href="${escapeAttr(safeHref(attributes.link))}" rel="noreferrer noopener">${out}</a>`
+        out = `<a data-ui="flow-editor-link" class="ks-flow-editor-link" href="${escapeAttr(safeHref(attributes.link))}" rel="noreferrer noopener">${out}</a>`
       return out
     })
     .join('')
@@ -263,7 +263,7 @@ const viewerMarks = (people: LiveDocViewer[]): string =>
   people
     .map(
       (person) =>
-        `<span data-ui="flow-editor-viewer" contenteditable="false" style="--flow-viewer-hue:${hueOf(person.name)}" title="${escapeAttr(person.name)}" aria-hidden="true">${escapeHtml(initialsOf(person.name))}</span>`,
+        `<span data-ui="flow-editor-viewer" class="ks-flow-editor-viewer" contenteditable="false" style="--flow-viewer-hue:${hueOf(person.name)}" title="${escapeAttr(person.name)}" aria-hidden="true">${escapeHtml(initialsOf(person.name))}</span>`,
     )
     .join('')
 
@@ -279,7 +279,7 @@ export function presenceHtml(people: LiveDocViewer[] | undefined, lang?: string 
   return `<span data-ui="flow-editor-presence-label">${escapeHtml(labels.alsoHere)}</span>${people
     .map(
       (person) =>
-        `<span data-ui="flow-editor-viewer" data-size="chip" role="img" aria-label="${escapeAttr(person.name)}" style="--flow-viewer-hue:${hueOf(person.name)}" title="${escapeAttr(person.name)}">${escapeHtml(initialsOf(person.name))}</span>`,
+        `<span data-ui="flow-editor-viewer" class="ks-flow-editor-viewer" data-size="chip" role="img" aria-label="${escapeAttr(person.name)}" style="--flow-viewer-hue:${hueOf(person.name)}" title="${escapeAttr(person.name)}">${escapeHtml(initialsOf(person.name))}</span>`,
     )
     .join('')}`
 }
@@ -287,7 +287,7 @@ export function presenceHtml(people: LiveDocViewer[] | undefined, lang?: string 
 const checkIcon = renderToStaticString(<Icon icon={iconCheck} size="small" />)
 
 const checkMark = (block: LiveDocBlock, labels: Labels): string =>
-  `<span data-ui="flow-editor-check" contenteditable="false" role="checkbox" aria-checked="${block.checked ? 'true' : 'false'}" aria-label="${escapeAttr(labels.check)}" tabindex="-1">${checkIcon}</span>`
+  `<span data-ui="flow-editor-check" class="ks-flow-editor-check" contenteditable="false" role="checkbox" aria-checked="${block.checked ? 'true' : 'false'}" aria-label="${escapeAttr(labels.check)}" tabindex="-1">${checkIcon}</span>`
 
 const ALIGNMENTS = new Set(['left', 'center', 'right'])
 
@@ -313,9 +313,9 @@ const blockHtml = (
     const align = ALIGNMENTS.has(block.align ?? '') ? block.align : 'left'
     const tools = editableImages
       ? `<div data-live-image-tools role="group" aria-label="${labels.image}">
-      <label>${labels.imageSize}<input data-ui="form-control" autocomplete="off" data-live-image-width type="range" min="20" max="100" step="5" value="${width}" aria-label="${labels.imageSize}"></label>
-      ${(['left', 'center', 'right'] as const).map((value, i) => `<button type="button" data-ui="flow-editor-mark" data-control="action" data-variant="secondary" data-size="compact" data-flow-editor-mark="image-${value}" data-live-image-align="${value}" aria-label="${[labels.imageLeft, labels.imageCenter, labels.imageRight][i]}" aria-pressed="${align === value}">${['⇤', '↔', '⇥'][i]}</button>`).join('')}
-      <button type="button" data-ui="flow-editor-mark" data-control="action" data-variant="secondary" data-size="compact" data-flow-editor-mark="image-remove" data-live-image-remove>${labels.imageRemove}</button>
+      <label>${labels.imageSize}<input data-ui="form-control" class="ks-form-control" autocomplete="off" data-live-image-width type="range" min="20" max="100" step="5" value="${width}" aria-label="${labels.imageSize}"></label>
+      ${(['left', 'center', 'right'] as const).map((value, i) => `<button type="button" data-ui="flow-editor-mark" class="ks-flow-editor-mark" data-control="action" data-variant="secondary" data-size="compact" data-flow-editor-mark="image-${value}" data-live-image-align="${value}" aria-label="${[labels.imageLeft, labels.imageCenter, labels.imageRight][i]}" aria-pressed="${align === value}">${['⇤', '↔', '⇥'][i]}</button>`).join('')}
+      <button type="button" data-ui="flow-editor-mark" class="ks-flow-editor-mark" data-control="action" data-variant="secondary" data-size="compact" data-flow-editor-mark="image-remove" data-live-image-remove>${labels.imageRemove}</button>
     </div>`
       : ''
     return src
@@ -337,7 +337,7 @@ const blockHtml = (
         ? `${withBreaks(code)}${trailingBreak(code)}`
         : '<br>'
       : type === 'check'
-        ? `${checkMark(block, labels)}<span data-ui="flow-editor-line">${blockBody(block)}</span>`
+        ? `${checkMark(block, labels)}<span data-ui="flow-editor-line" class="ks-flow-editor-line">${blockBody(block)}</span>`
         : blockBody(block)
   const id = block.id ? ` id="doc-${escapeAttr(block.id)}"` : ''
   const align = block.align && ALIGNMENTS.has(block.align) ? ` style="text-align:${block.align}"` : ''
@@ -383,7 +383,10 @@ export function documentHtml(
       closeList()
       openList = wrapper
       openKind = block.type
-      parts.push(`<${wrapper} data-ui="flow-editor-list" data-kind="${block.type}">`)
+      parts.push(
+        // faifo-migrate-ignore: the tag is built as a string and names its class
+        `<${wrapper} data-ui="flow-editor-list" class="ks-flow-editor-list" data-kind="${block.type}">`,
+      )
     }
     parts.push(blockHtml(block, index, labels, here.get(index) ?? [], editableImages))
   }
@@ -416,6 +419,7 @@ export function liveDocShell(o: {
   const mark = (key: string, glyph: string | TemplateResult, label: string) => (
     <button
       data-ui="flow-editor-mark"
+      class="ks-flow-editor-mark"
       data-flow-editor-mark={key}
       data-control="action"
       data-variant="secondary"
@@ -432,15 +436,22 @@ export function liveDocShell(o: {
     <option value={value}>{labels[value]}</option>
   )
   return (
-    <section data-ui="flow-editor" data-toolbar={o.toolbar ?? 'top'} data-surface={o.surface ?? 'framed'}>
+    <section
+      data-ui="flow-editor"
+      class="ks-flow-editor"
+      data-toolbar={o.toolbar ?? 'top'}
+      data-surface={o.surface ?? 'framed'}
+    >
       <div
         data-ui="flow-editor-toolbar"
+        class="ks-flow-editor-toolbar"
         role="toolbar"
         aria-label={labels.toolbar}
         hidden={o.readOnly || o.toolbar === 'floating'}
       >
         <select
           data-ui="form-control"
+          class="ks-form-control"
           data-flow-editor-block
           data-size="compact"
           aria-label={labels.blockType}
@@ -456,7 +467,7 @@ export function liveDocShell(o: {
         {mark('bullet', '\u2022', labels.bullet)}
         {mark('ordered', '1.', labels.ordered)}
         {mark('check', '\u2611', labels.check)}
-        <span data-ui="flow-editor-divider" aria-hidden="true" />
+        <span data-ui="flow-editor-divider" class="ks-flow-editor-divider" aria-hidden="true" />
         {mark('bold', 'B', labels.bold)}
         {mark('italic', 'I', labels.italic)}
         {mark('strike', 'S', labels.strike)}
@@ -465,10 +476,17 @@ export function liveDocShell(o: {
         {o.tables ? mark('table', <Icon icon={iconTable} />, labels.table) : null}
         {o.images ? mark('image', <Icon icon={iconImage} />, labels.image) : null}
       </div>
-      <div data-ui="flow-editor-presence" data-flow-editor-presence role="status" aria-live="polite" />
+      <div
+        data-ui="flow-editor-presence"
+        class="ks-flow-editor-presence"
+        data-flow-editor-presence
+        role="status"
+        aria-live="polite"
+      />
       {/* biome-ignore lint/a11y/useFocusableInteractive: `contenteditable` makes this natively focusable and tab-reachable, which the rule does not model; the explicit tabindex is there so it reads that way too. */}
       <div
         data-ui="flow-editor-content"
+        class="ks-flow-editor-content"
         id={o.containerId}
         contenteditable={o.readOnly ? 'false' : 'true'}
         role="textbox"
@@ -479,12 +497,18 @@ export function liveDocShell(o: {
         aria-keyshortcuts={o.toolbar === 'floating' && !o.readOnly ? 'Alt+F10' : undefined}
         title={o.toolbar === 'floating' && !o.readOnly ? labels.floatingHint : undefined}
       />
-      <dialog data-ui="flow-editor-link-dialog" data-flow-editor-link-dialog aria-label={labels.linkTitle}>
-        <div data-ui="flow-editor-link-body">
-          <label data-ui="flow-editor-link-label">
+      <dialog
+        data-ui="flow-editor-link-dialog"
+        class="ks-flow-editor-link-dialog"
+        data-flow-editor-link-dialog
+        aria-label={labels.linkTitle}
+      >
+        <div data-ui="flow-editor-link-body" class="ks-flow-editor-link-body">
+          <label data-ui="flow-editor-link-label" class="ks-flow-editor-link-label">
             <span>{labels.linkUrl}</span>
             <input
               data-ui="form-control"
+              class="ks-form-control"
               data-flow-editor-link-input
               type="url"
               name="href"
@@ -492,7 +516,7 @@ export function liveDocShell(o: {
               autocomplete="off"
             />
           </label>
-          <div data-ui="flow-editor-link-actions">
+          <div data-ui="flow-editor-link-actions" class="ks-flow-editor-link-actions">
             <button
               data-control="action"
               data-variant="secondary"

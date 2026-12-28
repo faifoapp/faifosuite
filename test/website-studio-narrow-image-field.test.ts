@@ -13,6 +13,6 @@ test('narrow Builder panels stack the logo picker under its label like every oth
   const narrow = css.slice(css.indexOf('@container (max-width: 28rem)'))
   const stacked = narrow.slice(0, narrow.indexOf('grid-column: 1;'))
   for (const part of ['field-control', 'drop-zone', 'field-options', 'field-help', 'field-error'])
-    assert.match(stacked, new RegExp(`\\[data-ui="${part}"\\]`), part)
+    assert.match(stacked, new RegExp(`\\.(?:fd|ks)-${part}(?![\\w-])`), part)
   assert.match(stacked, /\.website-theme-logo\b/, 'the logo picker')
 })

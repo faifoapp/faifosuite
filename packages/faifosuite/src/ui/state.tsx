@@ -36,17 +36,30 @@ export const notice = (o: {
   icon?: JSXChild
   actions?: JSXChild
 }): TemplateResult => (
-  <aside data-ui="notice" data-tone={o.tone ?? 'info'} role={o.tone === 'danger' ? 'alert' : 'status'}>
+  <aside
+    data-ui="notice"
+    class="fd-notice"
+    data-tone={o.tone ?? 'info'}
+    role={o.tone === 'danger' ? 'alert' : 'status'}
+  >
     {o.icon !== undefined && (
-      <span data-ui="notice-icon" aria-hidden="true">
+      <span data-ui="notice-icon" class="ks-notice-icon" aria-hidden="true">
         {o.icon}
       </span>
     )}
-    <div data-ui="notice-copy">
-      <p data-ui="notice-title">{o.title}</p>
-      <p data-ui="notice-message">{o.message}</p>
+    <div data-ui="notice-copy" class="fd-notice-copy">
+      <p data-ui="notice-title" class="fd-notice-title">
+        {o.title}
+      </p>
+      <p data-ui="notice-message" class="fd-notice-message">
+        {o.message}
+      </p>
     </div>
-    {o.actions !== undefined && <div data-ui="notice-actions">{o.actions}</div>}
+    {o.actions !== undefined && (
+      <div data-ui="notice-actions" class="fd-notice-actions">
+        {o.actions}
+      </div>
+    )}
   </aside>
 )
 
@@ -66,23 +79,33 @@ export const emptyState = (
 ): TemplateResult => <EmptyState title={message} message={hint} actions={o.actions} visual={o.visual} />
 
 export const errorState = (code: string, message: string, hint: string): TemplateResult => (
-  <div data-ui="error" role="alert">
-    <p data-ui="error-code">{code}</p>
-    <p data-ui="error-message">{message}</p>
-    {!!hint && <p data-ui="error-hint">{hint}</p>}
+  <div data-ui="error" class="ks-error" role="alert">
+    <p data-ui="error-code" class="ks-error-code">
+      {code}
+    </p>
+    <p data-ui="error-message" class="ks-error-message">
+      {message}
+    </p>
+    {!!hint && (
+      <p data-ui="error-hint" class="ks-error-hint">
+        {hint}
+      </p>
+    )}
   </div>
 )
 
 /** A labelled skeleton that preserves the broad shape of the content arriving. */
 export const loadingState = (label: string, lines = 3): TemplateResult => (
-  <div data-ui="loading" role="status" aria-live="polite">
-    <span data-ui="loading-label">{label}</span>
-    <div data-ui="skeleton" aria-hidden="true">
+  <div data-ui="loading" class="fd-loading" role="status" aria-live="polite">
+    <span data-ui="loading-label" class="fd-loading-label">
+      {label}
+    </span>
+    <div data-ui="skeleton" class="fd-skeleton" aria-hidden="true">
       {each(
         Array.from({ length: Math.max(1, lines) }),
         (_, i) => i,
         (_, i) => (
-          <span data-ui="skeleton-line" data-line={String(i + 1)} />
+          <span data-ui="skeleton-line" class="fd-skeleton-line" data-line={String(i + 1)} />
         ),
       )}
     </div>
@@ -105,7 +128,13 @@ export const loadingState = (label: string, lines = 3): TemplateResult => (
  * whatever refreshes the rest of the page.
  */
 export const liveRegion = (o: { label: string; stream?: string | null }): TemplateResult => (
-  <p data-ui="live-region" data-stream={o.stream ?? null} role="status" aria-live="polite">
+  <p
+    data-ui="live-region"
+    class="ks-live-region"
+    data-stream={o.stream ?? null}
+    role="status"
+    aria-live="polite"
+  >
     {o.label}
   </p>
 )

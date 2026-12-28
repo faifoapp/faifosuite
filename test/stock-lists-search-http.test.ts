@@ -83,7 +83,9 @@ test('stock warehouses HTTP: the bar replaces the GET search and drives the same
   assert.match(grouped, /Nhận hàng trực tiếp/)
   // A closed group shows its label and count, not its rows.
   assert.doesNotMatch(grouped, /data-ui="ft-row"/)
-  const open = grouped.match(/data-ui="ft-group-toggle" href="([^"]+)" aria-expanded="false"/)
+  const open = grouped.match(
+    /data-ui="ft-group-toggle"(?: class="[^"]*")? href="([^"]+)" aria-expanded="false"/,
+  )
   assert.ok(open, 'a group must be expandable')
   const opened = await (await app.client.get(open[1]!.replaceAll('&amp;', '&'))).text()
   assert.match(opened, /data-ui="ft-row"/)

@@ -25,7 +25,8 @@ test('native Flow app loads its own shell in the current tab', () => {
     ['hr'],
   )
   const markup = renderToString(<AppSwitcher {...apps} />)
-  const link = markup.match(/<a data-ui="app-switcher-item" data-app-id="flow"[^>]*>/)?.[0] ?? ''
+  const link =
+    markup.match(/<a data-ui="app-switcher-item"(?: class="[^"]*")? data-app-id="flow"[^>]*>/)?.[0] ?? ''
   assert.match(link, /href="\/flow\/my-work"/)
   assert.match(link, /data-ket-reload=""/)
   assert.doesNotMatch(link, /\s(?:target|rel|aria-disabled)=/)
@@ -40,7 +41,8 @@ test('missing permission supplies no Flow link, and the legacy admin menu remain
     const apps = suiteApplications(menu, (key) => key)
     assert.equal(apps.items.find((item) => item.id === 'flow')?.href, undefined)
     const markup = renderToString(<AppSwitcher {...apps} />)
-    const flow = markup.match(/<a data-ui="app-switcher-item" data-app-id="flow"[^>]*>/)?.[0] ?? ''
+    const flow =
+      markup.match(/<a data-ui="app-switcher-item"(?: class="[^"]*")? data-app-id="flow"[^>]*>/)?.[0] ?? ''
     assert.match(flow, /aria-disabled="true"/)
     assert.doesNotMatch(flow, /\s(?:href|data-ket-reload)=/)
   }

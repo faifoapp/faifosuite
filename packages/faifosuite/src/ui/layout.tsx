@@ -96,7 +96,9 @@ const topbarContent = (_: Translator, title: string, frame: Frame): TemplateResu
       ) : frame.titled === false ? (
         ''
       ) : (
-        <h1 data-ui="title">{title}</h1>
+        <h1 data-ui="title" class="ks-title">
+          {title}
+        </h1>
       )}
       {extras['topbar.end'] ?? ''}
     </>
@@ -104,7 +106,13 @@ const topbarContent = (_: Translator, title: string, frame: Frame): TemplateResu
 }
 
 const topbarRegion = (_: Translator, title: string, frame: Frame): JSXChild =>
-  frame.topbar === false ? '' : <header data-ui="topbar">{topbarContent(_, title, frame)}</header>
+  frame.topbar === false ? (
+    ''
+  ) : (
+    <header data-ui="topbar" class="ks-topbar">
+      {topbarContent(_, title, frame)}
+    </header>
+  )
 
 /** Tells the pane's styles that its topbar carries the catalogue list layout: see design/lists.css. */
 const listLayoutMarker = (frame: Frame): JSXChild =>
@@ -234,7 +242,7 @@ const renderShell = (_: Translator, title: string, body: TemplateResult, frame: 
         main: (
           <>
             <div data-ket-slot="backend.topbar">{topbarRegion(_, title, frame)}</div>
-            <div data-ui="content" data-ket-slot="backend.content">
+            <div data-ui="content" class="ks-content" data-ket-slot="backend.content">
               {listLayoutMarker(frame)}
               {screenBody}
             </div>
@@ -382,16 +390,22 @@ export const definitionList = (options: {
   title: string
   items: Array<{ key: string; term: string; value: string }>
 }): TemplateResult => (
-  <section data-ui="tokens">
-    <h2 data-ui="group-title">{options.title}</h2>
-    <dl data-ui="token-list">
+  <section data-ui="tokens" class="ks-tokens">
+    <h2 data-ui="group-title" class="ks-group-title">
+      {options.title}
+    </h2>
+    <dl data-ui="token-list" class="ks-token-list">
       {each(
         options.items,
         (item) => item.key,
         (item) => (
-          <div data-ui="token">
-            <dt data-ui="token-name">{item.term}</dt>
-            <dd data-ui="token-value">{item.value}</dd>
+          <div data-ui="token" class="ks-token">
+            <dt data-ui="token-name" class="ks-token-name">
+              {item.term}
+            </dt>
+            <dd data-ui="token-value" class="ks-token-value">
+              {item.value}
+            </dd>
           </div>
         ),
       )}

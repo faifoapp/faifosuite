@@ -4,20 +4,20 @@
   /* ── Responsive composition ───────────────────────────────────────────── */
 
   @media (max-width: 74.9375rem) {
-    body:has([data-ui="chrome-search-modal"][open]) {
+    body:has(.ks-chrome-search-modal[open]) {
       overflow: hidden;
     }
 
-    [data-ui="chrome-search"][data-presentation="inline"] {
+    .ks-chrome-search[data-presentation="inline"] {
       display: none;
     }
 
-    [data-ui="chrome-tail"] {
+    .ks-chrome-tail {
       order: 2;
       margin-inline-start: auto;
     }
 
-    [data-ui="chrome-search-toggle"] {
+    .ks-chrome-search-toggle {
       display: grid;
       inline-size: var(--admin-control-height);
       block-size: var(--admin-control-height);
@@ -32,13 +32,13 @@
       cursor: pointer;
     }
 
-    [data-ui="chrome-search-toggle"][aria-expanded="true"],
-    [data-ui="chrome-search-toggle"]:focus-visible {
+    .ks-chrome-search-toggle[aria-expanded="true"],
+    .ks-chrome-search-toggle:focus-visible {
       border-color: var(--admin-focus-border);
       box-shadow: 0 0 0 3px var(--admin-focus-ring);
     }
 
-    [data-ui="chrome-search-modal"] {
+    .ks-chrome-search-modal {
       inline-size: 100%;
       max-inline-size: none;
       block-size: 100%;
@@ -51,18 +51,18 @@
       color: var(--admin-ink);
     }
 
-    [data-ui="chrome-search-modal"][open] {
+    .ks-chrome-search-modal[open] {
       display: grid;
       align-items: start;
       justify-items: center;
     }
 
-    [data-ui="chrome-search-modal"]::backdrop {
+    .ks-chrome-search-modal::backdrop {
       background: color-mix(in srgb, #000 48%, transparent);
       backdrop-filter: blur(3px);
     }
 
-    [data-ui="chrome-search-panel"] {
+    .ks-chrome-search-panel {
       display: grid;
       inline-size: min(48rem, 100%);
       grid-template-rows: auto minmax(0, 1fr);
@@ -72,11 +72,11 @@
       box-shadow: var(--admin-shadow-float);
     }
 
-    [data-ui="chrome-search-modal"] [data-ui="modal-head"] {
+    .ks-chrome-search-modal .fd-modal-head {
       padding: var(--admin-gap-sm) var(--admin-gap-md);
     }
 
-    [data-ui="chrome-search"][data-presentation="modal"] {
+    .ks-chrome-search[data-presentation="modal"] {
       display: grid;
       inline-size: 100%;
       min-block-size: 0;
@@ -89,12 +89,12 @@
       background: transparent;
     }
 
-    [data-ui="chrome-search"][data-presentation="modal"]:focus-within {
+    .ks-chrome-search[data-presentation="modal"]:focus-within {
       border-color: transparent;
       box-shadow: none;
     }
 
-    [data-ui="chrome-search"][data-presentation="modal"] [data-ui="chrome-search-query"] {
+    .ks-chrome-search[data-presentation="modal"] .ks-chrome-search-query {
       min-block-size: 2.75rem;
       padding-inline: var(--admin-gap-sm);
       border: 1px solid var(--admin-line-strong);
@@ -102,12 +102,12 @@
       background: var(--admin-bg);
     }
 
-    [data-ui="chrome-search"][data-presentation="modal"] [data-ui="chrome-search-query"]:focus-within {
+    .ks-chrome-search[data-presentation="modal"] .ks-chrome-search-query:focus-within {
       border-color: var(--admin-focus-border);
       box-shadow: 0 0 0 3px var(--admin-focus-ring);
     }
 
-    [data-ui="chrome-search"][data-presentation="modal"] [data-ui="chrome-search-menus"] {
+    .ks-chrome-search[data-presentation="modal"] .ks-chrome-search-menus {
       min-inline-size: 0;
       flex-wrap: wrap;
       justify-content: flex-end;
@@ -115,15 +115,15 @@
   }
 
   @media (max-width: 63.9375rem) {
-    [data-ui="content"] {
+    .ks-content {
       padding-inline: var(--admin-gap-md);
     }
 
-    [data-ui="topbar"] {
+    .ks-topbar {
       padding-inline: var(--admin-gap-md);
     }
 
-    [data-ui="table"] {
+    .fd-table {
       min-inline-size: 100%;
     }
   }
@@ -133,11 +133,11 @@
       --admin-topbar-height: calc(3.25rem + 10px);
     }
 
-    [data-ui="app-shell"] {
+    .fd-app-shell {
       display: block;
     }
 
-    [data-ui="app-sidebar"] {
+    .fd-app-sidebar {
       position: sticky;
       inset-block-start: 0;
       z-index: 30;
@@ -152,12 +152,12 @@
       border-block-end: 1px solid var(--admin-divider-subtle);
     }
 
-    [data-ui="app-sidebar"] > [data-ui="app-navigation"] {
+    .fd-app-sidebar > .fd-app-navigation {
       inline-size: 100%;
       overflow: visible;
     }
 
-    [data-ui="sidebar-foot"] {
+    .ks-sidebar-foot {
       flex: 0 0 auto;
       flex-direction: row;
       align-items: center;
@@ -167,72 +167,72 @@
       border: 0;
     }
 
-    [data-ui="indicators"] {
+    .ks-indicators {
       padding: 0;
     }
 
-    [data-ui="viewer"] {
+    .ks-viewer {
       padding: 0;
     }
 
-    [data-ui="viewer-who"] {
+    .ks-viewer-who {
       display: none;
     }
 
-    [data-ui="nav-item"] {
+    .fd-nav-item {
       min-block-size: 2.75rem;
       flex: 0 0 auto;
       padding-inline: 0.625rem;
       white-space: nowrap;
     }
 
-    [data-ui="nav-item"][data-active="true"] {
+    .fd-nav-item[data-active="true"] {
       box-shadow: inset 0 -2px 0 var(--admin-accent);
     }
 
-    [data-ui="app-main"] [data-ui="topbar"] {
+    .fd-app-main .ks-topbar {
       position: static;
       flex-wrap: wrap;
       min-block-size: var(--admin-topbar-height);
       padding: calc(var(--admin-gap-sm) + 5px) var(--admin-gap);
     }
 
-    [data-ui="list-chrome"] {
+    .fd-list-chrome {
       gap: var(--admin-gap-sm);
     }
 
-    [data-ui="list-chrome-row"] {
+    .fd-list-chrome-row {
       flex-wrap: wrap;
       gap: var(--admin-gap);
     }
 
-    [data-ui="chrome-tools"] {
+    .ks-chrome-tools {
       flex: 1 0 100%;
     }
 
     /* Read from the pane's marker, not from a :has() above the content: see lists.css (T-6). */
-    [data-ui="app-main"]
+    .fd-app-main
       > [data-ket-slot="backend.topbar"]
-      ~ [data-ui="content"]:has(> [data-list-layout="catalogue"][data-list-layout][data-list-layout]) {
+      ~ .ks-content:has(> [data-list-layout="catalogue"][data-list-layout][data-list-layout]) {
       padding: 0 var(--admin-gap) var(--admin-gap-lg);
     }
 
-    [data-ui="content"]:has(> [data-ui="record-workspace"]) {
+    .ks-content:has(> .ks-record-workspace) {
       padding: var(--admin-gap) var(--admin-gap) var(--admin-gap-lg);
     }
 
-    [data-ui="chrome-lead"] {
+    .ks-chrome-lead {
       min-inline-size: 0;
       flex: 1 1 auto;
     }
 
-    [data-ui="title"] {
+    .ks-title {
       overflow: hidden;
       min-inline-size: 0;
       text-overflow: ellipsis;
     }
 
-    [data-ui="chrome-search"] {
+    .ks-chrome-search {
       order: 3;
       inline-size: 100%;
       min-block-size: 2.75rem;
@@ -240,40 +240,40 @@
       margin: 0;
     }
 
-    [data-ui="chrome-tail"] {
+    .ks-chrome-tail {
       margin-inline-start: auto;
     }
 
-    [data-ui="chrome-create"],
-    [data-ui="pager-step"],
-    [data-ui="view-kind"] {
+    .ks-chrome-create,
+    .ks-pager-step,
+    .ks-view-kind {
       min-block-size: var(--admin-control-height);
     }
 
-    [data-ui="pager-step"],
-    [data-ui="view-kind"] {
+    .ks-pager-step,
+    .ks-view-kind {
       inline-size: var(--admin-control-height);
       block-size: var(--admin-control-height);
     }
 
-    [data-ui="content"] {
+    .ks-content {
       padding: var(--admin-gap) var(--admin-gap) var(--admin-gap-lg);
     }
 
-    [data-ui="token"] {
+    .ks-token {
       grid-template-columns: 1fr;
     }
 
-    [data-ui="token-value"] {
+    .ks-token-value {
       padding-block-start: 0;
       border-inline-start: 0;
     }
 
-    [data-ui="catalogue"] {
+    .fd-catalogue {
       padding: var(--admin-gap);
     }
 
-    [data-ui="catalogue-nav"] {
+    .fd-catalogue-nav {
       margin: calc(var(--admin-gap) * -1) calc(var(--admin-gap) * -1) var(--admin-gap-lg);
       padding: var(--admin-gap);
       flex-wrap: nowrap;
@@ -282,7 +282,7 @@
   }
 
   @media (max-width: 29.9375rem) {
-    [data-ui="empty"] {
+    .fd-empty {
       margin-block: var(--admin-gap-md);
       padding: var(--admin-gap-md);
     }
@@ -298,20 +298,20 @@
   }
 
   @media print {
-    [data-ui="app-sidebar"],
-    [data-ui="catalogue-nav"] {
+    .fd-app-sidebar,
+    .fd-catalogue-nav {
       display: none;
     }
 
-    [data-ui="app-shell"] {
+    .fd-app-shell {
       display: block;
     }
 
-    [data-ui="topbar"] {
+    .ks-topbar {
       position: static;
     }
 
-    [data-ui="content"] {
+    .ks-content {
       padding: 0;
     }
   }

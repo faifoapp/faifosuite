@@ -153,7 +153,7 @@ test('K18 the transfer list works ready, waiting, then draft by date; closed tra
   const order = async () => {
     const html = await (await r.app.client.get('/admin/stock/transfers?lang=vi')).text()
     // The opening count's adjustment is done before any of them and closes the list.
-    return [...html.matchAll(/data-ui="ft-row" data-row="([^"]+)"/g)]
+    return [...html.matchAll(/data-ui="ft-row"(?: class="[^"]*")? data-row="([^"]+)"/g)]
       .map((match) => match[1])
       .filter((id) => id !== 'opening:picking')
   }

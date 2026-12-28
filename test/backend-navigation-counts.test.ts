@@ -26,8 +26,8 @@ test('Backend navigation: authorized personal counts use the public count hook i
   const counts = { followups: 6857, shipping: 4, hidden: 900, zero: 0, invalid: -1, unrelated: 999 }
   for (const component of [sidebarMain, sidebarNavigationContent]) {
     const html = renderToStaticString(component(_, { menu, counts }))
-    assert.match(html, /data-ui="navigation-item-count">6857</)
-    assert.match(html, /data-ui="navigation-item-count">4</)
+    assert.match(html, /data-ui="navigation-item-count"(?: class="[^"]*")?>6857</)
+    assert.match(html, /data-ui="navigation-item-count"(?: class="[^"]*")?>4</)
     assert.equal((html.match(/data-ui="navigation-item-count"/g) ?? []).length, 2)
     assert.doesNotMatch(html, />900<|>999<|>-1</)
   }
@@ -44,5 +44,5 @@ test('Backend shell: Frame counts reach the rendered navigation', () => {
   const output = renderToStaticString(
     shell(_, 'Care', html`Body`, { menu, counts: { shipping: 2 }, topbar: false }),
   )
-  assert.match(output, /data-ui="navigation-item-count">2</)
+  assert.match(output, /data-ui="navigation-item-count"(?: class="[^"]*")?>2</)
 })

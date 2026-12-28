@@ -94,7 +94,7 @@ test('manufacturing order create: RecordPage keeps every submitted field, error 
 
   assert.match(
     html,
-    /data-ui="record-page" data-scope="manufacturing-order-create-form-page" data-has-aside="false"/,
+    /data-ui="record-page"(?: class="[^"]*")? data-scope="manufacturing-order-create-form-page" data-has-aside="false"/,
   )
   assert.match(html, /type="submit" form="manufacturing-order-create-form"/)
   assert.match(html, /id="manufacturing-order-create-form"/)

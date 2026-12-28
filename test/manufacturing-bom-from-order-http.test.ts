@@ -284,7 +284,10 @@ test('manufacturing BOM from order HTTP: the draft page saves and confirms its m
   assert.match(draftPage, /name="action" value="confirm"/)
   assert.match(draftPage, /name="updateBom"/)
   assert.match(draftPage, /Cập nhật định mức theo lệnh này/)
-  assert.match(draftPage, /data-ui="description-list" aria-label="Làm gì" data-columns="3"/)
+  assert.match(
+    draftPage,
+    /data-ui="description-list"(?: class="[^"]*")? aria-label="Làm gì" data-columns="3"/,
+  )
   // Kiwi dropped, pear added, apples changed: saved with the draft.
   const saved = await r.post('j1', {
     planForm: '1',
@@ -382,11 +385,11 @@ test('manufacturing BOM from order HTTP: the draft page saves and confirms its m
   assert.deepEqual(await r.call('manufacturing.getBom', { id: 'jam' }), before)
   // Once confirmed, what it makes is read-only with what was made, and the buttons say what they do.
   const running = await r.page('j1')
-  assert.match(running, /data-ui="description-list" aria-label="Làm gì" data-columns="3"/)
+  assert.match(running, /data-ui="description-list"(?: class="[^"]*")? aria-label="Làm gì" data-columns="3"/)
   // Rendered markup carries hydration markers between the label and its value.
   const fact = (label: string, value: string) =>
     new RegExp(
-      `key-value-label">(?:<!--[^>]*-->)*${label}(?:<!--[^>]*-->)*</dt>(?:<!--[^>]*-->)*<dd data-ui="key-value-value">(?:<!--[^>]*-->)*${value}<`,
+      `key-value-label">(?:<!--[^>]*-->)*${label}(?:<!--[^>]*-->)*</dt>(?:<!--[^>]*-->)*<dd data-ui="key-value-value"(?: class="[^"]*")?>(?:<!--[^>]*-->)*${value}<`,
     )
   assert.match(running, fact('Thành phẩm', 'Mứt'))
   assert.match(running, fact('Đã làm', '0 Each'))

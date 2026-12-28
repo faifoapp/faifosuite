@@ -107,7 +107,7 @@ test('manufacturing work centers HTTP: RecordPage CRUD keeps locale, numeric sem
   )
   assert.equal(invalid.status, 200)
   const invalidHtml = await invalid.text()
-  assert.match(invalidHtml, /data-ui="form-errors" role="alert"/)
+  assert.match(invalidHtml, /data-ui="form-errors"(?: class="[^"]*")? role="alert"/)
   assert.match(invalidHtml, /name="id" value="packing"/)
   assert.match(invalidHtml, /name="capacity"[^>]*value="-2"/)
   assert.match(invalidHtml, /name="timeEfficiency"[^>]*value="88"/)

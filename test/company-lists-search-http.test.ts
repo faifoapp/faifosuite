@@ -69,7 +69,9 @@ test('company list HTTP: the bar replaces the GET search and drives the same URL
   const grouped = await (await app.client.get(`${COMPANIES}?lang=vi&group=currency`)).text()
   assert.match(grouped, /data-ui="ft-group-toggle"/)
   assert.doesNotMatch(grouped, /data-ui="ft-row"/)
-  const open = grouped.match(/data-ui="ft-group-toggle" href="([^"]+)" aria-expanded="false"/)
+  const open = grouped.match(
+    /data-ui="ft-group-toggle"(?: class="[^"]*")? href="([^"]+)" aria-expanded="false"/,
+  )
   assert.ok(open, 'a group must be expandable')
   assert.match(await (await app.client.get(open[1]!.replaceAll('&amp;', '&'))).text(), /data-ui="ft-row"/)
 })

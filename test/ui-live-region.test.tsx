@@ -21,7 +21,7 @@ test('live region: it says what is happening, to a screen reader as well', () =>
 
 test('live region: the address is the public id, and only that', () => {
   const html = renderToString(liveRegion({ label: 'x', stream: 'care-backfill:run-1' }))
-  assert.match(html, /data-ui="live-region" data-stream="care-backfill:run-1"/u)
+  assert.match(html, /data-ui="live-region"(?: class="[^"]*")? data-stream="care-backfill:run-1"/u)
 })
 
 test('live region: without a stream it is a status line and nothing more', () => {

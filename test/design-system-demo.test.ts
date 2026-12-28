@@ -51,7 +51,10 @@ test('submenu demo: every page uses the current location shell and keeps its too
       assert.match(html, /data-ui="app-shell"[^>]*data-has-location="true"/)
       assert.doesNotMatch(html, /data-ui="app-shell-topbar"|data-ui="breadcrumbs"|demo-navigation-footer/)
       assert.match(html, /data-ui="app-navigation"[^>]*data-external-trigger="true"/)
-      assert.match(html, /data-ui="app-brand" data-variant="mark"[\s\S]*src="\/demo2\/brand\/logo-dark.png"/)
+      assert.match(
+        html,
+        /data-ui="app-brand"(?: class="[^"]*")? data-variant="mark"[\s\S]*src="\/demo2\/brand\/logo-dark.png"/,
+      )
       const main = html.slice(html.indexOf('<main data-ui="app-main"'))
       assert.match(main, /data-ket-slot="backend.global-topbar"[\s\S]*data-ui="app-location-bar"/)
       assert.match(main, /data-ui="navigation-toggle"[^>]*aria-controls="enterprise-navigation-drawer"/)
@@ -82,7 +85,7 @@ test('submenu demo: native global search preserves appearance and finds destinat
   assert.match(record, /Kết quả tìm kiếm/)
   assert.match(record, /href="\/demo2\?theme=dark&amp;view=record&amp;id=SO-1042"/)
   assert.match(record, /data-ui="global-search-input"[^>]*value="SO-1042"/)
-  assert.doesNotMatch(record, /data-ui="navigation-item" data-active="true"/)
+  assert.doesNotMatch(record, /data-ui="navigation-item"(?: class="[^"]*")? data-active="true"/)
 
   const navigation = String(
     routes['/demo2'](new URL('http://localhost/demo2?search=global&q=ton%20kho')).body,
@@ -119,7 +122,10 @@ test('submenu demo: keeps the original demo intact and exposes 18 dense applicat
   assert.match(html, /data-ui="navigation-item-label"[^>]*>[^<]*<!--k\[-->Hôm nay/)
   assert.match(html, /data-ui="app-location-bar"/)
   assert.doesNotMatch(html, /data-ui="breadcrumbs"|data-ui="dashboard-page-context"/)
-  assert.match(html, /data-ui="navigation-item" data-active="true"[^>]*aria-current="page"[\s\S]*?Hôm nay/)
+  assert.match(
+    html,
+    /data-ui="navigation-item"(?: class="[^"]*")? data-active="true"[^>]*aria-current="page"[\s\S]*?Hôm nay/,
+  )
   assert.match(html, /href="\/demo2\?theme=light&amp;module=crm&amp;section=0"/)
   assert.match(html, /href="\/demo2\?theme=light&amp;view=orders"/)
   assert.doesNotMatch(html, /(?:href|action)="\/demo(?:[?/]|&quot;)/)
@@ -171,14 +177,17 @@ test('submenu demo: every sidebar module owns four links and one nested branch w
 test('submenu demo: nested selection is URL-owned and the board submenu filters its columns', () => {
   const routes = createDemo2Routes()
   const nested = String(routes['/demo2'](new URL('http://localhost/demo2?module=inventory&child=1')).body)
-  assert.match(nested, /data-ui="navigation-branch" data-level="1"[^>]*open="true"/)
-  assert.match(nested, /data-ui="navigation-branch" data-level="2"[^>]*open="true"/)
-  assert.match(nested, /data-ui="navigation-item" data-active="true" data-level="3"[^>]*aria-current="page"/)
+  assert.match(nested, /data-ui="navigation-branch"(?: class="[^"]*")? data-level="1"[^>]*open="true"/)
+  assert.match(nested, /data-ui="navigation-branch"(?: class="[^"]*")? data-level="2"[^>]*open="true"/)
+  assert.match(
+    nested,
+    /data-ui="navigation-item"(?: class="[^"]*")? data-active="true" data-level="3"[^>]*aria-current="page"/,
+  )
   assert.doesNotMatch(nested, /data-ui="breadcrumbs"/)
   assert.match(nested, /data-ui="app-location-context"[\s\S]*An Việt Trading/)
   assert.match(
     nested,
-    /data-ui="navigation-item" data-active="true"[^>]*aria-current="page"[\s\S]*?Luân chuyển hàng/,
+    /data-ui="navigation-item"(?: class="[^"]*")? data-active="true"[^>]*aria-current="page"[\s\S]*?Luân chuyển hàng/,
   )
   assert.match(nested, /Luân chuyển hàng: 5 mục cần chú ý/)
 
@@ -186,7 +195,7 @@ test('submenu demo: nested selection is URL-owned and the board submenu filters 
   assert.match(board, /data-demo-board="true" data-filtered="true"/)
   assert.match(
     board,
-    /data-ui="navigation-item" data-active="true" data-level="2"[^>]*href="[^"]*status=shipping/,
+    /data-ui="navigation-item"(?: class="[^"]*")? data-active="true" data-level="2"[^>]*href="[^"]*status=shipping/,
   )
   assert.equal([...board.matchAll(/data-ui="section-title"/g)].length, 1)
 })
@@ -194,7 +203,7 @@ test('submenu demo: nested selection is URL-owned and the board submenu filters 
 test('sales demo: mobile page actions share the available width evenly', () => {
   const styles = String(createDemoRoutes()['/demo/styles.css']().body)
   assert.match(styles, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/)
-  assert.match(styles, /\[data-ui="action"\] \{\s*width: 100%/)
+  assert.match(styles, /\.fd-action \{\s*width: 100%/)
 })
 
 test('sales demo: overview columns use the same grouped surface hierarchy', () => {
@@ -203,7 +212,7 @@ test('sales demo: overview columns use the same grouped surface hierarchy', () =
     '',
   )
   assert.match(html, /data-ui="surface"[\s\S]*data-ui="surface-title"[\s\S]*?Ưu tiên hôm nay/)
-  assert.doesNotMatch(html, /data-ui="section-title">Ưu tiên hôm nay/)
+  assert.doesNotMatch(html, /data-ui="section-title"(?: class="[^"]*")?>Ưu tiên hôm nay/)
   // Its orders are rows inside the panel: a card there would draw a second frame.
   const priority = html.slice(html.indexOf('Ưu tiên hôm nay'), html.indexOf('Cập nhật vận hành'))
   assert.match(priority, /data-ui="resource-list"/)
@@ -219,7 +228,7 @@ test('submenu demo: overview figures are abbreviated while order rows keep every
   const overview = read('overview')
   const exact = /\d{1,3}(?:\.\d{3}){2,} ₫/u
   const figure = overview.match(
-    /data-ui="metric-label">Giá trị đơn hàng<\/p><p data-ui="metric-value">([^<]+)</u,
+    /data-ui="metric-label"(?: class="[^"]*")?>Giá trị đơn hàng<\/p><p data-ui="metric-value"(?: class="[^"]*")?>([^<]+)</u,
   )
   assert.ok(figure, 'the order value metric renders')
   assert.match(figure[1], /^\d+(?:,\d)? Tr ₫$/u)

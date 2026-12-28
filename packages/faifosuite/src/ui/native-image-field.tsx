@@ -28,7 +28,7 @@ export const NativeImageField = (props: {
             </>
           }
           picker={
-            <label data-ui="image-drop-picker">
+            <label data-ui="image-drop-picker" class="fd-image-drop-picker">
               <input
                 id={props.id}
                 type="file"

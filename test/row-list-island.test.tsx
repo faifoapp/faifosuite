@@ -150,9 +150,16 @@ test('collection islands: the server renders the loading state only, and the fir
   })
   assert.match(body, /data-people-list="true" aria-busy="true"/)
   assert.match(body, /data-ui="ft-placeholder"/)
-  assert.doesNotMatch(body, /data-ui="ft-row" data-row="(?!loading-)/, 'placeholders, no rows')
+  assert.doesNotMatch(
+    body,
+    /data-ui="ft-row"(?: class="[^"]*")? data-row="(?!loading-)/,
+    'placeholders, no rows',
+  )
   const controls = renderToString(rowListControls(peopleProps(`${PEOPLE}?q=An`)).view())
-  assert.match(controls, /data-ui="list-search-input" id="people-list-search"[^>]*value="An"/)
+  assert.match(
+    controls,
+    /data-ui="list-search-input"(?: class="[^"]*")? id="people-list-search"[^>]*value="An"/,
+  )
   // The counts are not known before the first read; a choice shows none rather than a guess.
   assert.doesNotMatch(controls, /data-ui="list-facet-count"/)
 })
@@ -299,9 +306,9 @@ test('collection islands: a status choice shows the counts of the same search, a
     )
   const [active, all] = facets()
   assert.match(active!, /aria-current="page"/)
-  assert.match(active!, /Đang làm<\/span><span data-ui="list-facet-count">2</)
+  assert.match(active!, /Đang làm<\/span><span data-ui="list-facet-count"(?: class="[^"]*")?>2</)
   assert.match(all!, /href="\/admin\/people\?q=n&amp;archived=1"/)
-  assert.match(all!, /Gồm đã nghỉ<\/span><span data-ui="list-facet-count">3</)
+  assert.match(all!, /Gồm đã nghỉ<\/span><span data-ui="list-facet-count"(?: class="[^"]*")?>3</)
   list.reply(async () => new Response('{}', { status: 500 }))
   list.click(`${PEOPLE}?q=n&archived=1`)
   await settled()
@@ -573,7 +580,7 @@ test('collection islands: a failed, offline or refused read says so; retry and t
   await settled()
   assert.match(
     list.html(),
-    /data-ui="empty" data-visual="locked"[\s\S]*?Bạn không có quyền xem danh sách này/,
+    /data-ui="empty"(?: class="[^"]*")? data-visual="locked"[\s\S]*?Bạn không có quyền xem danh sách này/,
   )
   assert.deepEqual(shownRows(list.html()), [], 'a refused reader is shown no rows')
 })
@@ -681,7 +688,7 @@ test('collection islands: coming back to a row marks it current', async (t) => {
   await settled()
   assert.match(
     list.html(),
-    /data-ui="ft-row" data-row="b"[^>]*data-current="true"|data-row="b"[^>]*aria-current="true"/,
+    /data-ui="ft-row"(?: class="[^"]*")? data-row="b"[^>]*data-current="true"|data-row="b"[^>]*aria-current="true"/,
   )
 })
 

@@ -81,28 +81,32 @@ export const mediaPanel = (props: MediaPanelProps): TemplateResult => {
   const primary = images.find((image) => image.primary) ?? images[0]
   const labels = { ...defaultLabels, ...props.labels }
   return (
-    <section data-ui="media" data-state={props.status}>
+    <section data-ui="media" class="ks-media" data-state={props.status}>
       {props.status === 'loading' ? (
         loadingState(labels.loading, 2)
       ) : props.status === 'error' ? (
         errorState('E_PRODUCT_MEDIA', props.error ?? labels.loadError, labels.retryHint)
       ) : primary ? (
-        <img data-ui="media-primary" src={primary.src} alt={primary.alt} />
+        <img data-ui="media-primary" class="ks-media-primary" src={primary.src} alt={primary.alt} />
       ) : (
-        <div data-ui="media-placeholder" role="status">
+        <div data-ui="media-placeholder" class="ks-media-placeholder" role="status">
           {props.status === 'unavailable' ? labels.unavailable : labels.empty}
         </div>
       )}
       {props.status === 'ready' && images.length > 0 && (
-        <div data-ui="media-gallery">
+        <div data-ui="media-gallery" class="fd-media-gallery">
           {each(
             images,
             (image) => image.id,
             (image) => (
-              <article data-ui="media-item" data-primary={String(image.primary === true)}>
+              <article
+                data-ui="media-item"
+                class="fd-media-item"
+                data-primary={String(image.primary === true)}
+              >
                 <img src={image.src} alt={image.alt} />
                 {(image.primary || image.actions) && (
-                  <div data-ui="media-item-actions">
+                  <div data-ui="media-item-actions" class="ks-media-item-actions">
                     {image.primary && badge(labels.primary, 'info', 'primary')}
                     {image.actions?.primary && !image.primary && (
                       <form method="post" action={image.actions.primary}>
@@ -140,20 +144,22 @@ export const mediaPanel = (props: MediaPanelProps): TemplateResult => {
           )}
         </div>
       )}
-      <div data-ui="media-actions">
+      <div data-ui="media-actions" class="ks-media-actions">
         {props.uploadControl !== undefined ? (
           props.uploadControl
         ) : props.uploadAction ? (
           <form
             data-ui="media-upload"
+            class="ks-media-upload"
             method="post"
             action={props.uploadAction}
             enctype="multipart/form-data"
           >
-            <label data-ui="media-file-label">
+            <label data-ui="media-file-label" class="ks-media-file-label">
               <span>{labels.choose}</span>
               <input
                 data-ui="media-file-input"
+                class="ks-media-file-input"
                 type="file"
                 name="file"
                 accept="image/*"
@@ -167,7 +173,11 @@ export const mediaPanel = (props: MediaPanelProps): TemplateResult => {
           button({ label: labels.add, disabled: true })
         )}
       </div>
-      {props.extension !== undefined && <div data-ui="media-extension">{props.extension}</div>}
+      {props.extension !== undefined && (
+        <div data-ui="media-extension" class="ks-media-extension">
+          {props.extension}
+        </div>
+      )}
     </section>
   )
 }

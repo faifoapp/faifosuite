@@ -710,7 +710,7 @@ test('a held role is something to open, placed by scope and source, and says whe
   // The role reads as the row's name; its own "view" opens it, described by that name.
   assert.match(
     roles,
-    /<span data-ui="text" id="user-role-a1"[^>]*>(?:<!--k\[?-->)*Chăm sóc khách hàng(?:<!--k\]?-->)*<\/span>/u,
+    /<span data-ui="text"(?: class="[^"]*")? id="user-role-a1"[^>]*>(?:<!--k\[?-->)*Chăm sóc khách hàng(?:<!--k\]?-->)*<\/span>/u,
   )
   assert.match(
     roles,

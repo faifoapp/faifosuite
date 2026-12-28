@@ -59,7 +59,10 @@ test('company create is a full FormPage with stable identity and no premature ch
     ),
   )
 
-  assert.match(html, /data-ui="form-page" data-scope="company-form-page" data-has-aside="false"/)
+  assert.match(
+    html,
+    /data-ui="form-page"(?: class="[^"]*")? data-scope="company-form-page" data-has-aside="false"/,
+  )
   assert.match(html, /id="company-record-form"[^>]*data-layout="default"/)
   assert.match(html, /name="action" value="save"/)
   assert.match(html, /name="id" value="2e71eaf2-8404-4c31-83f6-78f300611250"/)
@@ -131,7 +134,7 @@ test('company detail keeps lifecycle, branches, rejected relations and one-third
   assert.match(html, /<option value="missing-partner" selected="true">/)
   assert.match(html, /<option value="missing-parent" selected="true">/)
   assert.match(html, /name="code"[^>]*value="REJECTED"/)
-  assert.match(html, /data-ui="form-errors" role="alert"/)
+  assert.match(html, /data-ui="form-errors"(?: class="[^"]*")? role="alert"/)
   assert.match(html, /root:company-1|Công ty Két Việt/)
   assert.match(html, /href="\/admin\/companies\/company-1\/branches\/branch-north\?lang=vi"/)
   assert.match(html, /data-tone="neutral" data-value="archived"/)

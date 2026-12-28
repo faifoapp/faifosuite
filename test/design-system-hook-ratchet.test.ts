@@ -332,7 +332,7 @@ test('hook ratchet: a new pair and a stale entry both fail, naming file, selecto
   ])
   assert.deepEqual(report.stale, [{ file: 'b.css', hook: 'tag' }])
   const message = formatHookRatchet(report, 'baseline.json')
-  assert.match(message, /a\.css:2 {2}\[data-ui="badge"\] {2}\.x \[data-ui="badge"\]/)
+  assert.match(message, /a\.css:2 {2}badge {2}\.x \[data-ui="badge"\]/)
   assert.match(message, /Change the component in packages\/faifo-design/)
   assert.match(message, /baseline\.json lists restyles that are gone/)
   assert.match(message, /b\.css {2}tag/)

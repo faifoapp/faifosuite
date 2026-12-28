@@ -110,7 +110,9 @@ test('hospitality properties HTTP: the list is the results island, and a URL the
   assert.match(grouped, /data-island="backend\.search-filter"/)
   assert.match(grouped, /data-ui="ft-group-toggle"/)
   assert.doesNotMatch(grouped, /data-ui="ft-row"/)
-  const open = grouped.match(/data-ui="ft-group-toggle" href="([^"]+)" aria-expanded="false"/)
+  const open = grouped.match(
+    /data-ui="ft-group-toggle"(?: class="[^"]*")? href="([^"]+)" aria-expanded="false"/,
+  )
   assert.ok(open, 'a group must be expandable')
   assert.match(await (await app.client.get(open[1]!.replaceAll('&amp;', '&'))).text(), /data-ui="ft-row"/)
 })

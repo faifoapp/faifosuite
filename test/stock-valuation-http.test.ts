@@ -517,7 +517,7 @@ test('K23 the stock accounting page saves the journal and accounts, and keeps a 
   // The refused picker names the error the form prints under it.
   const errorId = again.match(/aria-describedby="([^"]*cogsAccountId-error)"/)?.[1]
   assert.ok(errorId)
-  assert.match(again, new RegExp(`data-ui="form-error" id="${errorId}"`))
+  assert.match(again, new RegExp(`data-ui="form-error"(?: class="[^"]*")? id="${errorId}"`))
   assert.match(again, /value="kho"/)
   assert.equal((await r.call('stock.getAccountingSetting', {})).journalId, null)
   const saved = await post(setting)

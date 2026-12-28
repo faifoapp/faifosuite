@@ -1,5 +1,5 @@
 @layer faifo.app {
-  [data-ui="chatter"] {
+  .ks-chatter {
     display: grid;
     min-inline-size: 0;
     gap: var(--admin-gap-sm);
@@ -11,43 +11,43 @@
     box-shadow: var(--admin-shadow-card);
   }
 
-  [data-ui="chatter-head"],
-  [data-ui="chatter-compose-actions"],
-  [data-ui="chatter-message-head"] {
+  .ks-chatter-head,
+  .ks-chatter-compose-actions,
+  .ks-chatter-message-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--admin-gap-sm);
   }
 
-  [data-ui="chatter-title"] {
+  .ks-chatter-title {
     margin: 0;
     font-size: 0.9375rem;
   }
 
-  [data-ui="chatter-heading"],
-  [data-ui="chatter-author"],
-  [data-ui="chatter-loading"],
-  [data-ui="chatter-empty"],
-  [data-ui="mail-indicator-icon"] {
+  .ks-chatter-heading,
+  .ks-chatter-author,
+  .ks-chatter-loading,
+  .ks-chatter-empty,
+  .ks-mail-indicator-icon {
     min-inline-size: 0;
   }
 
-  [data-ui="chatter-followers"],
-  [data-ui="chatter-time"] {
+  .ks-chatter-followers,
+  .ks-chatter-time {
     color: var(--admin-ink-muted);
     font-size: 0.8125rem;
   }
 
-  [data-ui="chatter-follow"],
-  [data-ui="chatter-send"] {
+  .ks-chatter-follow,
+  .ks-chatter-send {
     flex: 0 0 auto;
   }
-  [data-ui="chatter-more"] {
+  .ks-chatter-more {
     justify-self: center;
   }
 
-  [data-ui="chatter-composer"] {
+  .ks-chatter-composer {
     display: grid;
     gap: var(--admin-gap-sm);
     padding: var(--admin-gap);
@@ -55,7 +55,7 @@
     background: var(--admin-surface-subtle);
   }
 
-  [data-ui="chatter-kinds"] {
+  .ks-chatter-kinds {
     display: flex;
     flex-wrap: wrap;
     gap: var(--admin-gap-sm);
@@ -63,17 +63,17 @@
     border-block-end: 1px solid var(--admin-line);
   }
 
-  [data-ui="chatter-kind"] {
+  .ks-chatter-kind {
     flex: 0 1 auto;
   }
 
-  [data-ui="chatter-kind"][data-active="true"] {
+  .ks-chatter-kind[data-active="true"] {
     border-color: var(--admin-accent);
     background: var(--admin-accent);
     color: var(--admin-accent-ink);
   }
 
-  [data-ui="chatter-attachment"] {
+  .ks-chatter-attachment {
     display: inline-flex;
     align-items: center;
     gap: var(--admin-gap-xs);
@@ -81,50 +81,50 @@
     font-size: 0.875rem;
   }
 
-  [data-ui="chatter-compose-actions"] > div {
+  .ks-chatter-compose-actions > div {
     display: inline-flex;
     gap: var(--admin-gap-xs);
   }
 
-  [data-ui="chatter-compose-close"] {
+  .ks-chatter-compose-close {
     flex: 0 0 auto;
   }
 
-  [data-ui="chatter-timeline"] {
+  .ks-chatter-timeline {
     display: grid;
     gap: var(--admin-gap-sm);
   }
 
-  [data-ui="chatter-message"] {
+  .ks-chatter-message {
     padding: var(--admin-gap);
     border-inline-start: 3px solid var(--admin-accent);
     border-radius: 0 var(--admin-radius-sm) var(--admin-radius-sm) 0;
     background: var(--admin-surface-subtle);
   }
 
-  [data-ui="chatter-message"][data-kind="note"] {
+  .ks-chatter-message[data-kind="note"] {
     border-inline-start-color: var(--admin-warning);
     background: var(--admin-warning-soft);
     color: var(--admin-status-fixed-ink);
   }
 
-  [data-ui="chatter-message"][data-kind="note"] [data-ui="chatter-time"] {
+  .ks-chatter-message[data-kind="note"] .ks-chatter-time {
     color: var(--admin-status-fixed-ink-secondary);
   }
 
-  [data-ui="chatter-message-body"] {
+  .ks-chatter-message-body {
     margin: var(--admin-gap-xs) 0 0;
     line-height: 1.45;
     white-space: pre-wrap;
   }
 
-  [data-ui="chatter-attachments"] {
+  .ks-chatter-attachments {
     margin: var(--admin-gap-sm) 0 0;
     padding-inline-start: 1.25rem;
     font-size: 0.875rem;
   }
 
-  [data-ui="chatter-deliveries"] {
+  .ks-chatter-deliveries {
     display: flex;
     flex-wrap: wrap;
     gap: var(--admin-gap-xs);
@@ -133,7 +133,7 @@
     list-style: none;
   }
 
-  [data-ui="chatter-delivery"] {
+  .ks-chatter-delivery {
     display: inline-flex;
     gap: var(--admin-gap-xs);
     align-items: center;
@@ -145,17 +145,17 @@
     font-weight: 600;
   }
 
-  [data-ui="chatter-delivery"][data-state="sent"] {
+  .ks-chatter-delivery[data-state="sent"] {
     background: var(--admin-success-soft);
     color: var(--admin-success);
   }
 
-  [data-ui="chatter-delivery"][data-state="failed"] {
+  .ks-chatter-delivery[data-state="failed"] {
     background: var(--admin-danger-soft);
     color: var(--admin-danger);
   }
 
-  [data-ui="chatter-error"] {
+  .ks-chatter-error {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -167,7 +167,7 @@
     color: var(--admin-danger);
   }
 
-  [data-ui="mail-indicator"] {
+  .ks-mail-indicator {
     display: inline-flex;
     min-inline-size: var(--admin-control-height);
     block-size: var(--admin-control-height);
@@ -187,24 +187,24 @@
       color var(--admin-motion-fast);
   }
 
-  [data-ui="mail-indicator"]:hover {
+  .ks-mail-indicator:hover {
     border-color: var(--admin-ink-muted);
     background: var(--admin-surface-hover);
     color: var(--admin-ink);
   }
 
-  [data-ui="mail-indicator-icon"] {
+  .ks-mail-indicator-icon {
     display: inline-flex;
     inline-size: 0.875rem;
     block-size: 0.875rem;
     flex: 0 0 auto;
   }
 
-  [data-ui="mail-indicator-icon"] > [data-ui="icon"] {
+  .ks-mail-indicator-icon > .fd-icon {
     width: 100%;
     height: 100%;
   }
-  [data-ui="mail-indicator-count"] {
+  .ks-mail-indicator-count {
     min-inline-size: 0.75rem;
     color: var(--admin-ink);
     font-size: var(--admin-size-sm);
@@ -215,7 +215,7 @@
   }
 
   @media (max-width: 47.9375rem) {
-    [data-ui="mail-indicator"] {
+    .ks-mail-indicator {
       min-inline-size: 2.75rem;
       block-size: 2.75rem;
     }

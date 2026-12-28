@@ -75,7 +75,7 @@ export type Reply = (href: string) => Promise<Response>
 
 export const settled = () => new Promise<void>((resolve) => setImmediate(resolve))
 export const shownRows = (markup: string) =>
-  [...markup.matchAll(/data-ui="ft-row" data-row="([^"]+)"/g)].map((match) => match[1])
+  [...markup.matchAll(/data-ui="ft-row"(?: class="[^"]*")? data-row="([^"]+)"/g)].map((match) => match[1])
 
 export const rowListHarness = (
   t: TestContext,

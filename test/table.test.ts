@@ -67,12 +67,12 @@ test('table: the menu offers the same list with one column more, or one fewer', 
   const html = render({ shown: ['id'], colsHref: (keys) => `/p?cols=${keys.join(',')}` })
   assert.match(
     html,
-    /data-ui="col-toggle" data-on="true"\s+href="\/p\?cols="/,
+    /data-ui="col-toggle"(?: class="[^"]*")? data-on="true"\s+href="\/p\?cols="/,
     'a column that is on offers the list without it',
   )
 
   const off = render({ shown: [], colsHref: (keys) => `/p?cols=${keys.join(',')}` })
-  assert.match(off, /data-ui="col-toggle" data-on="false"\s+href="\/p\?cols=id"/)
+  assert.match(off, /data-ui="col-toggle"(?: class="[^"]*")? data-on="false"\s+href="\/p\?cols=id"/)
 })
 
 test('table: the column menu is links, because a checkbox would need a handler', () => {
@@ -124,9 +124,13 @@ test('table: reading the chosen columns out of the URL survives junk', () => {
 
 test('table: numbers are right-aligned so a column can be read down', () => {
   const html = render()
-  assert.match(html, /data-ui="col" data-col="qty" data-align="end"/)
-  assert.match(html, /data-ui="cell" data-col="qty" data-align="end"/)
-  assert.match(html, /data-ui="cell" data-col="name" data-align="start"/, 'text stays where it is')
+  assert.match(html, /data-ui="col"(?: class="[^"]*")? data-col="qty" data-align="end"/)
+  assert.match(html, /data-ui="cell"(?: class="[^"]*")? data-col="qty" data-align="end"/)
+  assert.match(
+    html,
+    /data-ui="cell"(?: class="[^"]*")? data-col="name" data-align="start"/,
+    'text stays where it is',
+  )
 })
 
 test('badge: the tone says what it means, and the raw state comes along', () => {
@@ -144,8 +148,8 @@ test('avatar: initials come from the name people answer to', () => {
 
 test('avatar: the name is on the wrapper, so a screen reader is not read initials', () => {
   const html = renderToString(person('Nguyễn Quản Trị'))
-  assert.match(html, /data-ui="avatar" title="Nguyễn Quản Trị" aria-hidden="true"/)
-  assert.match(html, /data-ui="person-name">[\s\S]*Nguyễn Quản Trị/)
+  assert.match(html, /data-ui="avatar"(?: class="[^"]*")? title="Nguyễn Quản Trị" aria-hidden="true"/)
+  assert.match(html, /data-ui="person-name"(?: class="[^"]*")?>[\s\S]*Nguyễn Quản Trị/)
 })
 
 test('table: the application table claims the data-table pattern, so the design system draws it', () => {
@@ -154,13 +158,13 @@ test('table: the application table claims the data-table pattern, so the design 
   // browser's default underline because nothing set `text-decoration`.
   assert.match(render(), /data-ui="table-scroll"[^>]*data-pattern="data-table"/)
   const styles = readFileSync('node_modules/faifo-design/dist/patterns/data-table/styles.css', 'utf8')
-  assert.match(styles, /\[data-ui="row-link"\] \{[^}]*text-decoration: none/u)
+  assert.match(styles, /\.fd-row-link \{[^}]*text-decoration: none/u)
   // A row that is itself a link may still carry its own controls. The row link's
   // overlay covers the whole row, so anything else a reader can press sits above
   // it — otherwise the row swallows the click.
   assert.match(
     styles,
-    /:is\(a, button, summary, input, select, textarea\):not\(\[data-ui="row-link"\]\):not\(\[aria-hidden="true"\]\):not\(\s*\[type="hidden"\]\s*\) \{\s*position: relative;\s*z-index: var\(--faifo-layer-local-raised\);/u,
+    /:is\(a, button, summary, input, select, textarea\):not\(\.fd-row-link\):not\(\[aria-hidden="true"\]\):not\(\s*\[type="hidden"\]\s*\) \{\s*position: relative;\s*z-index: var\(--faifo-layer-local-raised\);/u,
   )
 })
 
@@ -170,7 +174,7 @@ test('table: row actions stay on one line on a wide screen, so every row keeps o
   const styles = readFileSync('node_modules/faifo-design/dist/patterns/data-table/styles.css', 'utf8')
   assert.match(
     styles,
-    /@media \(min-width: 48rem\) \{\s*:where\(\[data-faifo-design\]\)\s*\[data-ui="table-scroll"\]\[data-pattern="data-table"\]\s*\[data-ui="cell"\]\s*> \[data-ui="action-group"\] \{\s*flex-wrap: nowrap;/u,
+    /@media \(min-width: 48rem\) \{\s*:where\(\[data-faifo-design\]\)\s*\.fd-table-scroll\[data-pattern="data-table"\]\s*\.fd-cell\s*> \.fd-action-group \{\s*flex-wrap: nowrap;/u,
   )
 })
 
@@ -189,7 +193,7 @@ test('table: a scrolling row keeps its header, a stacked row carries its own lab
   ] as const)
     assert.match(
       stacked,
-      new RegExp(`data-ui="cell" data-col="${key}"[^>]*data-label="${label}"`),
+      new RegExp(`data-ui="cell"(?: class="[^"]*")? data-col="${key}"[^>]*data-label="${label}"`),
       `${key} carries its label`,
     )
 })

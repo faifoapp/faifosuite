@@ -11,7 +11,10 @@ test('#1817 the rail ? names the guide of the screen fragment navigation shows, 
   const r = await setup(t)
   // A full load of the lots list: the rail holds Help in its slot, named for the lots.
   const lots = await (await r.app.client.get('/admin/stock/lots?lang=vi')).text()
-  assert.match(lots, /<div data-ui="app-switcher-help-slot" data-ket-slot="backend\.app-help">/)
+  assert.match(
+    lots,
+    /<div data-ui="app-switcher-help-slot"(?: class="[^"]*")? data-ket-slot="backend\.app-help">/,
+  )
   assert.equal(labelOf(railHelp(lots)), 'Hướng dẫn Lô hàng')
 
   // Going to Search in Stock, or back to it, swaps the content and keeps the rail: Help comes with it.

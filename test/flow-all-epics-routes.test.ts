@@ -75,13 +75,13 @@ test('flow all epics route: ListPage preserves stable cross-project paging, loca
     /data-ui="record-workspace"|data-ui="form-page"|data-ui="modal-layer"|livedoc\.editor/,
   )
   assert.match(firstText, /data-ui="list-page-title"[^>]*>All epics/)
-  assert.match(firstText, /data-ui="list-page-footer">All epics: 52/)
+  assert.match(firstText, /data-ui="list-page-footer"(?: class="[^"]*")?>All epics: 52/)
   // The search-filter bar replaced the GET search form; what the URL says is
   // still what the page renders, and the old input is gone.
   assert.match(firstHtml, /data-island="backend\.search-filter"/)
   assert.doesNotMatch(firstHtml, /name="q"[^>]*data-ui="chrome-search-input"/)
   assert.equal(firstHtml.match(/data-ui="ft-row"/g)?.length, 50)
-  assert.match(firstText, /data-ui="pager-range">1-50 \/ 52/)
+  assert.match(firstText, /data-ui="pager-range"(?: class="[^"]*")?>1-50 \/ 52/)
   assert.match(
     firstHtml,
     /href="\/admin\/flow\/epics\?q=Release&amp;filter=project%3Aplatform&amp;group=project&amp;lang=en&amp;page=2"/,
@@ -96,7 +96,7 @@ test('flow all epics route: ListPage preserves stable cross-project paging, loca
   const secondText = secondHtml.replace(/<!--k\[?-->/g, '')
   assert.equal(second.status, 200)
   assert.equal(secondHtml.match(/data-ui="ft-row"/g)?.length, 2)
-  assert.match(secondText, /data-ui="pager-range">51-52 \/ 52/)
+  assert.match(secondText, /data-ui="pager-range"(?: class="[^"]*")?>51-52 \/ 52/)
   assert.match(secondHtml, /href="\/admin\/flow\/projects\/sales\/epics\?lang=en"/)
   assert.match(
     secondHtml,

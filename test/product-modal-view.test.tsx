@@ -896,7 +896,7 @@ test('product page: attributes are added from a menu and managed in their own mo
     )
   const html = page({ manageAttributes: true })
   // The section's button opens a menu of the attributes not used yet; choosing one adds its line at once.
-  assert.match(html, /data-ui="menu-panel" id="product-add-attribute-panel" role="menu"/)
+  assert.match(html, /data-ui="menu-panel"(?: class="[^"]*")? id="product-add-attribute-panel" role="menu"/)
   assert.match(html, /name="__state\.attributeKeys" value="size,color"/)
   assert.doesNotMatch(html, /name="__addAttribute"/)
   assert.doesNotMatch(html, /name="__state\.attributeKeys" value="size,size"/)
@@ -1823,7 +1823,9 @@ const counts = (canConfigure = true) => ({
 })
 /** The disclosure of one variant's line, from its summary label to the next line. */
 const line = (html: string, label: string) => {
-  const found = new RegExp(`<span data-ui="disclosure-label">(?:<!--k\\[-->)?${label}`).exec(html)
+  const found = new RegExp(
+    `<span data-ui="disclosure-label"(?: class="[^"]*")?>(?:<!--k\\[-->)?${label}`,
+  ).exec(html)
   if (!found) return ''
   const start = found.index
   const open = html.lastIndexOf('<details', start)
@@ -2130,7 +2132,7 @@ test('product page: a product without attributes has one line, for its default v
   })
   // Without facts for it there is no line, and the empty state stays.
   const plain = render(templateModalDefinition.body!(contextOf(data())))
-  assert.doesNotMatch(plain, /data-ui="disclosure-label">(?:<!--k\[-->)?Serum/)
+  assert.doesNotMatch(plain, /data-ui="disclosure-label"(?: class="[^"]*")?>(?:<!--k\[-->)?Serum/)
 })
 
 test('product page: the unit is a picker that creates a missing unit only for whoever may create one', () => {

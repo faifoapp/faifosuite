@@ -154,7 +154,7 @@ test('accounting overview stays specialized: preserves period, ledger KPIs, dril
   )
   assert.match(html, /Tổng quan kế toán[\s\S]*?Custom/)
   assert.match(html, /aria-current="true"[^>]*href="\/admin\/accounting\?period=2026&amp;lang=vi"/)
-  assert.match(html, /data-ui="date-picker" method="get" action="\/admin\/accounting"/)
+  assert.match(html, /data-ui="date-picker"(?: class="[^"]*")? method="get" action="\/admin\/accounting"/)
   assert.match(html, /name="lang" value="vi"/)
   assert.match(html, /name="dateFrom"[^>]*value="2026-01-01"/)
   assert.match(html, /name="dateTo"[^>]*value="2026-12-31"/)
@@ -165,9 +165,9 @@ test('accounting overview stays specialized: preserves period, ledger KPIs, dril
     html,
     /<a[^>]*data-ui="metric"[^>]*href="\/admin\/accounting\/trial-balance\?dateFrom=2026-01-01&amp;dateTo=2026-12-31&amp;lang=vi"[\s\S]*?Doanh thu thuần/,
   )
-  assert.match(html, /data-ui="delta" data-direction="down" data-sentiment="good"/)
-  assert.match(html, /data-ui="chart" data-kind="line"[\s\S]*?Biểu đồ doanh thu/)
-  assert.match(html, /data-ui="chart" data-kind="doughnut"[\s\S]*?Cơ cấu doanh thu/)
+  assert.match(html, /data-ui="delta"(?: class="[^"]*")? data-direction="down" data-sentiment="good"/)
+  assert.match(html, /data-ui="chart"(?: class="[^"]*")? data-kind="line"[\s\S]*?Biểu đồ doanh thu/)
+  assert.match(html, /data-ui="chart"(?: class="[^"]*")? data-kind="doughnut"[\s\S]*?Cơ cấu doanh thu/)
   assert.match(html, /href="\/admin\/accounting\/general-ledger\?accountId=642&amp;lang=vi"/)
   assert.match(
     html,

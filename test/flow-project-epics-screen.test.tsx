@@ -67,7 +67,7 @@ test('flow project epics: specialized cards preserve project identity, backlog p
   assert.match(textContent, /data-ui="board-page-title"[^>]*>Internal platform/)
   assert.match(textContent, /data-ui="board-page-eyebrow"[^>]*>Epics/)
   assert.match(html, /data-ui="kanban"/)
-  assert.match(html, /data-ui="kanban-card" data-interactive="true"/)
+  assert.match(html, /data-ui="kanban-card"(?: class="[^"]*")? data-interactive="true"/)
   assert.match(html, /href="\/admin\/flow\/epics\/release-one\?lang=en"/)
   assert.match(html, /href="\/admin\/flow\/projects\/platform\/issues\?filter=epic-one&amp;lang=en"/)
   assert.match(textContent, /3 issues/)
@@ -97,7 +97,7 @@ test('flow project epics: rejected two-field create stays in its URL-owned modal
 
   assert.match(html, /data-ui="board-page"[^>]*data-variant="operational"/)
   assert.match(html, /data-ui="kanban"/)
-  assert.match(html, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(html, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(html, /id="flow-project-epic-create-form"/)
   assert.match(html, /action="\/admin\/flow\/projects\/platform\/epics\?lang=en&amp;create=1"/)
   assert.match(html, /name="action" value="save"/)
@@ -106,7 +106,10 @@ test('flow project epics: rejected two-field create stays in its URL-owned modal
   assert.match(html, /name="title"[^>]*value="Draft release"/)
   assert.match(html, /name="color"[^>]*value="#123456"/)
   assert.match(html, /Title is required/)
-  assert.match(html, /data-ui="modal-close" href="\/admin\/flow\/projects\/platform\/epics\?lang=en"/)
+  assert.match(
+    html,
+    /data-ui="modal-close"(?: class="[^"]*")? href="\/admin\/flow\/projects\/platform\/epics\?lang=en"/,
+  )
 })
 
 test('flow project epics: archive refusal is visible without turning creation into a modal', () => {
@@ -121,7 +124,7 @@ test('flow project epics: archive refusal is visible without turning creation in
     ),
   )
 
-  assert.match(html, /data-ui="notice" data-tone="danger"/)
+  assert.match(html, /data-ui="notice"(?: class="[^"]*")? data-tone="danger"/)
   assert.match(html, /That epic is not in this project/)
   assert.match(html, /data-ui="kanban"/)
   assert.doesNotMatch(withoutGlobalSearchDialog(html), /data-ui="modal-layer"/)

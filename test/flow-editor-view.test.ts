@@ -36,7 +36,10 @@ test('flow editor: a run of list items shares one wrapper, a different kind star
   assert.equal(html.match(/<ol /g)?.length, 1)
   // The numbering comes from the wrapper, which is the whole reason a run of
   // items shares one instead of each getting its own.
-  assert.match(html, /<ol data-ui="flow-editor-list" data-kind="ordered"><li[^>]*>three<\/li><\/ol>/)
+  assert.match(
+    html,
+    /<ol data-ui="flow-editor-list"(?: class="[^"]*")? data-kind="ordered"><li[^>]*>three<\/li><\/ol>/,
+  )
   assert.match(html, /<\/ol><p data-block="p" data-index="3">after<\/p>/)
 })
 
@@ -51,10 +54,13 @@ test('flow editor: every block carries the index the binding finds it by', () =>
 test('flow editor: a checklist item keeps its tick box out of the text', () => {
   const html = documentHtml([block('check', [text('Call the vendor')], true)], 'en')
   assert.match(html, /data-checked="true"/)
-  assert.match(html, /<span data-ui="flow-editor-check" contenteditable="false"[^>]*aria-checked="true"/)
+  assert.match(
+    html,
+    /<span data-ui="flow-editor-check"(?: class="[^"]*")? contenteditable="false"[^>]*aria-checked="true"/,
+  )
   // The text lives in its own span: an empty item has no text node, and the
   // caret has to land after the tick box rather than before it.
-  assert.match(html, /<span data-ui="flow-editor-line">Call the vendor<\/span>/)
+  assert.match(html, /<span data-ui="flow-editor-line"(?: class="[^"]*")?>Call the vendor<\/span>/)
 })
 
 test('flow editor: checklist boxes carry one check symbol that only the checked state shows', () => {
@@ -76,12 +82,8 @@ test('flow editor: checklist boxes carry one check symbol that only the checked 
   for (const path of ['packages/faifosuite/src/ui/client/live-doc.css', 'packages/flow-ui/src/styles.css']) {
     const css = readFileSync(path, 'utf8')
     assert.doesNotMatch(css, /flow-editor-check"\][^{]*::(?:after|before)/, path)
-    assert.match(css, /\[data-ui="flow-editor-check"\] > \[data-ui="icon"\] \{[^}]*display: none/, path)
-    assert.match(
-      css,
-      /\[data-ui="flow-editor-check"\]\[aria-checked="true"\] > \[data-ui="icon"\] \{[^}]*display: block/,
-      path,
-    )
+    assert.match(css, /\.ks-flow-editor-check > \.fd-icon \{[^}]*display: none/, path)
+    assert.match(css, /\.ks-flow-editor-check\[aria-checked="true"\] > \.fd-icon \{[^}]*display: block/, path)
   }
 })
 
@@ -89,7 +91,7 @@ test('flow editor: marks nest and their text is escaped', () => {
   const html = documentHtml([block('p', [text('<script>', { bold: true, italic: true, code: true })])], 'en')
   assert.equal(
     html,
-    '<p data-block="p" data-index="0"><i><b><code data-ui="flow-editor-code">&lt;script&gt;</code></b></i></p>',
+    '<p data-block="p" data-index="0"><i><b><code data-ui="flow-editor-code" class="ks-flow-editor-code">&lt;script&gt;</code></b></i></p>',
   )
 })
 
@@ -145,7 +147,7 @@ test('flow editor: whoever is in a block is marked inside it', () => {
   assert.match(html, /<p data-block="p" data-index="1">second<span data-ui="flow-editor-viewer"/)
   // Inert to the binding's own position arithmetic, which walks a block's text
   // and rejects anything the user cannot put a caret in.
-  assert.match(html, /data-ui="flow-editor-viewer" contenteditable="false"/)
+  assert.match(html, /data-ui="flow-editor-viewer"(?: class="[^"]*")? contenteditable="false"/)
 })
 
 test('flow editor: two people in the same block are both marked', () => {
@@ -153,7 +155,7 @@ test('flow editor: two people in the same block are both marked', () => {
     { id: 'u2', name: 'Le Thi Mai', index: 0 },
     { id: 'u3', name: 'Tran Van Binh', index: 0 },
   ])
-  assert.equal(html.match(/flow-editor-viewer/g)?.length, 2)
+  assert.equal(html.match(/data-ui="flow-editor-viewer"/g)?.length, 2)
 })
 
 test('flow editor: nobody else here renders nothing at all', () => {

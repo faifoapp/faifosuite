@@ -34,8 +34,8 @@ test('FaifoTable: descriptive wrapping preserves the complete value and native r
   )
   for (const view of [island, server]) {
     const output = renderToString(view)
-    assert.match(output, /data-ui="ft-cell" data-col="name"[^>]*data-wrap="true"/)
-    assert.doesNotMatch(output, /data-ui="ft-cell" data-col="price"[^>]*data-wrap=/)
+    assert.match(output, /data-ui="ft-cell"(?: class="[^"]*")? data-col="name"[^>]*data-wrap="true"/)
+    assert.doesNotMatch(output, /data-ui="ft-cell"(?: class="[^"]*")? data-col="price"[^>]*data-wrap=/)
     assert.match(output, /href="\/products\/item"/)
     assert.ok(output.includes(name))
   }
@@ -156,7 +156,7 @@ test('FaifoTable: URL-driven pagination and sorting preserve the server state', 
     }).view(),
   )
   assert.match(html, /aria-sort="ascending"/)
-  assert.match(html, /<a data-ui="ft-sort-button" href="\?sort=name:desc&amp;page=1"/)
+  assert.match(html, /<a data-ui="ft-sort-button"(?: class="[^"]*")? href="\?sort=name:desc&amp;page=1"/)
   assert.match(html, /31–60 \/ 70/)
   assert.match(html, /data-direction="next" href="\?page=3"/)
   assert.doesNotMatch(html, /<button data-ui="ft-pager-button"/)

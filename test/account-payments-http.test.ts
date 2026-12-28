@@ -80,7 +80,7 @@ test('payments HTTP separates a filtered ListPage from its stable full FormPage'
   const create = await app.client.get(`${path}/new?lang=vi&returnTo=${encodeURIComponent(returnTo)}`)
   const createHtml = await create.text()
   assert.equal(create.status, 200)
-  assert.match(createHtml, /data-ui="form-page" data-scope="account-payment-form-page"/)
+  assert.match(createHtml, /data-ui="form-page"(?: class="[^"]*")? data-scope="account-payment-form-page"/)
   assert.match(createHtml, /id="payment-register-form"/)
   for (const name of [
     'name',

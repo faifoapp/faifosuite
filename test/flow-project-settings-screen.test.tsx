@@ -65,5 +65,5 @@ test('project settings keeps specialized collections and opens short editors in 
   assert.match(open, /name="action" value="saveColumn"/)
   assert.match(open, /name="id" value="draft-id"/)
   assert.match(open, /name="idempotencyKey" value="draft-key"/)
-  assert.match(open, /data-ui="form-errors" role="alert"/)
+  assert.match(open, /data-ui="form-errors"(?: class="[^"]*")? role="alert"/)
 })

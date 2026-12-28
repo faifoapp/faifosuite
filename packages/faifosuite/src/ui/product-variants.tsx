@@ -81,16 +81,18 @@ export type ProductVariantManagementOptions = {
 const attributeTable = (options: ProductVariantManagementOptions['attributes']): TemplateResult => (
   <>
     {options.lines.length ? (
-      <div data-ui="table-scroll" data-product-table="attributes">
-        <table data-ui="table">
+      <div data-ui="table-scroll" class="fd-table-scroll" data-product-table="attributes">
+        <table data-ui="table" class="fd-table">
           <thead>
             <tr>
-              <th data-ui="col" data-product-grip="true" aria-label={options.sortLabel} />
-              <th data-ui="col" data-priority="primary">
+              <th data-ui="col" class="fd-col" data-product-grip="true" aria-label={options.sortLabel} />
+              <th data-ui="col" class="fd-col" data-priority="primary">
                 {options.columns.name}
               </th>
-              <th data-ui="col">{options.columns.values}</th>
-              <th data-ui="col" data-align="end">
+              <th data-ui="col" class="fd-col">
+                {options.columns.values}
+              </th>
+              <th data-ui="col" class="fd-col" data-align="end">
                 {options.columns.actions}
               </th>
             </tr>
@@ -100,21 +102,26 @@ const attributeTable = (options: ProductVariantManagementOptions['attributes']):
               options.lines,
               (line) => line.id,
               (line) => (
-                <tr data-ui="row" data-row={line.id}>
-                  <td data-ui="cell" data-product-grip="true">
+                <tr data-ui="row" class="fd-row" data-row={line.id}>
+                  <td data-ui="cell" class="fd-cell" data-product-grip="true">
                     {icon('grip-vertical')}
                   </td>
-                  <td data-ui="cell" data-priority="primary">
+                  <td data-ui="cell" class="fd-cell" data-priority="primary">
                     <strong>{line.name}</strong>
                   </td>
-                  <td data-ui="cell" data-product-values="true">
+                  <td data-ui="cell" class="fd-cell" data-product-values="true">
                     {inline([
                       ...line.values.map((value) => badge(value)),
                       countBadge(line.values.length, `${line.name}: ${line.values.length}`),
                     ])}
                   </td>
-                  <td data-ui="cell" data-align="end">
-                    <div data-ui="action-group" role="group" aria-label={options.columns.actions}>
+                  <td data-ui="cell" class="fd-cell" data-align="end">
+                    <div
+                      data-ui="action-group"
+                      class="fd-action-group"
+                      role="group"
+                      aria-label={options.columns.actions}
+                    >
                       {iconButton({
                         label: options.editLabel,
                         icon: 'pencil',
@@ -124,6 +131,7 @@ const attributeTable = (options: ProductVariantManagementOptions['attributes']):
                       })}
                       <form
                         data-ui="record-form"
+                        class="fd-record-form"
                         data-layout="actions"
                         method="post"
                         action={line.removeAction}
@@ -145,11 +153,11 @@ const attributeTable = (options: ProductVariantManagementOptions['attributes']):
         </table>
       </div>
     ) : (
-      <p data-ui="section-description" data-product-empty="true">
+      <p data-ui="section-description" class="fd-section-description" data-product-empty="true">
         {options.empty}
       </p>
     )}
-    <details data-ui="surface" data-product-attribute-add="true">
+    <details data-ui="surface" class="fd-surface" data-product-attribute-add="true">
       <summary>
         {icon('plus')}
         <span>{options.addLabel}</span>
@@ -162,31 +170,38 @@ const attributeTable = (options: ProductVariantManagementOptions['attributes']):
 const variantTable = (options: ProductVariantManagementOptions['variants']): TemplateResult => (
   <>
     {options.rows.length ? (
-      <div data-ui="table-scroll" data-product-table="variants">
-        <table data-ui="table">
+      <div data-ui="table-scroll" class="fd-table-scroll" data-product-table="variants">
+        <table data-ui="table" class="fd-table">
           <thead>
             <tr>
-              <th data-ui="select-col">
+              <th data-ui="select-col" class="fd-select-col">
                 <input
                   data-ui="select-all"
+                  class="fd-select-all"
                   type="checkbox"
                   autocomplete="off"
                   aria-label={options.selectAllLabel}
                 />
               </th>
-              <th data-ui="col" data-priority="primary">
+              <th data-ui="col" class="fd-col" data-priority="primary">
                 {options.columns.code}
               </th>
-              <th data-ui="col">{options.columns.values}</th>
-              <th data-ui="col">{options.columns.sku}</th>
-              <th data-ui="col" data-align="end">
+              <th data-ui="col" class="fd-col">
+                {options.columns.values}
+              </th>
+              <th data-ui="col" class="fd-col">
+                {options.columns.sku}
+              </th>
+              <th data-ui="col" class="fd-col" data-align="end">
                 {options.columns.price}
               </th>
-              <th data-ui="col" data-align="end">
+              <th data-ui="col" class="fd-col" data-align="end">
                 {options.columns.stock}
               </th>
-              <th data-ui="col">{options.columns.state}</th>
-              <th data-ui="col" data-align="end">
+              <th data-ui="col" class="fd-col">
+                {options.columns.state}
+              </th>
+              <th data-ui="col" class="fd-col" data-align="end">
                 {options.columns.actions}
               </th>
             </tr>
@@ -196,39 +211,45 @@ const variantTable = (options: ProductVariantManagementOptions['variants']): Tem
               options.rows,
               (row) => row.id,
               (row) => (
-                <tr data-ui="row" data-row={row.id} data-row-href={row.href}>
-                  <td data-ui="select-cell">
+                <tr data-ui="row" class="fd-row" data-row={row.id} data-row-href={row.href}>
+                  <td data-ui="select-cell" class="fd-select-cell">
                     <input
                       data-ui="row-select"
+                      class="fd-row-select"
                       type="checkbox"
                       autocomplete="off"
                       aria-label={`${options.selectRowLabel}: ${row.code}`}
                     />
                   </td>
-                  <td data-ui="cell" data-priority="primary">
+                  <td data-ui="cell" class="fd-cell" data-priority="primary">
                     <strong>{row.code}</strong>
                   </td>
-                  <td data-ui="cell" data-product-values="true">
+                  <td data-ui="cell" class="fd-cell" data-product-values="true">
                     {row.values.length ? inline(row.values.map((value) => badge(value))) : '—'}
                   </td>
-                  <td data-ui="cell" data-kind="identifier">
+                  <td data-ui="cell" class="fd-cell" data-kind="identifier">
                     {row.sku}
                   </td>
-                  <td data-ui="cell" data-kind="currency" data-align="end">
+                  <td data-ui="cell" class="fd-cell" data-kind="currency" data-align="end">
                     {row.price}
                   </td>
-                  <td data-ui="cell" data-kind="number" data-align="end">
+                  <td data-ui="cell" class="fd-cell" data-kind="number" data-align="end">
                     {row.stock}
                   </td>
-                  <td data-ui="cell" data-kind="status">
+                  <td data-ui="cell" class="fd-cell" data-kind="status">
                     {badge(
                       row.stateLabel,
                       row.active ? 'positive' : 'neutral',
                       row.active ? 'active' : 'archived',
                     )}
                   </td>
-                  <td data-ui="cell" data-align="end">
-                    <div data-ui="action-group" role="group" aria-label={options.columns.actions}>
+                  <td data-ui="cell" class="fd-cell" data-align="end">
+                    <div
+                      data-ui="action-group"
+                      class="fd-action-group"
+                      role="group"
+                      aria-label={options.columns.actions}
+                    >
                       {iconButton({
                         label: options.editLabel,
                         icon: 'pencil',
@@ -252,19 +273,19 @@ const variantTable = (options: ProductVariantManagementOptions['variants']): Tem
         </table>
       </div>
     ) : (
-      <p data-ui="section-description" data-product-empty="true">
+      <p data-ui="section-description" class="fd-section-description" data-product-empty="true">
         {options.empty}
       </p>
     )}
-    <footer data-ui="inline" data-product-pagination="true">
+    <footer data-ui="inline" class="fd-inline" data-product-pagination="true">
       <label>
         <span>{options.displayLabel}</span>
-        <select data-ui="form-control" disabled aria-label={options.displayLabel}>
+        <select data-ui="form-control" class="ks-form-control" disabled aria-label={options.displayLabel}>
           <option>10</option>
         </select>
       </label>
       <span>{options.rangeLabel}</span>
-      <nav data-ui="action-group" aria-label={options.rangeLabel}>
+      <nav data-ui="action-group" class="fd-action-group" aria-label={options.rangeLabel}>
         {options.previousHref
           ? iconButton({
               label: options.previousLabel,
@@ -304,28 +325,39 @@ const variantTable = (options: ProductVariantManagementOptions['variants']): Tem
 
 export const productVariantManagement = (options: ProductVariantManagementOptions): TemplateResult => (
   <div data-scope="product-variants">
-    <section data-ui="section" data-product-panel="attributes">
-      <header data-ui="section-head">
+    <section data-ui="section" class="fd-section" data-product-panel="attributes">
+      <header data-ui="section-head" class="fd-section-head">
         <div>
-          <h2 data-ui="section-title">{options.attributes.title}</h2>
-          <p data-ui="section-description">{options.attributes.description}</p>
+          <h2 data-ui="section-title" class="fd-section-title">
+            {options.attributes.title}
+          </h2>
+          <p data-ui="section-description" class="fd-section-description">
+            {options.attributes.description}
+          </p>
         </div>
-        <div data-ui="section-actions">
+        <div data-ui="section-actions" class="fd-section-actions">
           {button({ label: options.attributes.sortLabel, icon: 'sliders-horizontal', variant: 'tertiary' })}
         </div>
       </header>
-      <div data-ui="section-body">{attributeTable(options.attributes)}</div>
+      <div data-ui="section-body" class="fd-section-body">
+        {attributeTable(options.attributes)}
+      </div>
     </section>
-    <section data-ui="section" data-product-panel="variants">
-      <header data-ui="section-head">
+    <section data-ui="section" class="fd-section" data-product-panel="variants">
+      <header data-ui="section-head" class="fd-section-head">
         <div>
-          <h2 data-ui="section-title">{options.variants.title}</h2>
-          <p data-ui="section-description">{options.variants.description}</p>
+          <h2 data-ui="section-title" class="fd-section-title">
+            {options.variants.title}
+          </h2>
+          <p data-ui="section-description" class="fd-section-description">
+            {options.variants.description}
+          </p>
         </div>
-        <div data-ui="section-actions">
+        <div data-ui="section-actions" class="fd-section-actions">
           <form
             id="product-variant-generate-form"
             data-ui="record-form"
+            class="fd-record-form"
             data-layout="actions"
             method="post"
             action={options.variants.generateAction}
@@ -346,7 +378,9 @@ export const productVariantManagement = (options: ProductVariantManagementOption
           })}
         </div>
       </header>
-      <div data-ui="section-body">{variantTable(options.variants)}</div>
+      <div data-ui="section-body" class="fd-section-body">
+        {variantTable(options.variants)}
+      </div>
     </section>
   </div>
 )

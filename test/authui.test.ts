@@ -135,11 +135,13 @@ test('backend: signed in, the context toolbar says who and offers the way out', 
     .get('set-cookie')!
     .split(';')[0]!
   const html = await (await fetch(`${at}/admin`, { headers: { ...HTML, cookie: jar } })).text()
-  const foot = (html.match(/<header data-ui="app-location-bar">[\s\S]*?<\/header>/)?.[0] ?? '').replace(
-    /<!--[^>]*-->/g,
-    '',
+  const foot = (
+    html.match(/<header data-ui="app-location-bar"(?: class="[^"]*")?>[\s\S]*?<\/header>/)?.[0] ?? ''
+  ).replace(/<!--[^>]*-->/g, '')
+  assert.match(
+    foot,
+    /data-ui="viewer-name"(?: class="[^"]*")?><a href="\/admin\/profile">Nguyễn Quản Trị<\/a>/,
   )
-  assert.match(foot, /data-ui="viewer-name"><a href="\/admin\/profile">Nguyễn Quản Trị<\/a>/)
   assert.match(foot, /data-ui="signout"[^>]*action="\/logout"/)
   await b.close()
 })

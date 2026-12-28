@@ -49,17 +49,25 @@ export const scheduleBoard = (o: {
   if (!o.rows.length) return <>{o.empty}</>
   const template = columns(o.days.length)
   return (
-    <div data-ui="schedule-scroll">
-      <div data-ui="schedule" style={{ minWidth: `${12 + o.days.length * 6.5}rem` }}>
-        <header data-ui="schedule-head" style={{ gridTemplateColumns: template }}>
-          <div data-ui="schedule-corner">{o.corner}</div>
+    <div data-ui="schedule-scroll" class="ks-schedule-scroll">
+      <div data-ui="schedule" class="ks-schedule" style={{ minWidth: `${12 + o.days.length * 6.5}rem` }}>
+        <header data-ui="schedule-head" class="ks-schedule-head" style={{ gridTemplateColumns: template }}>
+          <div data-ui="schedule-corner" class="ks-schedule-corner">
+            {o.corner}
+          </div>
           {each(
             o.days,
             (day) => day.key,
             (day) => (
-              <div data-ui="schedule-day" data-today={String(day.today === true)}>
-                <span data-ui="schedule-day-label">{day.label}</span>
-                {!!day.detail && <span data-ui="schedule-day-detail">{day.detail}</span>}
+              <div data-ui="schedule-day" class="ks-schedule-day" data-today={String(day.today === true)}>
+                <span data-ui="schedule-day-label" class="ks-schedule-day-label">
+                  {day.label}
+                </span>
+                {!!day.detail && (
+                  <span data-ui="schedule-day-detail" class="ks-schedule-day-detail">
+                    {day.detail}
+                  </span>
+                )}
               </div>
             ),
           )}
@@ -70,12 +78,19 @@ export const scheduleBoard = (o: {
           (row) => (
             <div
               data-ui="schedule-row"
+              class="ks-schedule-row"
               data-state={row.state ?? null}
               style={{ gridTemplateColumns: template }}
             >
-              <div data-ui="schedule-row-label" style={{ gridColumn: '1' }}>
-                <span data-ui="schedule-row-name">{row.label}</span>
-                {!!row.detail && <span data-ui="schedule-row-detail">{row.detail}</span>}
+              <div data-ui="schedule-row-label" class="ks-schedule-row-label" style={{ gridColumn: '1' }}>
+                <span data-ui="schedule-row-name" class="ks-schedule-row-name">
+                  {row.label}
+                </span>
+                {!!row.detail && (
+                  <span data-ui="schedule-row-detail" class="ks-schedule-row-detail">
+                    {row.detail}
+                  </span>
+                )}
               </div>
               {each(
                 o.days,
@@ -83,6 +98,7 @@ export const scheduleBoard = (o: {
                 (day, index) => (
                   <div
                     data-ui="schedule-cell"
+                    class="ks-schedule-cell"
                     data-today={String(day.today === true)}
                     style={{ gridColumn: String(index + 2) }}
                   />
@@ -94,12 +110,19 @@ export const scheduleBoard = (o: {
                 (event) => {
                   const content = (
                     <>
-                      <strong data-ui="schedule-event-title">{event.label}</strong>
-                      {!!event.detail && <span data-ui="schedule-event-detail">{event.detail}</span>}
+                      <strong data-ui="schedule-event-title" class="ks-schedule-event-title">
+                        {event.label}
+                      </strong>
+                      {!!event.detail && (
+                        <span data-ui="schedule-event-detail" class="ks-schedule-event-detail">
+                          {event.detail}
+                        </span>
+                      )}
                     </>
                   )
                   const props = {
                     'data-ui': 'schedule-event',
+                    class: 'ks-schedule-event',
                     'data-tone': event.tone ?? 'neutral',
                     'data-state': event.state ?? null,
                     style: { gridColumn: `${event.start + 2} / span ${Math.max(1, event.span)}` },

@@ -47,7 +47,7 @@ export const stack = (
  * not what JSX hands a component.
  */
 export const columns = (items: readonly JSXChild[], gap: 'default' | 'loose' = 'default'): TemplateResult => (
-  <div data-ui="columns" data-gap={gap}>
+  <div data-ui="columns" class="ks-columns" data-gap={gap}>
     {each(
       items,
       (_, i) => i,
@@ -65,16 +65,32 @@ export const section = (o: {
   eyebrow?: string | null
   actions?: JSXChild
 }): TemplateResult => (
-  <section data-ui="section">
-    <header data-ui="section-head">
+  <section data-ui="section" class="fd-section">
+    <header data-ui="section-head" class="fd-section-head">
       <div>
-        {!!o.eyebrow && <p data-ui="section-eyebrow">{o.eyebrow}</p>}
-        <h2 data-ui="section-title">{o.title}</h2>
-        {!!o.description && <p data-ui="section-description">{o.description}</p>}
+        {!!o.eyebrow && (
+          <p data-ui="section-eyebrow" class="fd-section-eyebrow">
+            {o.eyebrow}
+          </p>
+        )}
+        <h2 data-ui="section-title" class="fd-section-title">
+          {o.title}
+        </h2>
+        {!!o.description && (
+          <p data-ui="section-description" class="fd-section-description">
+            {o.description}
+          </p>
+        )}
       </div>
-      {o.actions !== undefined && <div data-ui="section-actions">{o.actions}</div>}
+      {o.actions !== undefined && (
+        <div data-ui="section-actions" class="fd-section-actions">
+          {o.actions}
+        </div>
+      )}
     </header>
-    <div data-ui="section-body">{o.body}</div>
+    <div data-ui="section-body" class="fd-section-body">
+      {o.body}
+    </div>
   </section>
 )
 
@@ -83,7 +99,12 @@ export const surface = (o: {
   tone?: 'default' | 'subtle'
   padding?: 'compact' | 'default' | 'none'
 }): TemplateResult => (
-  <div data-ui="surface" data-tone={o.tone ?? 'default'} data-padding={o.padding ?? 'default'}>
+  <div
+    data-ui="surface"
+    class="fd-surface"
+    data-tone={o.tone ?? 'default'}
+    data-padding={o.padding ?? 'default'}
+  >
     {o.body}
   </div>
 )
@@ -136,20 +157,33 @@ export const metric = (o: {
   // no dot either: one marker to a card, and the glyph is already the marker.
   const attributes = {
     'data-ui': 'metric',
+    class: 'fd-metric',
     'data-tone': o.tone ?? 'neutral',
     'data-dot': String(TONES.has(o.tone ?? '') && o.icon === undefined),
   }
   const body = (
     <>
       {o.icon !== undefined && (
-        <span data-ui="metric-icon" aria-hidden="true">
+        <span data-ui="metric-icon" class="fd-metric-icon" aria-hidden="true">
           {o.icon}
         </span>
       )}
-      <p data-ui="metric-label">{o.label}</p>
-      <p data-ui="metric-value">{o.value}</p>
-      {o.trend !== undefined && <p data-ui="metric-trend">{o.trend}</p>}
-      {!!o.detail && <p data-ui="metric-detail">{o.detail}</p>}
+      <p data-ui="metric-label" class="fd-metric-label">
+        {o.label}
+      </p>
+      <p data-ui="metric-value" class="fd-metric-value">
+        {o.value}
+      </p>
+      {o.trend !== undefined && (
+        <p data-ui="metric-trend" class="ks-metric-trend">
+          {o.trend}
+        </p>
+      )}
+      {!!o.detail && (
+        <p data-ui="metric-detail" class="fd-metric-detail">
+          {o.detail}
+        </p>
+      )}
     </>
   )
   return o.href ? (

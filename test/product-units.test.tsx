@@ -784,7 +784,7 @@ const harness = (t: TestContext, start = '/admin/product/uoms', first?: Reply) =
 
 const settled = () => new Promise<void>((resolve) => setImmediate(resolve))
 const shownRows = (markup: string) =>
-  [...markup.matchAll(/data-ui="ft-row" data-row="([^"]+)"/g)].map((match) => match[1])
+  [...markup.matchAll(/data-ui="ft-row"(?: class="[^"]*")? data-row="([^"]+)"/g)].map((match) => match[1])
 
 test('unit list address: filters and folded families stay, record and dialog state does not', () => {
   const query = unitQuery(

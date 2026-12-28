@@ -3,10 +3,10 @@ body { margin: 0; }
 [data-demo-app] { min-height: 100dvh; background: var(--faifo-page-bg); }
 .demo-muted { font-size: var(--faifo-text-sm); color: var(--faifo-text-muted); }
 .demo-navigation-footer { display: grid; gap: var(--faifo-space-4); }
-.demo-navigation-footer [data-ui="inline"] { flex-wrap: nowrap; }
+.demo-navigation-footer .fd-inline { flex-wrap: nowrap; }
 .demo-navigation-footer strong { display: block; color: var(--faifo-text-main); font-size: var(--faifo-text-sm); }
-.demo-surface-fill, .demo-surface-fill > [data-ui="surface"] { height: 100%; }
-[data-demo-board][data-filtered="true"] > [data-ui="grid"] { grid-template-columns: minmax(0, 1fr); }
+.demo-surface-fill, .demo-surface-fill > .fd-surface { height: 100%; }
+[data-demo-board][data-filtered="true"] > .fd-grid { grid-template-columns: minmax(0, 1fr); }
 :is(#today, #workflow, #recent, #priority, #updates) { scroll-margin-top: var(--faifo-space-4); }
 .demo-overview-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--faifo-layout-gap); align-items: stretch; }
 .demo-bars { display: grid; gap: var(--faifo-space-4); }
@@ -22,12 +22,12 @@ body { margin: 0; }
 [data-demo-app] #bulk-form { display: none; }
 @media (max-width: 64rem) { .demo-overview-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 48rem) {
-  [data-demo-app] :is([data-ui="dashboard-page-actions"], [data-ui="list-page-actions"], [data-ui="record-page-actions"]) > [data-ui="action-group"] {
+  [data-demo-app] :is(.fd-dashboard-page-actions, .fd-list-page-actions, .fd-record-page-actions) > .fd-action-group {
     display: grid;
     width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  [data-demo-app] :is([data-ui="dashboard-page-actions"], [data-ui="list-page-actions"], [data-ui="record-page-actions"]) [data-ui="action"] {
+  [data-demo-app] :is(.fd-dashboard-page-actions, .fd-list-page-actions, .fd-record-page-actions) .fd-action {
     width: 100%;
   }
 }

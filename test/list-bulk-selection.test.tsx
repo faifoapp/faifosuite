@@ -10,9 +10,9 @@ test('bulk-only slots hide on the server through nested empty extension fragment
   // biome-ignore lint/complexity/noUselessFragments: Regression fixtures intentionally include empty and nested fragment results.
   for (const extra of [undefined, null, false, '', [], <></>, <>{[null, [], <></>]}</>]) {
     const html = renderToString(page('bulk', extra))
-    assert.match(html, /data-ui="list-page-tools" hidden/)
-    assert.match(html, /data-ui="bulk-form" id="bulk"[^>]* hidden/)
-    assert.match(html, /data-ui="row-select" form="bulk"/)
+    assert.match(html, /data-ui="list-page-tools"(?: class="[^"]*")? hidden/)
+    assert.match(html, /data-ui="bulk-form"(?: class="[^"]*")? id="bulk"[^>]* hidden/)
+    assert.match(html, /data-ui="row-select"(?: class="[^"]*")? form="bulk"/)
     assert.match(html, /name="token" value="preserved"/)
     assert.match(
       html,
@@ -23,20 +23,23 @@ test('bulk-only slots hide on the server through nested empty extension fragment
     const product = renderToString(
       productsScreen(translate, { chrome: { selection: selection('products') } }, null, extra),
     )
-    assert.match(product, /data-ui="list-page-tools" hidden/)
+    assert.match(product, /data-ui="list-page-tools"(?: class="[^"]*")? hidden/)
   }
   for (const extra of [
     <button type="button">Export</button>,
     <>Export</>,
     [null, <a href="/export">Export</a>],
   ])
-    assert.doesNotMatch(renderToString(page('bulk', extra)), /data-ui="list-page-tools" hidden/)
+    assert.doesNotMatch(
+      renderToString(page('bulk', extra)),
+      /data-ui="list-page-tools"(?: class="[^"]*")? hidden/,
+    )
   const noPrimary = renderToString(page('no-primary', undefined, null))
   assert.doesNotMatch(noPrimary, /href="\/new"/)
   assert.match(noPrimary, /data-ui="list-page-actions"[^>]* hidden/)
   const customPrimary = renderToString(page('custom', undefined, <button type="button">Custom</button>))
   assert.doesNotMatch(customPrimary, /href="\/new"/)
-  assert.match(customPrimary, /Custom[\s\S]*?data-ui="list-page-tools" hidden/)
+  assert.match(customPrimary, /Custom[\s\S]*?data-ui="list-page-tools"(?: class="[^"]*")? hidden/)
   const unadorned = renderToString(
     <PublicListPage
       title="Embedded"
@@ -45,5 +48,5 @@ test('bulk-only slots hide on the server through nested empty extension fragment
       body="Rows"
     />,
   )
-  assert.doesNotMatch(unadorned, /data-ui="list-page-tools" hidden/)
+  assert.doesNotMatch(unadorned, /data-ui="list-page-tools"(?: class="[^"]*")? hidden/)
 })

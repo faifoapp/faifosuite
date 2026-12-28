@@ -63,7 +63,7 @@ test('a Commerce session works in one company and switches through the working c
 
   const path = '/admin/context?lang=en'
   const html = await (await app.client.get(path)).text()
-  assert.match(html, /data-ui="form-page" data-scope="working-context-page"/)
+  assert.match(html, /data-ui="form-page"(?: class="[^"]*")? data-scope="working-context-page"/)
   assert.match(html, /action="\/admin\/context\?lang=en"/)
   assert.match(html, /<select[^>]*name="companyId"/)
   assert.doesNotMatch(html, /name="company\./)

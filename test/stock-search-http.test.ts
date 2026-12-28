@@ -69,7 +69,7 @@ type Client = { request: (path: string, init?: RequestInit) => Promise<Response>
 /** Where the topbar search of the page at `path` goes. */
 const topbarSearch = async (client: Client, path: string) => {
   const markup = await (await client.request(path)).text()
-  const href = /data-ui="global-search-trigger" href="([^"]*)"/.exec(markup)?.[1] ?? ''
+  const href = /data-ui="global-search-trigger"(?: class="[^"]*")? href="([^"]*)"/.exec(markup)?.[1] ?? ''
   return new URL(href.replaceAll('&amp;', '&'), 'http://ket.local').pathname
 }
 /** What the search answers for `q`, each row as [kind, number, for, source document, status]. */

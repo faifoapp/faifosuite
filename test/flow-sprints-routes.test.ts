@@ -61,7 +61,7 @@ test('sprint route keeps collection context, stable rejected create state and ex
   assert.equal(rejected.status, 200)
   assert.equal(hidden(rejectedHtml, 'id'), id)
   assert.equal(hidden(rejectedHtml, 'idempotencyKey'), idempotencyKey)
-  assert.match(rejectedHtml, /data-ui="form-errors" role="alert"/)
+  assert.match(rejectedHtml, /data-ui="form-errors"(?: class="[^"]*")? role="alert"/)
 
   const saved = await app.client.post(
     path,

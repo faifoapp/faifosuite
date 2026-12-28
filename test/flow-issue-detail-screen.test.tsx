@@ -121,7 +121,7 @@ test('flow issue detail: FormPage keeps record identity, collaboration and opera
   const html = renderToString(issueDetailScreen(translate, {}, row, options))
   const textContent = html.replace(/<!--k\[?-->/g, '')
 
-  assert.match(html, /data-ui="form-page" data-scope="flow-issue-detail-form-page"/)
+  assert.match(html, /data-ui="form-page"(?: class="[^"]*")? data-scope="flow-issue-detail-form-page"/)
   assert.doesNotMatch(html, /data-ui="record-workspace"/)
   assert.match(textContent, /data-ui="form-page-title"[^>]*>Finish login/)
   assert.match(textContent, /data-ui="form-page-meta"[\s\S]*?Internal platform/)
@@ -157,7 +157,7 @@ test('flow issue detail: one-field status action is a URL-owned modal with rejec
   )
 
   assert.match(html, /data-ui="form-page"/)
-  assert.match(html, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(html, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(html, /id="flow-issue-move-form"/)
   assert.match(html, /action="\/admin\/flow\/issues\/issue-login\?lang=en&amp;dialog=move"/)
   assert.match(html, /name="action" value="move"/)
@@ -165,5 +165,8 @@ test('flow issue detail: one-field status action is a URL-owned modal with rejec
   assert.match(html, /name="idempotencyKey" value="issue-detail-once"/)
   assert.match(html, /<option value="missing" selected="true">/)
   assert.match(html, /That status is unavailable/)
-  assert.match(html, /data-ui="modal-close" href="\/admin\/flow\/issues\/issue-login\?lang=en"/)
+  assert.match(
+    html,
+    /data-ui="modal-close"(?: class="[^"]*")? href="\/admin\/flow\/issues\/issue-login\?lang=en"/,
+  )
 })

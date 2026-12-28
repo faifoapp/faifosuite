@@ -7,7 +7,7 @@ import type { JSXChild } from '@faifoapp/ketjs-view'
 
 /** Initials standing for a party the kit ships no brand mark of, such as a carrier. */
 export const Monogram = ({ text }: { text: string }) => (
-  <span data-ui="monogram" aria-hidden="true">
+  <span data-ui="monogram" class="ks-monogram" aria-hidden="true">
     {text}
   </span>
 )
@@ -29,9 +29,9 @@ export const ChoiceChips = (props: {
   chips: readonly ChoiceChip[]
   disabled?: boolean
 }) => (
-  <div data-ui="choice-chips" role="radiogroup" aria-label={props.label}>
+  <div data-ui="choice-chips" class="ks-choice-chips" role="radiogroup" aria-label={props.label}>
     {props.chips.map((chip) => (
-      <label data-ui="choice-chip" data-monogram={chip.monogram ? true : null}>
+      <label data-ui="choice-chip" class="ks-choice-chip" data-monogram={chip.monogram ? true : null}>
         <input
           type="radio"
           name={props.name}
@@ -41,8 +41,14 @@ export const ChoiceChips = (props: {
           autocomplete="off"
         />
         {chip.monogram ? <Monogram text={chip.monogram} /> : null}
-        <span data-ui="choice-chip-label">{chip.label}</span>
-        {chip.meta ? <span data-ui="choice-chip-meta">{chip.meta}</span> : null}
+        <span data-ui="choice-chip-label" class="ks-choice-chip-label">
+          {chip.label}
+        </span>
+        {chip.meta ? (
+          <span data-ui="choice-chip-meta" class="ks-choice-chip-meta">
+            {chip.meta}
+          </span>
+        ) : null}
       </label>
     ))}
   </div>
@@ -70,11 +76,18 @@ export const ChoiceCards = (props: {
   required?: boolean
   disabled?: boolean
 }) => (
-  <div data-ui="choice-panel">
-    <div data-ui="choice-caption">{props.caption}</div>
-    <div data-ui="choice-cards" role="radiogroup" aria-label={props.label}>
+  <div data-ui="choice-panel" class="ks-choice-panel">
+    <div data-ui="choice-caption" class="ks-choice-caption">
+      {props.caption}
+    </div>
+    <div data-ui="choice-cards" class="ks-choice-cards" role="radiogroup" aria-label={props.label}>
       {props.cards.map((card) => (
-        <label data-ui="choice-card" data-party={card.party ? true : null} hidden={card.hidden ? true : null}>
+        <label
+          data-ui="choice-card"
+          class="ks-choice-card"
+          data-party={card.party ? true : null}
+          hidden={card.hidden ? true : null}
+        >
           <input
             type="radio"
             name={props.name}
@@ -85,14 +98,20 @@ export const ChoiceCards = (props: {
             autocomplete="off"
           />
           {card.party ? (
-            <span data-ui="choice-card-party">
+            <span data-ui="choice-card-party" class="ks-choice-card-party">
               <Monogram text={card.party.monogram} />
               <span>{card.party.name}</span>
             </span>
           ) : null}
-          <span data-ui="choice-card-figure">{card.figure}</span>
-          <span data-ui="choice-card-label">{card.label}</span>
-          <span data-ui="choice-card-meta">{card.meta ?? ''}</span>
+          <span data-ui="choice-card-figure" class="ks-choice-card-figure">
+            {card.figure}
+          </span>
+          <span data-ui="choice-card-label" class="ks-choice-card-label">
+            {card.label}
+          </span>
+          <span data-ui="choice-card-meta" class="ks-choice-card-meta">
+            {card.meta ?? ''}
+          </span>
         </label>
       ))}
     </div>
@@ -101,7 +120,9 @@ export const ChoiceCards = (props: {
 
 /** Chips over cards, as one choice reads: the pills filter the cards below them. */
 export const ChoicePicker = ({ children }: { children: JSXChild }) => (
-  <div data-ui="choice-picker">{children}</div>
+  <div data-ui="choice-picker" class="ks-choice-picker">
+    {children}
+  </div>
 )
 
 /**
@@ -110,5 +131,7 @@ export const ChoicePicker = ({ children }: { children: JSXChild }) => (
  * above it where the width allows; narrower, the design system's own layouts apply.
  */
 export const FourAcross = ({ children }: { children: JSXChild }) => (
-  <div data-ui="four-across">{children}</div>
+  <div data-ui="four-across" class="ks-four-across">
+    {children}
+  </div>
 )

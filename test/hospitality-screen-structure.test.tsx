@@ -1102,7 +1102,7 @@ test('a billing rule asks one tax question, says whether it is set up and keeps 
   // The tax question is a select like the charge type beside it, so the field draws the same chevron.
   assert.match(
     taxed.body,
-    /data-ui="field" data-kind="select"[^>]*>(?:(?!data-ui="field")[\s\S])*for="hospitality\.billingRule-tax-mode"/,
+    /data-ui="field"(?: class="[^"]*")? data-kind="select"[^>]*>(?:(?!data-ui="field")[\s\S])*for="hospitality\.billingRule-tax-mode"/,
   )
   assert.match(taxed.body, /hospitality_billing\.ruleRecord\.section/)
   assert.match(taxed.status, /data-tone="positive"[^>]*>[\s\S]*collection\.state\.ready/)

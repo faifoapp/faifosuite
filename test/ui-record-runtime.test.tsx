@@ -534,8 +534,8 @@ test('record modal: client sheets carry no route-modal marker and close with but
   )
   assert.match(html, /data-client-modal="true"/u)
   assert.doesNotMatch(html, /data-route-modal/u)
-  assert.match(html, /<button data-ui="modal-close" type="button"/u)
-  assert.match(html, /<button data-ui="modal-backdrop" type="button"/u)
+  assert.match(html, /<button data-ui="modal-close"(?: class="[^"]*")? type="button"/u)
+  assert.match(html, /<button data-ui="modal-backdrop"(?: class="[^"]*")? type="button"/u)
   assert.doesNotMatch(html, /href=/u)
 
   const route = renderToString(
@@ -548,7 +548,7 @@ test('record modal: client sheets carry no route-modal marker and close with but
     }),
   )
   assert.match(route, /data-route-modal="true"/u)
-  assert.match(route, /<a data-ui="modal-close" href="\/list"/u)
+  assert.match(route, /<a data-ui="modal-close"(?: class="[^"]*")? href="\/list"/u)
 })
 
 test('record modal: a record with several tabs keeps one height while tabs switch, and a definition may cap it', () => {
@@ -1251,7 +1251,7 @@ test('record modal: public forms associate fixed-footer submitters and retain co
 
 test('record modal: action forms opt out of field container sizing in fixed footers', () => {
   const css = readFileSync('node_modules/faifo-design/dist/patterns/record-form/styles.css', 'utf8')
-  const actionRule = css.match(/\[data-ui="record-form"\]\[data-layout="actions"\]\s*\{([^}]+)\}/u)?.[1] ?? ''
+  const actionRule = css.match(/\.fd-record-form\[data-layout="actions"\]\s*\{([^}]+)\}/u)?.[1] ?? ''
   assert.match(actionRule, /container-type:\s*normal/u)
   assert.match(actionRule, /flex:\s*0 0 auto/u)
 })

@@ -51,7 +51,7 @@
 
   /* Dense record workspace: identity and cross-record facts stay above the
      fold, while collaboration remains visible beside the active business tab. */
-  [data-ui="record-workspace"] {
+  .ks-record-workspace {
     display: grid;
     min-inline-size: 0;
     grid-template-areas:
@@ -62,7 +62,7 @@
     align-items: start;
     gap: 0;
   }
-  [data-ui="record-workspace"][data-has-aside="false"] {
+  .ks-record-workspace[data-has-aside="false"] {
     grid-template-areas:
       "record-top"
       "record-navigation"
@@ -72,60 +72,50 @@
   /* Compatibility records keep their richer identity while the canonical page
      supplies location and company context. Flatten the outer record body and
      suppress only its duplicate heading. */
-  [data-ui="form-page"]
-  > [data-ui="form-page-header"]:has(
-    ~ [data-ui="form-page-layout"] > [data-ui="form-page-body"] > [data-ui="record-workspace"]
-  ),
-  [data-ui="record-page"]
-    > [data-ui="record-page-header"]:has(
-      ~ [data-ui="record-page-layout"] > [data-ui="record-page-body"] > [data-ui="record-workspace"]
-    ) {
+  .fd-form-page
+  > .fd-form-page-header:has(~ .fd-form-page-layout > .fd-form-page-body > .ks-record-workspace),
+  .fd-record-page
+    > .fd-record-page-header:has(~ .fd-record-page-layout > .fd-record-page-body > .ks-record-workspace) {
     display: none;
   }
-  [data-ui="form-page"]
-    > [data-ui="form-page-layout"][data-ui]:has(> [data-ui="form-page-body"] > [data-ui="record-workspace"]),
-  [data-ui="form-page"]
-    > [data-ui="form-page-layout"]
-    > [data-ui="form-page-body"][data-ui][data-ui]:has(> [data-ui="record-workspace"]),
-  [data-ui="record-page"]
-    > [data-ui="record-page-layout"][data-ui]:has(
-      > [data-ui="record-page-body"] > [data-ui="record-workspace"]
-    ),
-  [data-ui="record-page"]
-    > [data-ui="record-page-layout"]
-    > [data-ui="record-page-body"][data-ui][data-ui]:has(> [data-ui="record-workspace"]) {
+  .fd-form-page > .fd-form-page-layout.fd-form-page-layout:has(> .fd-form-page-body > .ks-record-workspace),
+  .fd-form-page
+    > .fd-form-page-layout
+    > .fd-form-page-body.fd-form-page-body.fd-form-page-body:has(> .ks-record-workspace),
+  .fd-record-page
+    > .fd-record-page-layout.fd-record-page-layout:has(> .fd-record-page-body > .ks-record-workspace),
+  .fd-record-page
+    > .fd-record-page-layout
+    > .fd-record-page-body.fd-record-page-body.fd-record-page-body:has(> .ks-record-workspace) {
     display: contents;
   }
 
   /* Analytical lists can carry the existing summary workspace as their result
      body. Its identity replaces the list heading; the context strip remains. */
-  [data-ui="list-page"]
-  > [data-ui="list-page-header"]:has(~ [data-ui="list-page-body"] > [data-ui="record-workspace"]) {
+  .fd-list-page > .fd-list-page-header:has(~ .fd-list-page-body > .ks-record-workspace) {
     display: none;
   }
-  [data-ui="list-page"][data-variant="operational"]
-    > [data-ui="list-page-body"][data-ui]:has(> [data-ui="record-workspace"]) {
+  .fd-list-page[data-variant="operational"]
+    > .fd-list-page-body.fd-list-page-body:has(> .ks-record-workspace) {
     padding-inline: 0;
   }
 
   /* Legacy page-frame nesting uses the same flattening rule until every rich
      record has moved its summary and tabs directly onto RecordPage. */
-  [data-ui="record-workspace"][data-page-frame="true"]:has(
-    > [data-ui="record-sheet"] > [data-ui="record-body"] [data-ui="record-workspace"]
-  ),
-  [data-ui="record-workspace"][data-page-frame="true"]
-    > [data-ui="record-sheet"][data-ui]:has(> [data-ui="record-body"] [data-ui="record-workspace"]),
-  [data-ui="record-workspace"][data-page-frame="true"]
-    > [data-ui="record-sheet"]
-    > [data-ui="record-body"][data-ui][data-ui]:has([data-ui="record-workspace"]) {
+  .ks-record-workspace[data-page-frame="true"]:has(> .ks-record-sheet > .ks-record-body .ks-record-workspace),
+  .ks-record-workspace[data-page-frame="true"]
+    > .ks-record-sheet.ks-record-sheet:has(> .ks-record-body .ks-record-workspace),
+  .ks-record-workspace[data-page-frame="true"]
+    > .ks-record-sheet
+    > .ks-record-body.ks-record-body.ks-record-body:has(.ks-record-workspace) {
     display: contents;
   }
-  [data-ui="record-workspace"][data-page-frame="true"]
-    > [data-ui="record-sheet"]
-    > [data-ui="record-top"][data-ui]:has(~ [data-ui="record-body"] [data-ui="record-workspace"]) {
+  .ks-record-workspace[data-page-frame="true"]
+    > .ks-record-sheet
+    > .ks-record-top.ks-record-top:has(~ .ks-record-body .ks-record-workspace) {
     display: none;
   }
-  [data-ui="record-sheet"] {
+  .ks-record-sheet {
     display: contents;
     min-inline-size: 0;
     /* Relation menus and other anchored controls may extend past the sheet.
@@ -136,7 +126,7 @@
     background: transparent;
     box-shadow: none;
   }
-  [data-ui="record-top"] {
+  .ks-record-top {
     display: grid;
     min-inline-size: 0;
     grid-area: record-top;
@@ -151,13 +141,13 @@
     padding: var(--admin-gap-md);
     border-block-end: 1px solid var(--admin-divider-subtle);
   }
-  [data-ui="record-top"] > [data-ui="record-header"] {
+  .ks-record-top > .ks-record-header {
     display: contents;
   }
-  [data-ui="record-top"] > [data-ui="record-header"] > [data-ui="breadcrumbs"] {
+  .ks-record-top > .ks-record-header > .fd-breadcrumbs {
     grid-area: breadcrumbs;
   }
-  [data-ui="record-identity"] {
+  .ks-record-identity {
     display: grid;
     min-inline-size: 0;
     grid-area: identity;
@@ -165,11 +155,11 @@
     align-items: center;
     gap: var(--admin-gap);
   }
-  [data-ui="record-heading"],
-  [data-ui="record-subtitle"] {
+  .ks-record-heading,
+  .ks-record-subtitle {
     margin: 0;
   }
-  [data-ui="record-heading"] {
+  .ks-record-heading {
     overflow-wrap: anywhere;
     color: var(--admin-ink);
     font-size: clamp(1.25rem, 2vw, 1.75rem);
@@ -177,24 +167,24 @@
     letter-spacing: -0.025em;
     line-height: 1.15;
   }
-  [data-ui="record-heading-row"] {
+  .ks-record-heading-row {
     display: flex;
     min-inline-size: 0;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--admin-gap-sm);
   }
-  [data-ui="record-status"] {
+  .ks-record-status {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
   }
-  [data-ui="record-subtitle"] {
+  .ks-record-subtitle {
     margin-block-start: var(--admin-gap-xs);
     color: var(--admin-ink-secondary);
     font-size: var(--admin-size-sm);
   }
-  [data-ui="record-badges"] {
+  .ks-record-badges {
     display: flex;
     min-inline-size: 0;
     grid-area: badges;
@@ -204,7 +194,7 @@
     padding-inline-start: calc(4.5rem + var(--admin-gap));
     overflow-x: auto;
   }
-  [data-ui="record-toggle"] {
+  .ks-record-toggle {
     display: inline-flex;
     min-block-size: 1.5rem;
     align-items: center;
@@ -216,26 +206,26 @@
     white-space: nowrap;
     cursor: pointer;
   }
-  [data-ui="record-toggle"][data-disabled="true"] {
+  .ks-record-toggle[data-disabled="true"] {
     cursor: default;
   }
-  [data-ui="record-toggle-input"] {
+  .ks-record-toggle-input {
     inline-size: 0.875rem;
     block-size: 0.875rem;
     margin: 0;
     accent-color: var(--admin-focus-border);
   }
-  [data-ui="record-toggle-input"]:focus-visible {
+  .ks-record-toggle-input:focus-visible {
     outline: 2px solid var(--admin-focus-border);
     outline-offset: 2px;
   }
-  [data-ui="record-toggle-input"]:disabled {
+  .ks-record-toggle-input:disabled {
     opacity: 0.8;
   }
-  [data-ui="record-toggle-label"] {
+  .ks-record-toggle-label {
     line-height: 1.2;
   }
-  [data-ui="record-facts"] {
+  .ks-record-facts {
     display: flex;
     inline-size: 100%;
     min-inline-size: 0;
@@ -245,7 +235,7 @@
     border-radius: var(--admin-radius-sm);
     background: var(--admin-card-raised);
   }
-  [data-ui="record-fact"] {
+  .ks-record-fact {
     display: grid;
     min-inline-size: 5rem;
     flex: 1 1 0;
@@ -257,10 +247,10 @@
     text-align: center;
     text-decoration: none;
   }
-  [data-ui="record-fact"] + [data-ui="record-fact"] {
+  .ks-record-fact + .ks-record-fact {
     border-inline-start: 1px solid var(--admin-divider-subtle);
   }
-  [data-ui="record-fact-value"] {
+  .ks-record-fact-value {
     max-inline-size: 9rem;
     overflow: hidden;
     font-size: var(--admin-size-md);
@@ -269,24 +259,24 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  [data-ui="record-fact-label"] {
+  .ks-record-fact-label {
     color: var(--admin-ink-muted);
     font-size: var(--admin-size-xs);
     white-space: nowrap;
   }
-  a[data-ui="record-fact"]:hover {
+  a.ks-record-fact:hover {
     background: var(--admin-card-hover);
     color: var(--admin-accent-text);
   }
-  [data-ui="record-navigation"] {
+  .ks-record-navigation {
     min-inline-size: 0;
     grid-area: record-navigation;
     padding-inline: var(--admin-gap);
   }
-  [data-ui="record-navigation"] [data-ui="tabs"] {
+  .ks-record-navigation .fd-tabs {
     border-block-end: 0;
   }
-  [data-ui="record-controller"] {
+  .ks-record-controller {
     display: flex;
     min-inline-size: 0;
     grid-area: controller;
@@ -296,22 +286,22 @@
     gap: var(--admin-gap);
     align-self: center;
   }
-  [data-ui="record-controller"] > [data-ui="form-cluster"] {
+  .ks-record-controller > .fd-form-cluster {
     inline-size: auto;
   }
-  [data-ui="record-controller"]:has(> ket-island:not([hidden]) > :not([hidden])) {
+  .ks-record-controller:has(> ket-island:not([hidden]) > :not([hidden])) {
     align-self: stretch;
   }
-  [data-ui="record-controller"] > ket-island {
+  .ks-record-controller > ket-island {
     display: contents;
   }
-  [data-ui="record-body"] {
+  .ks-record-body {
     min-inline-size: 0;
     grid-area: record-body;
     padding: var(--admin-gap-md);
     border-block-start: 1px solid var(--admin-divider-subtle);
   }
-  [data-ui="record-aside"] {
+  .ks-record-aside {
     position: sticky;
     /* Content is the sticky scroll container and already starts below the
        topbar. Any extra inset here moves collaboration below the record sheet. */
@@ -330,15 +320,15 @@
   /* Under a topbar the aside is that much shorter. app-main notes it on itself and the aside reads the
      note with a style query. A :has() on the topbar slot, carried to the content by a sibling
      combinator, restyled far more than the aside. */
-  [data-ui="app-main"]:has(> [data-ket-slot="backend.topbar"] > [data-ui="topbar"] > *) {
+  .fd-app-main:has(> [data-ket-slot="backend.topbar"] > .ks-topbar > *) {
     --ks-pane-under-topbar: true;
   }
   @container style(--ks-pane-under-topbar: true) {
-    [data-ui="content"][data-ui][data-ui] [data-ui="record-aside"] {
+    .ks-content.ks-content.ks-content .ks-record-aside {
       max-block-size: calc(100dvh - var(--admin-topbar-height) - 2 * var(--admin-gap));
     }
   }
-  [data-ui="record-aside"] :is([data-ui="chatter"], [data-ui="activity-record"]) {
+  .ks-record-aside :is(.ks-chatter, .ks-activity-record) {
     max-inline-size: none;
     padding: var(--gap-section) 0;
     border: 0;
@@ -347,28 +337,28 @@
     background: transparent;
     box-shadow: none;
   }
-  [data-ui="record-aside"] :is([data-ui="chatter"], [data-ui="activity-record"]):first-child {
+  .ks-record-aside :is(.ks-chatter, .ks-activity-record):first-child {
     padding-block-start: 0;
   }
-  [data-ui="record-aside"] :is([data-ui="chatter"], [data-ui="activity-record"]):last-child {
+  .ks-record-aside :is(.ks-chatter, .ks-activity-record):last-child {
     padding-block-end: 0;
     border-block-end: 0;
   }
 
   /* Reusable supporting composition for record forms. Modules only provide
      values; the kit preserves one rail, action and forward-field contract. */
-  [data-ui="record-field-grid"] {
+  .ks-record-field-grid {
     display: grid;
     min-inline-size: 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--admin-gap-sm) var(--admin-gap-lg);
   }
-  [data-ui="record-rail"] {
+  .fd-record-rail {
     display: grid;
     min-inline-size: 0;
     gap: 0;
   }
-  [data-ui="record-rail-card"] {
+  .ks-record-rail-card {
     display: grid;
     min-inline-size: 0;
     gap: var(--admin-gap);
@@ -378,52 +368,52 @@
     border-radius: var(--radius-app-region);
     background: transparent;
   }
-  [data-ui="record-rail-card"]:first-child {
+  .ks-record-rail-card:first-child {
     padding-block-start: 0;
   }
-  [data-ui="record-rail-card"]:last-child {
+  .ks-record-rail-card:last-child {
     padding-block-end: 0;
     border-block-end: 0;
   }
-  [data-ui="record-system-facts"] {
+  .ks-record-system-facts {
     display: grid;
     gap: var(--admin-gap-sm);
     margin: 0;
   }
-  [data-ui="record-switches"] {
+  .ks-record-switches {
     display: grid;
     gap: var(--admin-gap-sm);
   }
-  [data-ui="record-switch"] {
+  .ks-record-switch {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--admin-gap);
   }
-  [data-ui="record-switch-input"] {
+  .ks-record-switch-input {
     flex: none;
   }
-  [data-ui="record-activity-list"] {
+  .ks-record-activity-list {
     display: grid;
     gap: var(--admin-gap);
   }
-  [data-ui="record-activity-item"] {
+  .ks-record-activity-item {
     display: grid;
     min-inline-size: 0;
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--admin-gap-sm);
   }
-  [data-ui="record-header-actions"] {
+  .ks-record-header-actions {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
     gap: var(--admin-gap-sm);
   }
-  [data-ui="record-more"] {
+  .ks-record-more {
     position: relative;
     flex: 0 0 auto;
   }
-  [data-ui="record-more-open"] {
+  .ks-record-more-open {
     display: inline-grid;
     inline-size: var(--control-height-lg, 40px);
     min-block-size: var(--control-height-lg, 40px);
@@ -436,23 +426,23 @@
     list-style: none;
     cursor: pointer;
   }
-  [data-ui="record-more-open"]::-webkit-details-marker {
+  .ks-record-more-open::-webkit-details-marker {
     display: none;
   }
-  [data-ui="record-more-open"]:is(:hover, :focus-visible) {
+  .ks-record-more-open:is(:hover, :focus-visible) {
     border-color: var(--admin-control-border-hover);
     background: var(--admin-control-hover);
     color: var(--admin-ink);
     outline: none;
   }
-  [data-ui="record-more-open"]:focus-visible {
+  .ks-record-more-open:focus-visible {
     box-shadow: 0 0 0 3px var(--admin-focus-ring);
   }
-  [data-ui="record-more-open"] [data-ui="icon"] {
+  .ks-record-more-open .fd-icon {
     inline-size: 1rem;
     block-size: 1rem;
   }
-  [data-ui="record-more-menu"] {
+  .ks-record-more-menu {
     position: absolute;
     inset-block-start: calc(100% + var(--admin-gap-xs));
     inset-inline-end: 0;
@@ -465,25 +455,25 @@
     background: var(--admin-card-raised);
     box-shadow: var(--shadow-popover, 0 12px 32px rgba(0, 0, 0, 0.42));
   }
-  [data-ui="record-more-menu"] [data-ui="record-form"],
-  [data-ui="record-more-menu"] [data-ui="form-actions"],
-  [data-ui="record-more-menu"] [data-ui="action-group"],
-  [data-ui="record-more-menu"] [data-ui="form-cluster"] {
+  .ks-record-more-menu .fd-record-form,
+  .ks-record-more-menu .fd-form-actions,
+  .ks-record-more-menu .fd-action-group,
+  .ks-record-more-menu .fd-form-cluster {
     inline-size: 100%;
   }
-  [data-ui="record-more-menu"] [data-ui="form-cluster"] {
+  .ks-record-more-menu .fd-form-cluster {
     display: grid;
     align-items: stretch;
   }
-  [data-ui="record-more-menu"] [data-ui="action"] {
+  .ks-record-more-menu .fd-action {
     inline-size: 100%;
     justify-content: flex-start;
   }
-  [data-ui="record-save-split"] {
+  .ks-record-save-split {
     display: inline-flex;
   }
   @media (min-width: 96rem) {
-    [data-ui="record-workspace"][data-has-aside="true"] {
+    .ks-record-workspace[data-has-aside="true"] {
       grid-template-columns: minmax(0, 2fr) minmax(32rem, 1fr);
     }
   }
@@ -491,7 +481,7 @@
      column is too narrow for a business form and a 22rem collaboration rail to
      coexist without the rail covering controls, so the rail follows the form. */
   @media (max-width: 83.9375rem) {
-    [data-ui="record-workspace"] {
+    .ks-record-workspace {
       grid-template-areas:
         "record-top"
         "record-navigation"
@@ -500,7 +490,7 @@
       grid-template-columns: minmax(0, 1fr);
       gap: var(--admin-gap);
     }
-    [data-ui="record-aside"] {
+    .ks-record-aside {
       position: static;
       max-block-size: none;
       padding: var(--admin-gap-md);
@@ -510,7 +500,7 @@
     }
   }
   @media (max-width: 47.9375rem) {
-    [data-ui="record-top"] {
+    .ks-record-top {
       grid-template-areas:
         "breadcrumbs"
         "identity"
@@ -520,47 +510,47 @@
       grid-template-columns: minmax(0, 1fr);
       padding: var(--admin-gap);
     }
-    [data-ui="record-controller"] {
+    .ks-record-controller {
       inline-size: 100%;
       justify-content: stretch;
     }
-    [data-ui="record-controller"] > [data-ui="form-cluster"],
-    [data-ui="record-controller"] [data-ui="action-group"] {
+    .ks-record-controller > .fd-form-cluster,
+    .ks-record-controller .fd-action-group {
       inline-size: 100%;
     }
-    [data-ui="record-controller"] [data-ui="action"] {
+    .ks-record-controller .fd-action {
       flex: 1 1 9rem;
     }
-    [data-ui="record-heading"] {
+    .ks-record-heading {
       font-size: 1.25rem;
     }
-    [data-ui="record-facts"] {
+    .ks-record-facts {
       inline-size: 100%;
       overflow-x: auto;
     }
-    [data-ui="record-fact"] {
+    .ks-record-fact {
       min-inline-size: 5.5rem;
       flex: 1 0 auto;
     }
-    [data-ui="record-badges"] {
+    .ks-record-badges {
       gap: var(--admin-gap-sm);
       padding-inline-start: 0;
     }
-    [data-ui="record-toggle"] {
+    .ks-record-toggle {
       font-size: var(--admin-size-xs);
     }
-    [data-ui="record-navigation"] {
+    .ks-record-navigation {
       padding-inline: var(--admin-gap-sm);
     }
-    [data-ui="record-navigation"] [data-ui="tabs"] {
+    .ks-record-navigation .fd-tabs {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       overflow: visible;
     }
-    [data-ui="record-navigation"] [data-ui="tabs"]:has(> [data-ui="tab"]:nth-child(3)) {
+    .ks-record-navigation .fd-tabs:has(> .fd-tab:nth-child(3)) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    [data-ui="record-navigation"] [data-ui="tab"] {
+    .ks-record-navigation .fd-tab {
       gap: 0;
       justify-content: center;
       padding-inline: var(--admin-gap-xs);
@@ -569,16 +559,16 @@
       text-align: center;
       white-space: normal;
     }
-    [data-ui="record-navigation"] [data-ui="tab"] > span {
+    .ks-record-navigation .fd-tab > span {
       display: none;
     }
-    [data-ui="record-body"] {
+    .ks-record-body {
       padding: var(--admin-gap);
     }
-    [data-ui="record-aside"] {
+    .ks-record-aside {
       padding: var(--admin-gap);
     }
-    [data-ui="record-field-grid"] {
+    .ks-record-field-grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }

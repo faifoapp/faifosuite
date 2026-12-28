@@ -37,15 +37,22 @@ export const modalSheet = (options: {
 }): TemplateResult => (
   <div
     data-ui="modal-layer"
+    class="fd-modal-layer"
     data-route-modal="true"
     data-presentation={options.presentation ?? 'sheet'}
     data-unsaved-prompt={options.unsavedPrompt ?? null}
   >
-    <a data-ui="modal-backdrop" href={options.closeHref} aria-label={options.closeLabel}>
+    <a
+      data-ui="modal-backdrop"
+      class="fd-modal-backdrop"
+      href={options.closeHref}
+      aria-label={options.closeLabel}
+    >
       <span>{options.closeLabel}</span>
     </a>
     <section
       data-ui="modal-sheet"
+      class="fd-modal-sheet"
       data-size={options.size ?? 'default'}
       role="dialog"
       aria-modal="true"
@@ -53,13 +60,14 @@ export const modalSheet = (options: {
       aria-describedby={options.description ? `${options.id ?? 'modal-workspace'}-description` : undefined}
       tabindex="-1"
     >
-      <header data-ui="modal-head">
-        <div data-ui="modal-heading">
-          <h2 data-ui="modal-title" id={`${options.id ?? 'modal-workspace'}-title`}>
+      <header data-ui="modal-head" class="fd-modal-head">
+        <div data-ui="modal-heading" class="fd-modal-heading">
+          <h2 data-ui="modal-title" class="fd-modal-title" id={`${options.id ?? 'modal-workspace'}-title`}>
             {options.title}
           </h2>
           <p
             data-ui="modal-description"
+            class="fd-modal-description"
             id={`${options.id ?? 'modal-workspace'}-description`}
             hidden={!options.description}
           >
@@ -68,6 +76,7 @@ export const modalSheet = (options: {
         </div>
         <a
           data-ui="modal-close"
+          class="fd-modal-close"
           href={options.closeHref}
           aria-label={options.closeLabel}
           title={options.closeLabel}
@@ -75,7 +84,9 @@ export const modalSheet = (options: {
           {icon('x')}
         </a>
       </header>
-      <div data-ui="modal-body">{options.body}</div>
+      <div data-ui="modal-body" class="fd-modal-body">
+        {options.body}
+      </div>
     </section>
   </div>
 )

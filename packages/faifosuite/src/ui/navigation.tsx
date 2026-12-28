@@ -36,13 +36,13 @@ export type Tab = {
 }
 
 export const breadcrumbs = (o: { label: string; items: readonly Breadcrumb[] }): TemplateResult => (
-  <nav data-ui="breadcrumbs" aria-label={o.label}>
+  <nav data-ui="breadcrumbs" class="fd-breadcrumbs" aria-label={o.label}>
     <ol>
       {each(
         o.items,
         (item, i) => `${i}:${item.label}`,
         (item, i) => (
-          <li data-ui="breadcrumb">
+          <li data-ui="breadcrumb" class="fd-breadcrumb">
             {item.href && i < o.items.length - 1 ? (
               <a href={item.href}>{item.label}</a>
             ) : (
@@ -61,16 +61,27 @@ export const viewerContext = (viewer: Viewer, placement: 'page' | 'topbar' = 'pa
   const drawnFor = placement === 'topbar' ? (viewer.company ?? undefined) : undefined
   const content = (
     <>
-      <span data-ui="page-context-icon">{icon('building-2')}</span>
-      <span data-ui="page-context-copy">
-        {!!company && <span data-ui="page-context-company">{company}</span>}
-        {!!viewer.branchName && <span data-ui="page-context-branch">{viewer.branchName}</span>}
+      <span data-ui="page-context-icon" class="ks-page-context-icon">
+        {icon('building-2')}
+      </span>
+      <span data-ui="page-context-copy" class="ks-page-context-copy">
+        {!!company && (
+          <span data-ui="page-context-company" class="ks-page-context-company">
+            {company}
+          </span>
+        )}
+        {!!viewer.branchName && (
+          <span data-ui="page-context-branch" class="ks-page-context-branch">
+            {viewer.branchName}
+          </span>
+        )}
       </span>
     </>
   )
   return viewer.contextPath ? (
     <a
       data-ui="page-context-viewer"
+      class="ks-page-context-viewer"
       data-placement={placement}
       data-working-company={drawnFor}
       href={viewer.contextPath}
@@ -83,6 +94,7 @@ export const viewerContext = (viewer: Viewer, placement: 'page' | 'topbar' = 'pa
     <span
       role="group"
       data-ui="page-context-viewer"
+      class="ks-page-context-viewer"
       data-placement={placement}
       data-working-company={drawnFor}
       aria-label={[company, viewer.branchName].filter(Boolean).join(' · ')}
@@ -103,8 +115,10 @@ export const pageContext = (o: {
   items: readonly Breadcrumb[]
   viewer?: Viewer | null
 }): TemplateResult => (
-  <div data-ui="page-context">
-    <div data-ui="page-context-trail">{breadcrumbs({ label: o.label, items: o.items })}</div>
+  <div data-ui="page-context" class="fd-page-context">
+    <div data-ui="page-context-trail" class="ks-page-context-trail">
+      {breadcrumbs({ label: o.label, items: o.items })}
+    </div>
     {!!o.viewer &&
       !!(o.viewer.companyName ?? o.viewer.company ?? o.viewer.branchName) &&
       viewerContext(o.viewer)}
@@ -162,7 +176,7 @@ export const pageContextFromFrame = (title: string, frame: PageContextFrame): Te
  * does not exist as far as the reader is concerned.
  */
 export const tabs = (o: { label: string; items: readonly Tab[]; wrap?: boolean }): TemplateResult => (
-  <nav data-ui="tabs" data-wrap={String(o.wrap === true)} aria-label={o.label}>
+  <nav data-ui="tabs" class="fd-tabs" data-wrap={String(o.wrap === true)} aria-label={o.label}>
     {each(
       o.items,
       (item) => item.id,
@@ -170,6 +184,7 @@ export const tabs = (o: { label: string; items: readonly Tab[]; wrap?: boolean }
         item.disabled || !item.href ? (
           <span
             data-ui="tab"
+            class="fd-tab"
             data-active={String(item.active === true)}
             data-disabled="true"
             aria-disabled="true"
@@ -185,6 +200,7 @@ export const tabs = (o: { label: string; items: readonly Tab[]; wrap?: boolean }
         ) : (
           <a
             data-ui="tab"
+            class="fd-tab"
             data-active={String(item.active === true)}
             href={item.href}
             aria-current={item.active ? 'page' : null}

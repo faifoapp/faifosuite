@@ -104,7 +104,10 @@ test('stock operation types list: preserves columns, summaries, search and pager
   assert.match(html, /href="\/vi\/admin\/stock\/picking-types\/new"/)
   assert.match(html, /data-ui="chrome-search"[\s\S]*?name="q"[\s\S]*?value="kho"/)
   assert.match(html, /data-ui="pager-range"[^>]*>[\s\S]*?1-3 \/ 18/)
-  assert.match(html, /data-ui="pager-step" data-dir="next" href="\/vi\/admin\/stock\/picking-types\?page=2"/)
+  assert.match(
+    html,
+    /data-ui="pager-step"(?: class="[^"]*")? data-dir="next" href="\/vi\/admin\/stock\/picking-types\?page=2"/,
+  )
   assert.match(
     html,
     /data-ui="list-page-footer"[\s\S]*?Luồng nhập: 1[\s\S]*?Luồng xuất: 1[\s\S]*?Luồng nội bộ: 1/,

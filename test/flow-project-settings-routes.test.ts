@@ -52,7 +52,7 @@ test('project settings route preserves stable rejected modal state and explicit 
   assert.equal(rejected.status, 200)
   assert.equal(hidden(rejectedHtml, 'id'), id)
   assert.equal(hidden(rejectedHtml, 'idempotencyKey'), idempotencyKey)
-  assert.match(rejectedHtml, /data-ui="form-errors" role="alert"/)
+  assert.match(rejectedHtml, /data-ui="form-errors"(?: class="[^"]*")? role="alert"/)
   assert.equal((await app.client.post(path, new URLSearchParams({ action: 'unknown' }), post)).status, 400)
 })
 

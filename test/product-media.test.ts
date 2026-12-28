@@ -6,7 +6,7 @@ import { address } from 'faifosuite'
 
 test('product media: unavailable state performs no image request and cannot upload', () => {
   const html = renderToString(mediaPanel({ status: 'unavailable' }))
-  assert.match(html, /data-ui="media" data-state="unavailable"/)
+  assert.match(html, /data-ui="media"(?: class="[^"]*")? data-state="unavailable"/)
   assert.doesNotMatch(html, /<img/)
   assert.doesNotMatch(html, /src=/)
   assert.equal((html.match(/ disabled/g) ?? []).length, 1)

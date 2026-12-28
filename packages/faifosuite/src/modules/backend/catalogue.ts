@@ -298,11 +298,11 @@ export const CASES: Array<{
     id: 'people',
     label: 'Người — tên và chữ đầu',
     note: 'Chữ đầu lấy từ tên gọi (tiếng Việt đặt ở cuối). Chưa có ảnh thật, và đây vẫn là bản dự phòng khi có.',
-    render: () => html`<div data-ui="tokens">
+    render: () => html`<div data-ui="tokens" class="ks-tokens">
       ${each(
         ['Nguyễn Quản Trị', 'Trần Thị Hoàng Yến Vy', 'Admin'],
         (n) => n,
-        (n) => html`<div data-ui="token">${person(n)}</div>`,
+        (n) => html`<div data-ui="token" class="ks-token">${person(n)}</div>`,
       )}
     </div>`,
   },
@@ -642,8 +642,8 @@ export const CASES: Array<{
 ]
 
 export const cataloguePage = (_: Translator): TemplateResult => {
-  const body = html`<div data-ui="catalogue">
-    <nav data-ui="catalogue-nav">${each(
+  const body = html`<div data-ui="catalogue" class="fd-catalogue">
+    <nav data-ui="catalogue-nav" class="fd-catalogue-nav">${each(
       CASES,
       (c) => c.id,
       (c) => html`<a href=${`#${c.id}`}>${c.label}</a>`,
@@ -652,12 +652,12 @@ export const cataloguePage = (_: Translator): TemplateResult => {
       CASES,
       (c) => c.id,
       (c) => html`
-      <section data-ui="catalogue-case" id=${c.id}>
-        <header data-ui="catalogue-head">
+      <section data-ui="catalogue-case" class="ks-catalogue-case" id=${c.id}>
+        <header data-ui="catalogue-head" class="ks-catalogue-head">
           <h2>${c.label}</h2>
           <p>${c.note}</p>
         </header>
-        <div data-ui="catalogue-frame">${c.render(_)}</div>
+        <div data-ui="catalogue-frame" class="ks-catalogue-frame">${c.render(_)}</div>
       </section>`,
     )}
   </div>`

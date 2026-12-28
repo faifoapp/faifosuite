@@ -54,7 +54,7 @@ const errorText = async (response, fallback) => {
 export function createStockEditorStatusView(runtime, props) {
   const [saving, saved, failed] = labelsOf(props)
   return () => runtime.html`<aside
-    data-ui="notice"
+    data-ui="notice" class="fd-notice"
     data-tone="info"
     data-record-save-status=${scopeOf(props)}
     data-saving=${saving}
@@ -63,7 +63,7 @@ export function createStockEditorStatusView(runtime, props) {
     role="status"
     aria-live="polite"
     hidden
-  ><div data-ui="notice-copy"><p data-ui="notice-title" data-record-save-message></p></div></aside>`
+  ><div data-ui="notice-copy" class="fd-notice-copy"><p data-ui="notice-title" class="fd-notice-title" data-record-save-message></p></div></aside>`
 }
 
 const showState = (status, state, message) => {

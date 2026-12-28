@@ -177,16 +177,10 @@ test('relation select CSS: the control fills its column; only its dialogs are na
     assert.ok(at >= 0, `rule for ${selector}`)
     return css.slice(at, css.indexOf('}', at))
   }
-  assert.doesNotMatch(
-    rule(':where([data-faifo-design]) [data-ui="relation-select"]'),
-    /max-inline-size|max-width/,
-  )
+  assert.doesNotMatch(rule(':where([data-faifo-design]) .fd-relation-select'), /max-inline-size|max-width/)
   assert.match(
-    rule(':where([data-faifo-design]) [data-ui="modal-sheet"][data-relation-dialog="browse"]'),
+    rule(':where([data-faifo-design]) .fd-modal-sheet[data-relation-dialog="browse"]'),
     /--faifo-modal-fixed-height: min\(36rem, calc\(100dvh - var\(--faifo-space-12\)\)\);/,
   )
-  assert.match(
-    rule(':where([data-faifo-design]) [data-ui="relation-row-menu"] > [data-ui="menu-panel"]'),
-    /min-width: 5rem;/,
-  )
+  assert.match(rule(':where([data-faifo-design]) .fd-relation-row-menu > .fd-menu-panel'), /min-width: 5rem;/)
 })

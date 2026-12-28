@@ -105,12 +105,14 @@ const open = (form: HTMLFormElement, contract: FormContract, navigation: Browser
     const error = form.ownerDocument.createElement('small')
     error.id = `${attributeOf(form, 'id') || form.dataset.scope}-${name}-refused`
     error.dataset.ui = 'form-error'
+    error.classList.add('ks-form-error')
     error.dataset.formError = name
     error.hidden = true
     field.append(error)
   }
   const summary = form.ownerDocument.createElement('ul')
   summary.dataset.ui = 'form-errors'
+  summary.classList.add('fd-form-errors')
   summary.setAttribute('role', 'alert')
   summary.tabIndex = -1
   const unknown = form.querySelector<HTMLElement>('[data-in-place-error]')

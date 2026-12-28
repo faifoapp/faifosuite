@@ -39,7 +39,7 @@ test('pricing HTTP keeps collection context, stable create identity and rejected
   const createHtml = await create.text()
   assert.equal(create.status, 200)
   assert.match(createHtml, /data-ui="list-page"/)
-  assert.match(createHtml, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(createHtml, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   const id = hidden(createHtml, 'id')
 
   const rejected = await app.client.post(
@@ -66,7 +66,7 @@ test('pricing HTTP keeps collection context, stable create identity and rejected
   assert.equal(detail.status, 200)
   // The pricelist opens as a record page (#1269); the legacy form POST below still answers with its form.
   assert.match(detailHtml, /pricing\.pricelist-page/)
-  assert.doesNotMatch(detailHtml, /data-ui="form-page" data-scope="pricelist-detail-page"/)
+  assert.doesNotMatch(detailHtml, /data-ui="form-page"(?: class="[^"]*")? data-scope="pricelist-detail-page"/)
   const ruleId = randomUUID()
 
   const invalidRule = await app.client.post(
@@ -83,7 +83,7 @@ test('pricing HTTP keeps collection context, stable create identity and rejected
   )
   const invalidHtml = await invalidRule.text()
   assert.equal(invalidRule.status, 200)
-  assert.match(invalidHtml, /data-ui="form-page" data-scope="pricelist-detail-page"/)
+  assert.match(invalidHtml, /data-ui="form-page"(?: class="[^"]*")? data-scope="pricelist-detail-page"/)
   assert.match(invalidHtml, new RegExp(`name="id" value="${ruleId}"`))
   assert.match(invalidHtml, /name="minQuantity"[^>]*value="-1"/)
   assert.equal(

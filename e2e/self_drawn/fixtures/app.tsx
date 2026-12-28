@@ -74,9 +74,9 @@ const islands = {
 
 /** A screen's guide, drawn here with the hooks the Help runtime looks for. */
 const guide = (title: string) => (
-  <dialog data-ui="help-drawer" id={`help-${title.length}`} aria-label="Trợ giúp">
+  <dialog data-ui="help-drawer" class="fd-help-drawer" id={`help-${title.length}`} aria-label="Trợ giúp">
     <h2 data-trial-guide>Hướng dẫn: {title}</h2>
-    <button type="button" data-ui="help-close">
+    <button type="button" data-ui="help-close" class="fd-help-close">
       Đóng
     </button>
   </dialog>

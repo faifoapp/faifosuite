@@ -110,7 +110,7 @@ test('flow project pages: two-field create action is a URL-owned modal retaining
 
   assert.match(html, /data-ui="list-page"[^>]*data-variant="operational"/)
   assert.match(html, /data-ui="doc-tree"/)
-  assert.match(html, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(html, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(html, /id="flow-project-page-create-form"/)
   assert.match(html, /action="\/admin\/flow\/projects\/platform\/pages\?lang=en&amp;create=1"/)
   assert.match(html, /name="action" value="save"/)
@@ -119,5 +119,8 @@ test('flow project pages: two-field create action is a URL-owned modal retaining
   assert.match(html, /name="title"[^>]*value="Draft runbook"/)
   assert.match(html, /<option value="missing" selected="true">/)
   assert.match(html, /That parent page is unavailable/)
-  assert.match(html, /data-ui="modal-close" href="\/admin\/flow\/projects\/platform\/pages\?lang=en"/)
+  assert.match(
+    html,
+    /data-ui="modal-close"(?: class="[^"]*")? href="\/admin\/flow\/projects\/platform\/pages\?lang=en"/,
+  )
 })

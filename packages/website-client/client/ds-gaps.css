@@ -9,7 +9,7 @@
    * selection checkbox. Without selection the link takes the `auto` track and `meta` the `1fr`
    * track, so meta sits against the text instead of the end edge.
    */
-  [data-ui="resource-list-item"]:not(:has(> [data-ui="resource-list-select"])) {
+  .fd-resource-list-item:not(:has(> .fd-resource-list-select)) {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
@@ -18,7 +18,7 @@
    * is as tall as its title, so the titles and bodies of two surfaces in one grid row sit 3.6px apart.
    * Give every head the control height of the current density.
    */
-  [data-ui="surface-head"] {
+  .fd-surface-head {
     min-height: var(--faifo-control-height);
   }
 
@@ -29,7 +29,7 @@
    * where `center` would centre the title across the page.
    */
   @media (width > 48rem) {
-    [data-ui="section-head"]:not(:has([data-ui="section-description"])) {
+    .fd-section-head:not(:has(.fd-section-description)) {
       align-items: center;
     }
   }
@@ -38,7 +38,7 @@
    * GAP ds-search-bar-type: SearchBar sets no font size, so its label and input inherit body text
    * (15px) while its own compact button is 12px and every other field control is `--faifo-text-sm`.
    */
-  [data-ui="search-bar"] > :is(label, input) {
+  .fd-search-bar > :is(label, input) {
     font-size: var(--faifo-text-sm);
   }
 
@@ -49,11 +49,11 @@
    * Wide screens only: at 48rem and below the DS stacks the track under the label.
    */
   @media (width > 48rem) {
-    [data-ui="bar-chart-rows"] {
+    .fd-bar-chart-rows {
       grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr) auto;
     }
 
-    [data-ui="bar-chart-row"] {
+    .fd-bar-chart-row {
       grid-column: 1 / -1;
       grid-template-columns: subgrid;
     }
@@ -66,16 +66,16 @@
    * Same specificity as the DS rules it undoes; this file loads later.
    */
   @media (max-width: 48rem) {
-    [data-ui="description-list"][data-layout="strip"] {
+    .fd-description-list[data-layout="strip"] {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
     }
 
-    [data-ui="description-list"][data-layout="strip"] > [data-ui="key-value"] {
+    .fd-description-list[data-layout="strip"] > .fd-key-value {
       padding-inline: 0;
     }
 
-    [data-ui="description-list"][data-layout="strip"] > [data-ui="key-value"] + [data-ui="key-value"] {
+    .fd-description-list[data-layout="strip"] > .fd-key-value + .fd-key-value {
       border-inline-start: 0;
     }
   }
@@ -87,7 +87,7 @@
    * band opens above the location strip.
    */
   @media (max-width: 48rem) {
-    [data-ui="app-shell"][data-has-location="true"] {
+    .fd-app-shell[data-has-location="true"] {
       grid-template-rows: auto minmax(0, 1fr);
     }
   }
@@ -103,7 +103,7 @@
     .website-form-authoring
   )
   /* A checkbox or switch keeps its box beside the label; stacked, the label sat under the box. */
-  [data-ui="field"]:not([data-kind="checkbox"], [data-kind="switch"]) {
+  .fd-field:not([data-kind="checkbox"], [data-kind="switch"]) {
     grid-template-columns: minmax(0, 1fr);
   }
   :is(
@@ -113,14 +113,14 @@
       .website-form-preview-column,
       .website-form-authoring
     )
-    [data-ui="field"]:not([data-kind="checkbox"], [data-kind="switch"])
+    .fd-field:not([data-kind="checkbox"], [data-kind="switch"])
     > :is(
-      [data-ui="field-control"],
-      [data-ui="drop-zone"],
+      .fd-field-control,
+      .fd-drop-zone,
       .website-theme-logo,
-      [data-ui="field-options"],
-      [data-ui="field-help"],
-      [data-ui="field-error"]
+      .fd-field-options,
+      .fd-field-help,
+      .fd-field-error
     ) {
     grid-column: 1;
     grid-row: auto;
@@ -134,8 +134,8 @@
       .website-form-preview-column,
       .website-form-authoring
     )
-    [data-ui="field"][data-kind="select"]
-    > select[data-ui="field-control"],
+    .fd-field[data-kind="select"]
+    > select.fd-field-control,
   :is(
       .website-builder-panel,
       .website-taxonomy-image,
@@ -143,7 +143,7 @@
       .website-form-preview-column,
       .website-form-authoring
     )
-    [data-ui="field"][data-kind="select"]:has(> select)::after {
+    .fd-field[data-kind="select"]:has(> select)::after {
     grid-column: 1;
     grid-row: 2;
   }
@@ -154,20 +154,20 @@
       .website-form-preview-column,
       .website-form-authoring
     )
-    [data-ui="action"] {
+    .fd-action {
     white-space: normal;
     max-width: 100%;
   }
 }
 
 /* GAP ds-builder-compact-identity: WorkspacePage lacks a compact editor identity with a back link and inline save/publication states. Scope to builder geometry; the public pattern owns typography and page inset. Remove when the native pattern exposes this composition. */
-.website-workspace.website-workspace-builder [data-ui="board-page-header"] {
+.website-workspace.website-workspace-builder .fd-board-page-header {
   display: flex;
   align-items: center;
   gap: var(--faifo-space-2);
   min-height: 3.5rem;
 }
-.website-workspace.website-workspace-builder [data-ui="board-page-heading"] {
+.website-workspace.website-workspace-builder .fd-board-page-heading {
   display: flex;
   flex: 1;
   align-items: center;
@@ -175,50 +175,50 @@
   gap: var(--faifo-space-2);
   min-width: 0;
 }
-.website-workspace.website-workspace-builder [data-ui="board-page-title-row"] {
+.website-workspace.website-workspace-builder .fd-board-page-title-row {
   display: contents;
 }
-.website-workspace.website-workspace-builder [data-ui="board-page-title"] {
+.website-workspace.website-workspace-builder .fd-board-page-title {
   margin: 0;
   max-width: 20ch;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.website-workspace.website-workspace-builder [data-ui="board-page-meta"] {
+.website-workspace.website-workspace-builder .fd-board-page-meta {
   order: -1;
   margin: 0;
   flex-shrink: 0;
 }
-.website-workspace.website-workspace-builder [data-ui="board-page-actions"] {
+.website-workspace.website-workspace-builder .fd-board-page-actions {
   order: 3;
   margin-inline-start: auto;
 }
-.website-workspace.website-workspace-builder [data-ui="board-page-subline"] {
+.website-workspace.website-workspace-builder .fd-board-page-subline {
   margin: 0;
 }
 @media (max-width: 64rem) {
-  .website-workspace.website-workspace-builder [data-ui="board-page-header"] {
+  .website-workspace.website-workspace-builder .fd-board-page-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
   }
-  .website-workspace.website-workspace-builder [data-ui="board-page-heading"] {
+  .website-workspace.website-workspace-builder .fd-board-page-heading {
     display: contents;
   }
-  .website-workspace.website-workspace-builder [data-ui="board-page-title"] {
+  .website-workspace.website-workspace-builder .fd-board-page-title {
     grid-column: 1;
     grid-row: 2;
   }
-  .website-workspace.website-workspace-builder [data-ui="board-page-subline"] {
+  .website-workspace.website-workspace-builder .fd-board-page-subline {
     grid-column: 1;
     grid-row: 3;
   }
-  .website-workspace.website-workspace-builder [data-ui="board-page-meta"] {
+  .website-workspace.website-workspace-builder .fd-board-page-meta {
     grid-column: 1;
     grid-row: 1;
   }
-  .website-workspace.website-workspace-builder [data-ui="board-page-actions"] {
+  .website-workspace.website-workspace-builder .fd-board-page-actions {
     grid-column: 1 / -1;
     grid-row: 4;
     margin-inline-start: 0;
@@ -226,15 +226,15 @@
 }
 
 @media (max-width: 48rem) {
-  .website-workspace.website-workspace-builder [data-ui="board-page-header"] {
+  .website-workspace.website-workspace-builder .fd-board-page-header {
     --faifo-touch-target: 2.25rem;
     --faifo-control-height-compact: 2.25rem;
     row-gap: var(--faifo-space-1);
   }
-  .website-workspace.website-workspace-builder [data-ui="board-page-meta"] [data-ui="action"] {
+  .website-workspace.website-workspace-builder .fd-board-page-meta .fd-action {
     padding-inline: var(--faifo-space-1);
   }
-  .website-workspace.website-workspace-builder [data-ui="board-page-status"] [data-ui="badge"] {
+  .website-workspace.website-workspace-builder .fd-board-page-status .fd-badge {
     font-size: var(--faifo-text-xs);
     padding-block: 0;
   }
@@ -243,9 +243,7 @@
 /* GAP ds-livedoc-controls: the public FaifoSuite editor exports legacy controls without its host's
    base form/button styling and a document-height option. Standalone hosts need token-based controls,
    hidden-toolbar support and a taller article canvas until upstream owns them. */
-[data-faifo-design]
-  [data-ui="flow-editor"]
-  :is([data-ui="flow-editor-mark"], [data-ui="form-control"], [data-action]) {
+[data-faifo-design] .ks-flow-editor :is(.ks-flow-editor-mark, .ks-form-control, [data-action]) {
   font: inherit;
   color: var(--faifo-text-main);
   background: var(--faifo-interactive-bg);
@@ -254,84 +252,75 @@
   min-height: 2rem;
   padding: var(--faifo-space-1) var(--faifo-space-2);
 }
-[data-faifo-design] [data-ui="flow-editor"] [aria-pressed="true"] {
+[data-faifo-design] .ks-flow-editor [aria-pressed="true"] {
   background: var(--faifo-accent-subtle);
   color: var(--faifo-accent);
   border-color: var(--faifo-accent-border);
 }
 @media (max-width: 48rem) {
-  [data-faifo-design]
-    [data-ui="flow-editor"]
-    :is([data-ui="flow-editor-mark"], [data-ui="form-control"], [data-action]) {
+  [data-faifo-design] .ks-flow-editor :is(.ks-flow-editor-mark, .ks-form-control, [data-action]) {
     min-height: 2.75rem;
   }
 }
 
-[data-faifo-design] [data-ui="flow-editor"] [role="toolbar"][hidden] {
+[data-faifo-design] .ks-flow-editor [role="toolbar"][hidden] {
   display: none;
 }
 
-[data-faifo-design] .website-post-form [data-ui="flow-editor-content"] {
+[data-faifo-design] .website-post-form .ks-flow-editor-content {
   min-height: clamp(28rem, 55vh, 40rem);
 }
 /* The page's own column caps the line length; the editor fills it like the fields beside it. */
-[data-faifo-design] [data-ui="flow-editor"] {
+[data-faifo-design] .ks-flow-editor {
   max-inline-size: none;
 }
 @media (max-width: 48rem) {
-  [data-faifo-design] .website-post-form [data-ui="flow-editor-content"] {
+  [data-faifo-design] .website-post-form .ks-flow-editor-content {
     min-height: 22rem;
   }
 }
 
 /* GAP ds-form-reorder-width: ReorderList lacks a compact configuration-row layout with a leading drag handle and trailing remove action. */
-.website-form-authoring [data-ui="reorder-list-row"] {
+.website-form-authoring .fd-reorder-list-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
 }
-.website-form-authoring [data-ui="reorder-list-content"] {
+.website-form-authoring .fd-reorder-list-content {
   grid-column: 2;
   grid-row: 1;
 }
-.website-form-authoring [data-ui="reorder-list-controls"] {
+.website-form-authoring .fd-reorder-list-controls {
   display: contents;
 }
-.website-form-authoring [data-ui="reorder-list-controls"] [data-reorder-handle] {
+.website-form-authoring .fd-reorder-list-controls [data-reorder-handle] {
   grid-column: 1;
   grid-row: 1;
   align-self: center;
 }
-.website-form-authoring [data-ui="reorder-list-controls"] [data-reorder-action="remove"] {
+.website-form-authoring .fd-reorder-list-controls [data-reorder-action="remove"] {
   grid-column: 3;
   grid-row: 1;
   align-self: center;
 }
 
 /* GAP ds-form-stacked-fields: Field has no explicit stacked layout in this pin. Form authoring requires labels above controls at every width. */
-.website-form-field [data-ui="field"] {
+.website-form-field .fd-field {
   grid-template-columns: minmax(0, 1fr);
 }
-.website-form-field
-  [data-ui="field"]
-  > :is(
-    [data-ui="field-control"],
-    [data-ui="field-options"],
-    [data-ui="field-help"],
-    [data-ui="field-error"]
-  ) {
+.website-form-field .fd-field > :is(.fd-field-control, .fd-field-options, .fd-field-help, .fd-field-error) {
   grid-column: 1;
   grid-row: auto;
 }
-.website-form-field [data-ui="field"][data-kind="select"] > select[data-ui="field-control"],
-.website-form-field [data-ui="field"][data-kind="select"]:has(> select)::after {
+.website-form-field .fd-field[data-kind="select"] > select.fd-field-control,
+.website-form-field .fd-field[data-kind="select"]:has(> select)::after {
   grid-column: 1;
   grid-row: 2;
 }
 /* GAP ds-form-reorder-keyboard: ReorderList has no drag-first variant. Keep move buttons accessible on keyboard focus; touch devices retain them as a non-drag alternative. */
 @media (hover: hover) and (pointer: fine) {
-  .website-form-authoring [data-ui="reorder-list-controls"] [data-reorder-action="up"]:not(:focus-within),
-  .website-form-authoring [data-ui="reorder-list-controls"] [data-reorder-action="down"]:not(:focus-within) {
+  .website-form-authoring .fd-reorder-list-controls [data-reorder-action="up"]:not(:focus-within),
+  .website-form-authoring .fd-reorder-list-controls [data-reorder-action="down"]:not(:focus-within) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -341,12 +330,12 @@
 }
 
 /* GAP ds-reorder-drag-icon: ReorderList exposes a text label but no icon slot. Use the canonical builder grip through a mask, preserving the native button and accessible label. */
-.website-form-reorder [data-ui="reorder-list-controls"] [data-reorder-handle] button {
+.website-form-reorder .fd-reorder-list-controls [data-reorder-handle] button {
   width: 32px;
   min-width: 32px;
   cursor: grab;
 }
-.website-form-reorder [data-ui="reorder-list-controls"] [data-reorder-handle] button::before {
+.website-form-reorder .fd-reorder-list-controls [data-reorder-handle] button::before {
   content: "";
   display: block;
   width: 16px;
@@ -354,7 +343,7 @@
   background: currentColor;
   mask: var(--website-reorder-grip) center / contain no-repeat;
 }
-.website-form-reorder [data-ui="reorder-list-controls"] [data-reorder-handle] button > span {
+.website-form-reorder .fd-reorder-list-controls [data-reorder-handle] button > span {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -363,7 +352,7 @@
   white-space: nowrap;
 }
 @media (pointer: coarse) {
-  .website-form-reorder [data-ui="reorder-list-controls"] [data-reorder-handle] button {
+  .website-form-reorder .fd-reorder-list-controls [data-reorder-handle] button {
     min-width: 44px;
     min-height: 44px;
   }
