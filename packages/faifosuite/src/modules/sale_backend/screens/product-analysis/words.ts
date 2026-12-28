@@ -1,0 +1,31 @@
+/** The words of one product's sales analysis (P32). */
+export const productAnalysisWords = {
+  vi: {
+    'analysis.context': '{product} · {days} ngày gần đây',
+    'analysis.col.variant': 'Biến thể',
+    'analysis.col.code': 'Mã',
+    'analysis.col.quantity': 'Đã bán',
+    'analysis.col.revenue': 'Doanh thu chưa thuế',
+    'analysis.col.orders': 'Số đơn',
+    'analysis.col.lastAt': 'Bán gần nhất',
+    'analysis.empty': 'Chưa bán được trong kỳ này',
+    'analysis.emptyHint': 'Đơn bán đã xác nhận trong kỳ sẽ hiện ở đây, mỗi biến thể một dòng.',
+    'analysis.missing': 'Chọn một sản phẩm',
+    'analysis.missingHint': 'Mở phân tích từ thẻ Đã bán 30 ngày trên trang sản phẩm.',
+    'analysis.back': 'Về trang sản phẩm',
+  },
+  en: {
+    'analysis.context': '{product} · last {days} days',
+    'analysis.col.variant': 'Variant',
+    'analysis.col.code': 'Code',
+    'analysis.col.quantity': 'Sold',
+    'analysis.col.revenue': 'Untaxed revenue',
+    'analysis.col.orders': 'Orders',
+    'analysis.col.lastAt': 'Last sold',
+    'analysis.empty': 'Nothing sold in this period',
+    'analysis.emptyHint': 'Confirmed sales orders in the period appear here, one row per variant.',
+    'analysis.missing': 'Choose a product',
+    'analysis.missingHint': "Open the analysis from the Sold in 30 days card on a product's page.",
+    'analysis.back': 'Back to the product',
+  },
+}

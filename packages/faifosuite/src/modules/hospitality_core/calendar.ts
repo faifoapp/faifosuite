@@ -1,0 +1,78 @@
+// Calendar dates belong to the property's timezone, not the server process.
+// These helpers use Intl only, so they work in both Node and the browser build.
+
+// Building a formatter is slow, so each time zone keeps its two.
+const formatters = new Map<string, Intl.DateTimeFormat>()
+const formatterFor = (timezone: string, time: boolean): Intl.DateTimeFormat => {
+  const key = `${timezone}:${time}`
+  let formatter = formatters.get(key)
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en', {
+      timeZone: timezone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      ...(time ? { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' as const } : {}),
+    })
+    formatters.set(key, formatter)
+  }
+  return formatter
+}
+
+const partsIn = (value: Date, timezone: string, time: boolean): Record<string, string> =>
+  Object.fromEntries(
+    formatterFor(timezone, time)
+      .formatToParts(value)
+      .filter((part) => part.type !== 'literal')
+      .map((part) => [part.type, part.value]),
+  )
+
+export const dateKeyIn = (value: Date, timezone: string): string => {
+  const parts = partsIn(value, timezone, false)
+  return `${parts.year}-${parts.month}-${parts.day}`
+}
+
+/** The wall-clock time of an instant in a timezone, `HH:MM`. */
+export const timeKeyIn = (value: Date, timezone: string): string => {
+  const parts = partsIn(value, timezone, true)
+  return `${parts.hour}:${parts.minute}`
+}
+
+export const addCalendarDays = (key: string, count: number): string => {
+  const [year, month, day] = key.split('-').map(Number)
+  return new Date(Date.UTC(year!, month! - 1, day! + count)).toISOString().slice(0, 10)
+}
+
+export const zonedDateTime = (key: string, hour: number, minute: number, timezone: string): Date => {
+  const [year, month, day] = key.split('-').map(Number)
+  const desired = Date.UTC(year!, month! - 1, day!, hour, minute)
+  let guess = desired
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const actual = partsIn(new Date(guess), timezone, true)
+    const actualAsUtc = Date.UTC(
+      Number(actual.year),
+      Number(actual.month) - 1,
+      Number(actual.day),
+      Number(actual.hour),
+      Number(actual.minute),
+      Number(actual.second),
+    )
+    guess += desired - actualAsUtc
+  }
+  return new Date(guess)
+}
+
+export const zonedMidnight = (key: string, timezone: string): Date => zonedDateTime(key, 0, 0, timezone)
+
+export const calendarRange = (
+  value: string | null | undefined,
+  length: number,
+  timezone: string,
+): { from: string; to: string } => {
+  const supplied = value?.slice(0, 10)
+  const key = supplied && /^\d{4}-\d{2}-\d{2}$/.test(supplied) ? supplied : dateKeyIn(new Date(), timezone)
+  return {
+    from: zonedMidnight(key, timezone).toISOString(),
+    to: zonedMidnight(addCalendarDays(key, length), timezone).toISOString(),
+  }
+}

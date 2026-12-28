@@ -1,0 +1,63 @@
+import { renderPropertyDetail } from './answer.ts'
+import { propertyFormRefusal } from '../property-form-refusal.ts'
+import { propertyWorkbenchAction } from './actions.ts'
+import { operationErrors } from '../request/common.tsx'
+import { propertyFormValues, propertySaveInput } from '../request/property.tsx'
+import { readForm, seeOther } from '../../../backend/forms.ts'
+import { text } from '@faifoapp/ketjs'
+import type { OperationResult } from '../request/common.tsx'
+import type { PropertyDetail } from '../shared/property.tsx'
+import type { Route, ServeContext } from '@faifoapp/ketjs'
+import type { RouteEntry } from '@faifoapp/ketjs'
+
+export const hospitalityRequestPropertiesId: RouteEntry =
+  (ctx: ServeContext): Route =>
+  async (url, req, params) => {
+    if (req.method === 'GET') return renderPropertyDetail(ctx, url, req, params.id)
+    if (req.method !== 'POST') return text('GET or POST', { status: 405 })
+    const profile = (await ctx.call('hospitality_core.getPropertyProfile', { id: params.id }, url, req)) as {
+      property: PropertyDetail | null
+    }
+    const current = profile.property
+    if (!current) return text('Not found', { status: 404 })
+    const form = await readForm(req)
+    const command = await propertyWorkbenchAction(ctx, url, req, params.id, form)
+    if (command) {
+      if (!command.ok)
+        return renderPropertyDetail(
+          ctx,
+          url,
+          req,
+          params.id,
+          operationErrors(ctx, url, req, command),
+          undefined,
+          form,
+        )
+      const next = new URL(url)
+      next.searchParams.delete('dialog')
+      next.searchParams.delete('item')
+      next.searchParams.delete('locale')
+      next.searchParams.set('status', 'saved')
+      return seeOther(next.pathname + next.search)
+    }
+    // The profile form names no operation: a command this page does not know must not be saved as a profile.
+    if (form.operation) return text('Unknown operation', { status: 400 })
+    if (!(await ctx.allows('hospitality_core.saveProperty', url, req)))
+      return text('Forbidden', { status: 403 })
+    const values = propertyFormValues(params.id, form, current)
+    const shape = propertyFormRefusal(ctx.translate(ctx.localeOf(url, req)), form, values)
+    if (shape.refused) return renderPropertyDetail(ctx, url, req, params.id, shape.sentences, values)
+    const result = (await ctx.call(
+      'hospitality_core.saveProperty',
+      propertySaveInput(values, current),
+      url,
+      req,
+    )) as OperationResult
+    if (!result.ok) {
+      propertyFormRefusal(ctx.translate(ctx.localeOf(url, req)), form, values, result.errors)
+      return renderPropertyDetail(ctx, url, req, params.id, operationErrors(ctx, url, req, result), values)
+    }
+    const next = new URL(url)
+    next.searchParams.set('status', 'saved')
+    return seeOther(next.pathname + next.search)
+  }

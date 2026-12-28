@@ -1,0 +1,429 @@
+---
+title: Backend UI development
+description: Build FaifoSuite admin routes, server-rendered screens, forms, menus, joints, and islands.
+---
+
+FaifoSuite's backend is trusted first-party UI. It is server-rendered with `@faifoapp/ketjs-view` and
+the shared component kit in `faifosuite/ui`; it is not a replaceable storefront theme.
+Client JavaScript is added through one of two explicit contracts: an island for a local rendered
+component, or a browser behavior for progressive enhancement spanning server-owned shell DOM.
+
+## Request-to-screen flow
+
+```mermaid
+%% File: docs/src/content/docs/faifosuite/backend-development.md
+flowchart LR
+  request["Admin HTTP request"] --> route["domain_backend route"]
+  route -->|"ctx.call()"| fn["Domain function"]
+  fn --> data["Scoped datastore"]
+  route --> screen["Screen data and translation"]
+  screen --> kit["FaifoSuite UI components"]
+  kit --> page["adminPage() response"]
+```
+
+Backend companions contain `index.ts`, route declarations/adapters, a `screens/` directory,
+menus (in `menus.ts` or each screen's `register.ts`), and optional `islands.ts` plus client assets. Their manifest depends on the domain and
+`backend`; it may declare assets, styles, routes, menus, messages, islands, joints, and fills.
+
+FaifoSuite sidebar menus normally have two levels: an application heading and its screen links.
+Declare each screen's `parent` as the application ID (for example, `product.templates` and
+`product.attributes` both use `parent: 'product'`). Do not add intermediate catalogue or
+operations headings. A **Configuration** heading with two or more declared screen links
+keeps its existing third level, including `admin.config`. Count declared links across
+modules, before permission filtering; a viewer with fewer permissions still sees the
+same configuration grouping.
+Keep screen IDs, paths, `needs`, and `for` declarations stable when moving menu entries.
+Use distinct sequence ranges to keep related screens together without another menu level.
+
+## Screen organization
+
+Every routed business screen owns one directory, `screens/<name>/`, and composes its UI with JSX.
+[Screen patterns](/faifosuite/screen-patterns/) names the files in it, chooses the page pattern and owns
+the rules for reading, writing, caching and leading back. Generic presentation belongs in the design system.
+
+The Sales tags screen in `sale_backend`, with the module files it needs:
+
+```text
+# File: packages/faifosuite/src/modules/sale_backend
+packages/faifosuite/src/modules/sale_backend/
+├── index.ts              composes the screens' groups into the module
+├── clients.ts            declares the browser bundles
+├── client-pages.ts       the pages the client can open
+└── screens/
+    ├── shared/           what the module's catalogues share
+    └── tags/
+        ├── register.ts   menu, routes, islands and words of this screen
+        ├── routes.ts
+        ├── read.ts
+        ├── context.ts
+        ├── shell.tsx
+        ├── form.ts
+        ├── query.ts
+        ├── islands.ts
+        ├── paths.ts
+        ├── types.ts
+        ├── words.ts
+        └── components/   list.tsx, modal.tsx, help.tsx
+```
+
+This tree starts at the public module source root. Private deployments put the same organization
+under their module's `src/`; see [module source roots](/faifosuite/module-development/#module-source-roots).
+Do not change build entry points as part of moving a screen.
+
+**When changing a routed business screen or its route, migrate the complete affected screen to its
+own directory in the same change.** The rule follows the code's role, not its name: it covers
+`screen.ts`, `screen.tsx`, `screens.ts`, `screens.tsx`, `routes.ts`, `routes.tsx`, and differently named
+files. Do not add new template-string or legacy view-builder screens, or leave one affected screen
+split between the new component and its old route. Unrelated screens do not need a simultaneous rewrite.
+
+Route files, whether `.ts` or `.tsx`, must not contain JSX, view builders, screen-specific state,
+form/table markup, action layouts, or other rendering logic. They may call exported screen components
+as ordinary functions; this keeps JSX composition in the screen file without requiring a route rename.
+
+The shared `modules/backend/screen.ts` helpers (`adminPage`, `screen`, and `frameOf`) provide frame,
+locale, session context, and document/fragment responses. They are infrastructure, not legacy
+business screens; keep valid consumers and do not duplicate their behavior in each module. API and
+webhook routes and public website theme/template pipelines are not business screens. A portal or
+kiosk still organizes its business UI in JSX files, but must not gain an admin shell through this rule.
+Administration screens continue to use the canonical `ListPage`, `RecordPage`, or `WorkspacePage`
+contract and the owning repository's design-system rules.
+
+Update imports, re-exports, and source-based audits when moving a screen. Preserve route paths,
+authorization, locale, query-owned state, form refusals, and document/fragment behavior. Run focused
+HTTP and browser E2E coverage for the affected screens, including desktop/mobile and relevant locales;
+read the generated evidence before handoff.
+
+## Route responsibilities
+
+A route parses the request, calls domain functions, selects locale-aware navigation, and chooses a
+screen. Keep business validation in the domain function.
+
+```ts
+// File: packages/faifosuite/src/modules/sale_backend/screens/tags/routes.ts
+import { text } from '@faifoapp/ketjs'
+import type { Route, ServeContext } from '@faifoapp/ketjs'
+import { adminClientPage } from '../../../backend/client-page.ts'
+import { tagContext } from './context.ts'
+import { TAG_PATH } from './paths.ts'
+import { tagRead } from './read.ts'
+import { tagsPageView } from './shell.tsx'
+
+const tagList =
+  (ctx: ServeContext): Route =>
+  async (url, req) => {
+    if (req.method !== 'GET') return text('GET', { status: 405 })
+    if (!(await ctx.allows('sale.listTags', url, req))) return text('Forbidden', { status: 403 })
+    const create = await ctx.allows('sale.saveTag', url, req)
+    return adminClientPage(ctx, url, req, {
+      title: 'sale_backend.tag.title',
+      view: tagsPageView,
+      prepare: () => ({ href: url.href, create }),
+    })
+  }
+
+export const tagRoutes = {
+  [TAG_PATH]: tagList,
+  [`${TAG_PATH}/read`]: tagRead,
+  [`${TAG_PATH}/{id}/context`]: tagContext,
+}
+```
+
+`tagsPageView` is in `screens/tags/shell.tsx`, whose JSX owns the page. The route only checks the
+permission and passes plain data, so the client can open the same page without the document. The reads are
+handlers in `read.ts` and `context.ts`; saving is a command of the modal, sent to `sale.saveTag`. A route
+that also takes a native form post, such as `modules/hr_backend/screens/leaves/routes.ts`, reads it with
+`readForm`, calls the domain function and answers with `seeOther`.
+
+Use `ctx.call()` for staff-facing operations so the request's session, permissions, scope, and effects
+are enforced. `ctx.callUnchecked()` is for narrow infrastructure boundaries that perform their own
+authentication and authorization; it is not a shortcut for backend code.
+
+## Screens use the component kit
+
+The public `faifo-design` package is the source of truth for tokens, shared primitives,
+application shell, page and record layouts, and reusable patterns. Import new shared UI directly from
+that package. Existing screens may import compatibility components from `faifosuite/ui`, or
+backend framing and helpers from `faifosuite/backend`, while they migrate. The compatibility
+entry also exposes the public package as `designSystem`; it must not redefine raw visual values.
+
+Screens should compose components rather than authoring raw tags or new `data-ui` hooks. The Biome
+rules in `lint/rules` protect that contract in the editor, the pre-commit hook and `npm run lint`, so
+markup and styles do not drift across dozens of screens; see `lint/README.md`.
+Run `npm run design:system` to inspect every public specimen at `http://127.0.0.1:4100/`.
+
+The public kit includes list chrome, tables, cards, record workspaces, forms, actions, tabs,
+progressive `Disclosure` for secondary detail, notices, empty and error states, and route-owned
+modal sheets. Compatibility-only FaifoSuite UI may still provide domain-specific media, attachments,
+date pickers, calendars, and scheduling primitives until those contracts move into the public
+package. Prefer PascalCase exports in TSX where available.
+
+Keep list state in the URL: search terms, filters, grouping, page, view, visible columns, archived state,
+and locale should survive a copied link. Reuse the backend paging and search helpers instead of creating
+a module-local query-string convention.
+
+### Visual composition
+
+Typography, spacing, component selection and surface/border rules live only in
+[Faifo Design](https://github.com/ketvietlab/faifo-design/tree/develop/skills/faifo-design).
+The public catalogue at `http://127.0.0.1:4100/surfaces` demonstrates the components.
+
+### Theme preference
+
+Backend pages follow the operating-system colour scheme until the reader uses the theme icon in the
+sidebar footer. In light mode the button shows a moon; in dark mode it shows a sun. The shell writes
+`data-theme="light|dark"` on the document root and stores the explicit preference under
+`ket.backend.theme` in local storage, so it survives reloads and stays in sync across tabs.
+
+Applications consume the public design-system `IconButton`; they must not copy icon-only action markup
+or persist another theme key. The button keeps one stable accessible name (`Toggle light/dark theme` in
+English), exposes the current dark-mode state through `aria-pressed`, and lets the FaifoSuite browser
+runtime fall back to `prefers-color-scheme` whenever no explicit selection exists.
+
+### Screen composition
+
+Use [Faifo Design](https://github.com/ketvietlab/faifo-design/tree/develop/skills/faifo-design)
+for collection, record-modal, typography, spacing and surface rules. The supported
+component APIs are documented in [Design system](../design-system/).
+
+## Forms and validation
+
+Render the values a developer submitted after a validation failure and map domain issues to their
+owning fields. The domain function remains authoritative; client validation is an early feedback layer,
+not a replacement for server checks. Follow the shared issue shape and the KetJS
+[Form validation](/ketjs/form-validation/) contract.
+
+Use Post/Redirect/Get after successful mutation. This prevents refresh from resubmitting a command and
+keeps the record URL canonical. A rejected form should render directly with its errors and preserve
+the input.
+
+`AppShell` owns the page's single `main` landmark. Patterns rendered inside it, including `FormPage`,
+use sections and neutral body containers instead of adding another `main`; optional contextual rails
+use a labelled `aside`. This keeps the primary reading region unambiguous for assistive technology.
+
+## Islands
+
+An island declares a validated prop contract, a stable identity key, server view, and client export.
+Use the typed helper so those four pieces cannot drift:
+
+```ts
+// File: packages/faifosuite/src/modules/sale_backend/screens/tags/islands.ts
+import { defineRecordModalIsland } from '../../../../ui/record-islands.tsx'
+import { defineIsland } from '@faifoapp/ketjs-view'
+import type { TagProps } from './types.ts'
+import { tagControls, tagResults, tagFooter } from './components/list.tsx'
+import { TAG_KIND } from './paths.ts'
+const props = { key: 'text', source: 'text', query: 'json', labels: 'json' } as const
+const island = (name: string, view: typeof tagControls) =>
+  defineIsland<TagProps>()({ props, key: ['key'], client: 'sale-tag-list.mjs', export: name, view })
+export const saleTagIslands = {
+  'sale.tag-controls': island('tagControls', tagControls),
+  'sale.tag-results': island('tagResults', tagResults),
+  'sale.tag-footer': island('tagFooter', tagFooter),
+  'sale.tag-modal': defineRecordModalIsland({
+    kind: TAG_KIND,
+    client: 'sale-tag-modal.mjs',
+    export: 'saleTagModal',
+  }),
+}
+```
+
+Author non-trivial island views as typed TS or TSX beside the shared UI layer. A scoped build may emit
+their browser ESM into the owning module's declared asset root; generated `.mjs` files are deployment
+artifacts and must not be edited by hand. Keep `@faifoapp/ketjs-view` external in that build and import
+the copy served at `/_ket/view/`, otherwise every island bundles a second renderer. A module can keep
+styles and generated browser entries under one asset root even when the authoring source lives in the
+UI layer.
+
+Do not hydrate an entire page to implement a small selector. Server rendering must remain useful before
+hydration, and island props must contain only data the current viewer is allowed to receive.
+
+Factories are render-pure on both server and browser. They must not schedule `queueMicrotask`, fetch,
+read storage/URL state, or query the document. Return a controller and start that work from
+`mount({ root, lifetime })`; scope element lookup to `root`, bind listeners to `lifetime`, and keep
+`dispose()` for timers, observers, sockets, or APIs without abort support.
+
+Use a module `behaviors` declaration for delegated shell/form logic that has no component tree of its own. A
+behavior receives `{ document, navigation, lifetime }`; call `navigation.apply(response, { signal })`
+for enhanced POST responses so cancellation, build, MIME, slot, history, and island reconciliation
+remain framework-owned. Do not use `globalThis.__ketNavigation`, module-level `installed` flags, or
+manually replace slot HTML.
+
+### A screen that is waiting for something
+
+A screen whose work finishes elsewhere — a backfill, a projection being rebuilt — used to say so with
+`<meta http-equiv="refresh">`. That reloads the whole document on a timer: it throws away scroll
+position, focus and anything typed, on a schedule with no relation to when the work actually finished.
+
+`liveRegion` says the same thing to the reader, announces it to a screen reader, and names the stream
+the runtime should listen on:
+
+```tsx
+// File: a module's dashboard screen
+liveRegion({
+  label: _('insights.state.building'),
+  stream: `insights:${o.operationId}`,
+})
+```
+
+The backend runtime island opens `/_ket/stream/:id` for it, and on any chunk asks for the current URL
+again — a fragment navigation, so the page is patched rather than replaced. When the stream ends the
+connection is closed and the screen refreshed once more.
+
+`stream` is the **public** id the deployment's `resolveStream` authorizes, never a storage key. Pass
+`null` and the component is only a status line: correct, and refreshed by whatever refreshes the rest
+of the page. A browser without `EventSource` gets the same — the screen is server-rendered and complete
+without any of this.
+
+The producer is the job, writing to the topic `resolveStream` maps that public id onto. See the
+resumable stream section of the KetJS integration guide for what wakes the reader and what it costs.
+
+### Charts
+
+A chart is a canvas, so it is an island — `backend.chart`, reached through the
+`backend:screen.chart` joint. `chartControl` resolves one the way `relationControl`
+resolves a picker:
+
+```ts
+// File: packages/faifosuite/src/modules/account_backend/screens/overview/charts.ts
+const plotOf = async (id: string, spec: Parameters<typeof chartControl>[4]) =>
+  renderToString(html`${await chartControl(ctx, url, req, id, spec)}`)
+
+const revenuePlot = revenueSets.length
+  ? await plotOf('overview-revenue', {
+      kind: 'line',
+      label: _('account_backend.overview.revenueTrend'),
+      labels: revenueLabels.map((label, at) => (at % skip === 0 ? label : '')),
+      datasets: revenueSets,
+      axis: axisScale(peakOf(revenueSets), units),
+    })
+  : null
+```
+
+Two rules the config exists to enforce. The island is handed props and nothing else — no
+context, no translator, no company currency — so every amount arrives already formatted
+and every word already translated, including the axis unit; a browser bundle that
+formatted money would disagree with the tables printed beside it. And a dataset carries a
+palette slot rather than a colour: the client reads `--admin-chart-N` off the document
+when it mounts, so `tokens.css` stays the only place a chart hue is named and a
+colour-scheme change is re-read rather than baked in.
+
+The same rule applies to server-rendered tables and to client views. Use
+`formatMoney(_, value, currency)` for business amounts, `formatNumber(locale, value, digits)` for a
+quantity, rate or count, and `formatDateTime(locale, value, options)` for a date or an instant
+(`ui/date-format.ts`, re-exported by `ui/format.ts` and `faifosuite/backend`). It imports
+nothing, so a page bundle calls it as a server screen does; `qps` reads as English and no locale as
+Vietnamese, and a string value is read as `new Date(value)` reads it. All three reuse immutable Intl
+formatters; constructing `Intl.NumberFormat` or `Intl.DateTimeFormat` inside a
+column `cell` callback makes formatter setup scale with the row count.
+
+No module builds its own `Intl.NumberFormat`: a second formatter drifts from the first in its locale
+tag, its currency symbol and its rounding. `formatMoney` and `formatNumber` live in
+`ui/money-format.ts` and `ui/number-format.ts`, import no server code, and are what a record view
+or a list island calls too (`formatMoney({ locale: c.data.lang }, value, currency)`).
+
+| Need | Call |
+| --- | --- |
+| A total, a price, a balance | `formatMoney(_, value, currency)`: the currency's own decimals, one symbol per currency in every language (`₫`, `$`) |
+| An amount finer than its currency (a unit cost) | `formatMoney(_, value, currency, { maximumFractionDigits: 6 })`: reads as stored |
+| A caption under a figure | `formatMoney(_, value, currency, { compact: true })` |
+| A quantity, a conversion factor, a percentage's number | `formatNumber(locale, value, digits)`: at most `digits` decimals, never padded |
+| A number the reader types | the design system's `formatLocaleNumber` / `parseLocaleNumber` |
+
+The caller decides what an absent value reads as (a dash, zero, nothing) before it formats.
+`test/money-format.test.ts` fails when a file under `modules/` or `ui/` constructs
+`Intl.NumberFormat`; a formatter neither helper covers (a signed percentage) is listed there with
+its reason.
+
+Pair the canvas with `Chart`, whose legend carries the same numbers as real text. A
+canvas has no text in it, so a reader without the bundle, a screen reader, and a printed
+page all get nothing from it — the legend is what makes the chart optional rather than
+load-bearing, and it can carry links a canvas cannot. `BarChart` is server-rendered for
+that last reason: its rows link into the ledger behind each bar.
+
+`chart.js` is bundled by `tools/build-chart-client.mjs`, separate from the island builder
+because it pulls a real dependency into the output — the same reason the Live Doc editor
+has its own builder for `yjs`. Both are named exceptions in `tools/zero-dep-audit.ts`,
+not an open door, and both are imported through the package's root entry only.
+
+## Module-owned styles
+
+The public design-system package owns the shared shell, tokens, and UI-kit baselines. The build copies
+its CSS into the backend asset tree and loads it before FaifoSuite compatibility styles; never edit that
+generated copy. A feature module must ship
+its visual rules from its own asset root instead of adding product-, partner-, or route-specific selectors
+to the backend design styles:
+
+```ts
+// File: packages/faifosuite/src/modules/product_backend/index.ts (excerpt)
+export default defineModule({
+  name: 'product_backend',
+  version: '0.2.0',
+  depends: ['product_media', 'backend'],
+  assets: new URL('./client/', import.meta.url),
+  styles: ['product.css'],
+  routes,
+  menus,
+})
+```
+
+Composition namespaces the asset URL by module and loads dependency styles first, so `backend` provides
+the baseline before `product_backend` applies its scoped adjustments. Keep module rules inside
+`@layer faifo.app`, scope them to a module-owned root or state, and consume semantic tokens. Add a rule to
+the shared backend styles only when the corresponding component is genuinely reusable through
+`faifosuite/ui`.
+
+## Extension joints
+
+Publish a joint when another module has a legitimate structural contribution to a screen. Declare its
+typed props in the owner, and let dependent modules provide fills. Do not create an empty joint for a
+hypothetical extension or use CSS selectors as an extension API.
+
+A client record page cannot render a joint's markup, so its joints are filled with one island
+placement each. The Product template page reads `product_backend:template.recordTabs` for a card of
+another module (given `{ templateId, locale }`), `product_backend:template.media` for image tooling
+under its pictures (`{ templateId }`) and `product_backend:template.collaboration` for its rail; the
+context names the fills the viewer may use and the view places them with `recordIsland`. The
+server-page joints `template.tabs` and `template.panel` were removed with the server-rendered product
+page.
+
+Cover shared components with contract tests and a representative rendered screen. Generated visual
+artifacts may be used locally for inspection, but they are not source documentation and should not be
+committed as PR evidence.
+
+### Client record dialog context and actions
+
+Tabbed record dialogs start at their content height on desktop. The runtime retains the tallest
+rendered tab for that record as a minimum height, capped by the available viewport; switching to
+another record resets the measurement. Only the panel scrolls, keeping the tab navigation visible.
+Late text, image loads, disclosure changes, font readiness and viewport resizing trigger another
+measurement. On compact screens the design system's full-screen dialog contract still applies;
+that mobile viewport height is never retained as the desktop minimum. Explicit `fixedHeight`
+workflow overrides retain their compatibility behaviour. Nested dialogs size independently.
+
+`RecordDialog.actions(context)` renders a nested dialog's own fixed footer. Use
+`RecordFieldForm` with a stable `id` and footer buttons with the HTML `form` attribute,
+just as for the main record's `actions`. The runtime continues to own validation,
+submitting, busy state, layer-scoped drafts, focus and close confirmation. `hidden`
+allows a form to supply non-visible command inputs without rebuilding its markup.
+The form and trigger helpers are also exported from the browser `record-client` entry.
+
+A modal may use `context.route(id, creating)` for a read-only, same-origin JSON context
+route instead of `context.fn`. That route returns `{ data, messages }` and composes
+its reads through `ServeContext.call` so each function retains its authorization and
+scope checks. It must not return server-rendered dialog HTML. The runtime handles
+loading, aborts and cache policy for either source.
+
+A successful command may declare `navigate(value, context)` for a same-origin
+location, for example a newly created record or a URL-backed collection filter. The
+runtime performs navigation only after the command succeeds; refusals retain the draft.
+
+Action-only record forms (`data-layout="actions"`) opt out of field-container sizing and retain their intrinsic button width inside a fixed footer. This contract belongs to the shared RecordForm stylesheet.
+
+
+### Deployment-owned record commands
+
+A deployment may extend the browser-only `faifosuite/user-modal-client` entry to reuse the user record definition while supplying a separate record kind and permission-checked context route. For a person, it builds the page (`createRecordPage({ ...userPageDefinition, … })`, with `userPageActions` for its header) and serves it with `user_backend`'s `userPageRoute`, never a modal (see [record pages](record-modal.md#a-deployments-own-person-page)). A record command chooses exactly one `fn` or relative `route`; the shared runtime posts JSON with same-origin credentials and an idempotency header, normalizes refusal fields, preserves drafts and owns focus/history. Route commands must return the normal `{ ok, value }` transport envelope. The route must enforce actor permissions, tenant binding, CSRF and input bounds itself. A browser-visible command never makes an internal function public.
+
+The external identity adapter may supply both email and temporary-password choices, provisioning state, verified activation, claim eligibility and persisted email delivery status. A local password hash or an accepted email request is not proof of external activation. Only a successful one-time claim may return the temporary password to the requesting administrator.
+
+Persistent record modals follow completed navigation to a different record and close when the destination has no matching record. Refreshing the same record preserves its open draft.

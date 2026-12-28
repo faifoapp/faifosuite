@@ -1,0 +1,357 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   FaifoSuite backend — enterprise operational tokens.
+
+   The visual language is deliberately dense and quiet: warm-neutral canvas,
+   precise dividers, and indigo reserved for decisions, focus, and selection.
+   Components consume roles from this file; palette values do not leak into rules.
+
+   Cascade order, fixed by the framework:
+       faifo.reset  <  faifo.theme  <  faifo.app  <  faifo.user
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@layer faifo.app {
+  :root {
+    color-scheme: light dark;
+
+    /* Legacy names are aliases only. The public package owns all raw values. */
+    --color-black: var(--faifo-ref-black);
+    --color-white: var(--faifo-ref-white);
+    --color-bg-app: var(--faifo-ref-bg-app);
+    --color-bg-sidebar: var(--faifo-ref-bg-sidebar);
+    --color-bg-main: var(--faifo-ref-bg-main);
+    --color-bg-rail: var(--faifo-ref-bg-rail);
+    --color-surface-0: var(--faifo-ref-surface-0);
+    --color-surface-1: var(--faifo-ref-surface-1);
+    --color-surface-2: var(--faifo-ref-surface-2);
+    --color-surface-3: var(--faifo-ref-surface-3);
+    --color-surface-4: var(--faifo-ref-surface-4);
+    --color-control: var(--faifo-ref-control);
+    --color-control-hover: var(--faifo-ref-control-hover);
+    --color-control-active: var(--faifo-ref-control-active);
+    --color-control-disabled: var(--faifo-ref-control-disabled);
+    --color-border-subtle: var(--faifo-ref-border-subtle);
+    --color-border-default: var(--faifo-ref-border-default);
+    --color-border-strong: var(--faifo-ref-border-strong);
+    --color-border-emphasis: var(--faifo-ref-border-emphasis);
+    --color-border-solid: var(--faifo-ref-border-solid);
+    --color-text-primary: var(--faifo-ref-text-primary);
+    --color-text-secondary: var(--faifo-ref-text-secondary);
+    --color-text-tertiary: var(--faifo-ref-text-tertiary);
+    --color-text-muted: var(--faifo-ref-text-muted);
+    --color-text-disabled: var(--faifo-ref-text-disabled);
+    --color-text-inverse: var(--faifo-ref-text-inverse);
+    --color-primary-50: var(--faifo-ref-primary-50);
+    --color-primary-100: var(--faifo-ref-primary-100);
+    --color-primary-200: var(--faifo-ref-primary-200);
+    --color-primary-300: var(--faifo-ref-primary-300);
+    --color-primary-400: var(--faifo-ref-primary-400);
+    --color-primary-500: var(--faifo-ref-primary-500);
+    --color-primary-600: var(--faifo-ref-primary-600);
+    --color-primary-700: var(--faifo-ref-primary-700);
+    --color-primary-800: var(--faifo-ref-primary-800);
+    --color-primary-900: var(--faifo-ref-primary-900);
+    --color-primary: var(--faifo-accent);
+    --color-primary-hover: var(--faifo-accent-hover);
+    --color-primary-active: var(--faifo-accent-active);
+    --color-primary-subtle: var(--faifo-ref-primary-subtle);
+    --color-primary-muted: var(--faifo-ref-primary-muted);
+    --color-primary-border: var(--faifo-ref-primary-border);
+    --color-nav-selected: var(--faifo-ref-nav-selected);
+    --color-nav-selected-hover: var(--faifo-ref-nav-selected-hover);
+    --color-success: var(--faifo-ref-success);
+    --color-success-hover: var(--faifo-ref-success-hover);
+    --color-success-bg: var(--faifo-ref-success-bg);
+    --color-success-border: var(--faifo-ref-success-border);
+    --color-warning: var(--faifo-ref-warning);
+    --color-warning-hover: var(--faifo-ref-warning-hover);
+    --color-warning-bg: var(--faifo-ref-warning-bg);
+    --color-warning-border: var(--faifo-ref-warning-border);
+    --color-danger: var(--faifo-ref-danger);
+    --color-danger-hover: var(--faifo-ref-danger-hover);
+    --color-danger-bg: var(--faifo-ref-danger-bg);
+    --color-danger-border: var(--faifo-ref-danger-border);
+    --color-info: var(--faifo-ref-info);
+    --color-info-bg: var(--faifo-ref-info-bg);
+    --color-info-border: var(--faifo-ref-info-border);
+    --status-todo-text: var(--faifo-ref-status-todo-text);
+    --status-todo-bg: var(--faifo-ref-status-todo-bg);
+    --status-progress-text: var(--faifo-ref-status-progress-text);
+    --status-progress-bg: var(--faifo-ref-status-progress-bg);
+    --status-done-text: var(--faifo-ref-status-done-text);
+    --status-done-bg: var(--faifo-ref-status-done-bg);
+    --status-paused-text: var(--faifo-ref-status-paused-text);
+    --status-paused-bg: var(--faifo-ref-status-paused-bg);
+    --status-overdue-text: var(--faifo-ref-status-overdue-text);
+    --status-overdue-bg: var(--faifo-ref-status-overdue-bg);
+    --input-bg: var(--faifo-input-bg);
+    --input-bg-hover: var(--faifo-input-bg-hover);
+    --input-bg-focus: var(--faifo-input-bg-focus);
+    --input-border: var(--faifo-input-border);
+    --input-border-hover: var(--faifo-input-border-hover);
+    --input-border-focus: var(--faifo-input-border-focus);
+    --input-placeholder: var(--faifo-input-placeholder);
+    --input-text: var(--faifo-input-text);
+    --input-ring: var(--faifo-input-ring);
+    --table-bg: var(--faifo-table-bg);
+    --table-header-bg: var(--faifo-table-header-bg);
+    --table-header-text: var(--faifo-table-header-text);
+    --table-row-hover: var(--faifo-table-row-hover);
+    --table-row-selected: var(--faifo-table-row-selected);
+    --table-border: var(--faifo-table-border);
+    --sidebar-width: var(--faifo-sidebar-width);
+    --right-rail-width: var(--faifo-right-rail-width);
+    --sidebar-bg: var(--faifo-sidebar-bg);
+    --right-rail-bg: var(--faifo-right-rail-bg);
+    --sidebar-border: var(--faifo-sidebar-border);
+    --right-rail-border: var(--faifo-right-rail-border);
+    --font-sans: var(--faifo-font-sans);
+    --font-mono: var(--faifo-font-mono);
+    --font-size-2xs: var(--faifo-text-2xs);
+    --font-size-xs: var(--faifo-text-xs);
+    --font-size-sm: var(--faifo-text-sm);
+    --font-size-md: var(--faifo-text-md);
+    --font-size-base: var(--faifo-text-base);
+    --font-size-lg: var(--faifo-text-lg);
+    --font-size-xl: var(--faifo-text-xl);
+    --font-size-2xl: var(--faifo-text-2xl);
+    --font-size-3xl: var(--faifo-text-3xl);
+    --line-height-tight: var(--faifo-leading-tight);
+    --line-height-normal: var(--faifo-leading-normal);
+    --line-height-relaxed: var(--faifo-leading-relaxed);
+    --font-weight-normal: var(--faifo-weight-normal);
+    --font-weight-medium: var(--faifo-weight-medium);
+    --font-weight-semibold: var(--faifo-weight-semibold);
+    --font-weight-bold: var(--faifo-weight-bold);
+    --space-0: var(--faifo-space-0);
+    --space-0-5: var(--faifo-space-0-5);
+    --space-1: var(--faifo-space-1);
+    --space-1-5: var(--faifo-space-1-5);
+    --space-2: var(--faifo-space-2);
+    --space-2-5: var(--faifo-space-2-5);
+    --space-3: var(--faifo-space-3);
+    --space-4: var(--faifo-space-4);
+    --space-5: var(--faifo-space-5);
+    --space-6: var(--faifo-space-6);
+    --space-7: var(--faifo-space-7);
+    --space-8: var(--faifo-space-8);
+    --space-10: var(--faifo-space-10);
+    --space-12: var(--faifo-space-12);
+    --space-16: var(--faifo-space-16);
+    --control-height-xs: var(--faifo-control-height-xs);
+    --control-height-sm: var(--faifo-control-height-sm);
+    --control-height-md: var(--faifo-control-height-md);
+    --control-height-lg: var(--faifo-control-height-lg);
+    --sidebar-item-height: var(--faifo-sidebar-item-height);
+    --table-row-height: var(--faifo-table-row-height);
+    --table-header-height: var(--faifo-table-header-height);
+    --radius-xs: var(--faifo-radius-xs);
+    --radius-sm: var(--faifo-radius-sm);
+    --radius-md: var(--faifo-radius-md);
+    --radius-lg: var(--faifo-radius-lg);
+    --radius-xl: var(--faifo-radius-xl);
+    --radius-full: var(--faifo-radius-full);
+    --radius-app-region: var(--faifo-radius-app-region);
+    --shadow-xs: var(--faifo-shadow-xs);
+    --shadow-sm: var(--faifo-shadow-sm);
+    --shadow-md: var(--faifo-shadow-md);
+    --shadow-popover: var(--faifo-shadow-popover);
+    --duration-fast: var(--faifo-duration-fast);
+    --duration-normal: var(--faifo-duration-normal);
+    --duration-slow: var(--faifo-duration-slow);
+    --ease-default: var(--faifo-ease-default);
+    --ease-out: var(--faifo-ease-out);
+    --z-base: var(--faifo-z-base);
+    --z-sticky: var(--faifo-z-sticky);
+    --z-dropdown: var(--faifo-z-dropdown);
+    --z-popover: var(--faifo-z-popover);
+    --z-modal: var(--faifo-z-modal);
+    --z-toast: var(--faifo-z-toast);
+    --gap-control: var(--faifo-gap-control);
+    --gap-form-row: var(--faifo-gap-form-row);
+    --gap-field-group: var(--faifo-gap-field-group);
+    --gap-section: var(--faifo-gap-section);
+    --page-padding-x: var(--faifo-page-padding-x);
+    --page-padding-y: var(--faifo-page-padding-y);
+
+    /* Public semantic layer for application code outside the backend package. */
+    --page-bg: var(--color-bg-main);
+    --panel-bg: var(--color-surface-1);
+    --panel-bg-subtle: var(--color-surface-0);
+    --panel-border: var(--color-border-subtle);
+    --panel-divider: var(--color-border-subtle);
+    --text-main: var(--color-text-primary);
+    --text-secondary: var(--color-text-secondary);
+    --text-muted: var(--color-text-tertiary);
+    --interactive-bg: var(--color-control);
+    --interactive-hover: var(--color-control-hover);
+    --accent: var(--color-primary);
+    --accent-hover: var(--color-primary-hover);
+
+    /* Core roles */
+    --admin-bg: var(--faifo-page-bg);
+    --admin-sidebar-bg: var(--faifo-sidebar-bg);
+    --admin-rail-bg: var(--faifo-right-rail-bg);
+    --admin-surface: var(--faifo-panel-bg);
+    --admin-card: var(--faifo-panel-bg);
+    --admin-card-raised: var(--faifo-surface-raised);
+    --admin-card-hover: var(--faifo-surface-hover);
+    --admin-surface-subtle: var(--faifo-surface-raised);
+    --admin-surface-hover: var(--faifo-interactive-hover);
+    --admin-control-bg: var(--faifo-input-bg);
+    --admin-control-hover: var(--faifo-input-bg-hover);
+    --admin-control-focus: var(--faifo-input-bg-focus);
+    --admin-control-border: var(--faifo-input-border);
+    --admin-control-border-hover: var(--faifo-input-border-hover);
+    --admin-placeholder: var(--faifo-input-placeholder);
+    --admin-ink: var(--faifo-text-main);
+    --admin-ink-secondary: var(--faifo-text-secondary);
+    --admin-ink-muted: var(--faifo-text-muted);
+    --admin-ink-disabled: var(--faifo-text-disabled);
+    --admin-line: var(--faifo-border-default);
+    --admin-line-strong: var(--faifo-border-strong);
+    --admin-divider-subtle: var(--faifo-panel-divider);
+    --admin-table-bg: var(--faifo-table-bg);
+    --admin-table-header: var(--faifo-table-header-bg);
+    --admin-table-header-ink: var(--faifo-table-header-text);
+    --admin-table-hover: var(--faifo-table-row-hover);
+    --admin-table-selected: var(--faifo-table-row-selected);
+    --admin-table-line: var(--faifo-table-border);
+    --admin-nav-selected: var(--faifo-nav-selected);
+    --admin-nav-selected-hover: var(--faifo-nav-selected-hover);
+
+    /* Brand roles — normal-size white text starts at brand-600 */
+    --admin-accent: var(--faifo-accent);
+    --admin-accent-hover: var(--faifo-accent-hover);
+    --admin-accent-soft: var(--faifo-accent-subtle);
+    --admin-accent-line: var(--faifo-accent-border);
+    --admin-accent-text: light-dark(#45579f, #96a3ff);
+    --admin-accent-ink: var(--faifo-on-accent);
+    --admin-focus-border: var(--faifo-focus-border);
+    --admin-focus-ring: var(--faifo-color-focus-ring);
+
+    /* Status roles. Status surfaces stay light in both colour schemes. */
+    --admin-status-fixed-ink: light-dark(#24262a, var(--color-text-primary));
+    --admin-status-fixed-ink-secondary: light-dark(#44464a, var(--color-text-secondary));
+    --admin-neutral-soft: light-dark(#efedee, rgba(255, 255, 255, 0.07));
+    --admin-neutral: light-dark(#5a5c5e, var(--color-text-secondary));
+    --admin-success: light-dark(#1d5d3b, var(--color-success));
+    --admin-success-icon: light-dark(#2f8a59, var(--color-success));
+    --admin-success-soft: light-dark(#ecf5ef, var(--color-success-bg));
+    --admin-warning: light-dark(#24262a, var(--color-warning));
+    --admin-warning-icon: light-dark(#d9892b, var(--color-warning));
+    --admin-warning-soft: light-dark(#fbf3e6, var(--color-warning-bg));
+    --admin-danger: light-dark(#b42318, var(--color-danger));
+    --admin-danger-strong: light-dark(#912018, #f1766d);
+    --admin-danger-soft: light-dark(#fef3f2, var(--color-danger-bg));
+    --admin-danger-line: light-dark(#fecdca, var(--color-danger-border));
+
+    /* Chart roles.
+
+       Six categorical hues, ordered so the first two are the ones a reader is
+       most often comparing and are furthest apart in both lightness and hue.
+       Red sits last because it reads as a warning everywhere else in this
+       palette, and a category that merely happens to be fifth should not.
+
+       Light and dark are not the same hues shifted: a chart mark is a thin
+       stroke or a small arc, so the dark set is lifted for contrast against the
+       surface rather than darkened. */
+    --admin-chart-1: light-dark(#4759b8, #7b8bf5);
+    --admin-chart-2: light-dark(#1d7a52, #3fc98a);
+    --admin-chart-3: light-dark(#b5761a, #e8ab45);
+    --admin-chart-4: light-dark(#7a4bad, #b389e8);
+    --admin-chart-5: light-dark(#1a7d8c, #45c2d1);
+    --admin-chart-6: light-dark(#a83a3a, #ef7a72);
+    /* A comparison line is the same data one period earlier: present, and never
+       competing with the line it is there to give scale to. */
+    --admin-chart-comparison: light-dark(#9a9ea2, var(--color-text-muted));
+    --admin-chart-grid: light-dark(#e9e7e8, rgba(255, 255, 255, 0.075));
+    --admin-chart-track: light-dark(#efedee, rgba(255, 255, 255, 0.055));
+
+    /* Type */
+    --admin-font: var(--faifo-font-sans);
+    --admin-font-mono: var(--faifo-font-mono);
+    --admin-size-xs: var(--faifo-text-xs);
+    --admin-size-sm: var(--faifo-text-sm);
+    --admin-size-base: var(--faifo-text-base);
+    --admin-size-md: var(--faifo-text-lg);
+    --admin-size-lg: var(--faifo-text-xl);
+    --admin-size-xl: var(--faifo-text-2xl);
+    /* A headline amount. Between lg and xl because a total in đồng is ten digits,
+       three separators and a symbol: at the display size it does not fit a card
+       narrow enough for five of them to share a row, and it is one string that
+       must never be broken across two lines — a number continued on the next row
+       is read as a different number. */
+    --admin-size-amount: var(--faifo-text-2xl);
+
+    /* A 4px rhythm, compressed for operational screens */
+    --admin-gap-xs: 0.25rem;
+    --admin-gap-sm: 0.5rem;
+    --admin-gap: 0.75rem;
+    --admin-gap-md: var(--faifo-layout-gap);
+    --admin-gap-lg: 1.5rem;
+    --admin-gap-xl: 2rem;
+
+    /* Shape and elevation */
+    --admin-radius-xs: var(--faifo-radius-xs);
+    --admin-radius-sm: var(--faifo-radius-sm);
+    --admin-radius: var(--faifo-radius-md);
+    --admin-radius-lg: var(--faifo-radius-lg);
+    /* A pill. Used where a shape's ends should read as rounded whatever its
+       height is — a bar track, not a card. */
+    --admin-radius-full: var(--faifo-radius-full);
+    --admin-shadow-card: light-dark(0 1px 2px rgba(24, 24, 27, 0.05), var(--shadow-xs));
+    --admin-shadow-float: light-dark(
+      0 2px 4px rgba(24, 24, 27, 0.05),
+      0 6px 16px -4px rgba(24, 24, 27, 0.1),
+      var(--shadow-popover)
+    );
+
+    /* The breakpoint ladder, for reading.
+       `@media` cannot take a custom property, so these are written out at each
+       use; they are declared here so there is one place to look and one set of
+       values to match. Each is a pixel under the round number so that a rule and
+       the shell around it never disagree at the boundary itself — which is how a
+       48rem stylesheet went mobile while a 47.9375rem shell was still desktop.
+         --admin-bp-xs: 29.9375rem   (< 480px)  one column
+         --admin-bp-sm: 42rem        (< 672px)  stacked actions
+         --admin-bp-md: 47.9375rem   (< 768px)  the mobile shell
+         --admin-bp-lg: 63.9375rem   (< 1024px) tablet
+         --admin-bp-xl: 72rem        (< 1152px) narrow desktop
+         --admin-bp-2xl: 96rem       (>= 1536px) wide desktop */
+    --admin-bp-xs: 29.9375rem;
+    --admin-bp-sm: 42rem;
+    --admin-bp-md: 47.9375rem;
+    --admin-bp-lg: 63.9375rem;
+    --admin-bp-xl: 72rem;
+    --admin-bp-2xl: 96rem;
+
+    /* Shell and controls */
+    --admin-sidebar-width: var(--sidebar-width);
+    --admin-topbar-height: calc(2.75rem + 10px);
+    --admin-control-height: var(--faifo-control-height-md);
+    /*
+     * The height of something a reader types into or picks from.
+     *
+     * Separate from --admin-control-height, which also sizes icon buttons,
+     * avatars and chips. Fields keep a 34px target at every viewport without
+     * making the surrounding application chrome taller.
+     */
+    --admin-field-height: var(--faifo-control-height-md);
+    --admin-row-height: var(--faifo-table-row-height);
+    --admin-page-max: 100rem;
+    --admin-motion-fast: var(--faifo-motion-normal);
+    /* The native date/time picker glyph is a bitmap the page cannot recolour, only
+       invert. 0 in light, 1 in dark. */
+    --admin-picker-invert: light-dark(0, 1);
+  }
+
+  /* A reader who has chosen overrides the system; `light-dark()` above reads
+     whichever scheme wins, so a theme role is declared once and only once. */
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+}

@@ -1,0 +1,169 @@
+import { defineModule } from '@faifoapp/ketjs'
+import { functions } from './functions/index.ts'
+import { models } from './models.ts'
+import { relations } from './relations.ts'
+
+export default defineModule({
+  name: 'manufacturing',
+  version: '0.1.0',
+  depends: ['product', 'uom', 'stock'],
+  // A sale's orders are recorded by its salesperson when sale is there too (M11).
+  optional: ['account', 'sale'],
+  title: 'Sản xuất',
+  summary: 'Định mức, công đoạn và lệnh sản xuất kết nối tồn kho.',
+  category: 'Sản xuất',
+  models,
+  relations,
+  functions,
+  messages: {
+    vi: {
+      'app.title': 'Sản xuất',
+      'app.summary': 'Định mức, công đoạn và lệnh sản xuất kết nối tồn kho.',
+      'app.category': 'Sản xuất',
+      'error.required': 'Trường bắt buộc còn thiếu.',
+      'error.invalid': 'Dữ liệu sản xuất không hợp lệ.',
+      'error.qualityMissing': '{criterion}: chưa nhập kết quả.',
+      'error.qualityValue': '{criterion}: kết quả không hợp lệ.',
+      'error.qualityCriteria': 'Mẫu kiểm cần từ 1 đến 50 chỉ tiêu.',
+      'error.criterionName': 'Chỉ tiêu dòng {row}: cần tên.',
+      'error.criterionKind': 'Chỉ tiêu dòng {row}: chọn kiểu khoảng hoặc đạt/không đạt.',
+      'error.criterionRange': 'Chỉ tiêu dòng {row}: nhập ít nhất một cận, cận dưới không lớn hơn cận trên.',
+      'error.qualityTemplateProduct': 'Sản phẩm này đã có một mẫu kiểm đang dùng.',
+      'error.skillPerson': 'Dòng {row}: người này không thuộc công ty hoặc không có quyền làm công đoạn.',
+      'error.skillUnknown': 'Dòng {row}: chưa khu sản xuất nào cần kỹ năng này.',
+      'error.skillLevel': 'Dòng {row}: mức kỹ năng là số nguyên từ 0 đến 5.',
+      'error.skillDuplicate': 'Dòng {row}: người này đã có dòng cho kỹ năng này.',
+      'error.missing': 'Bản ghi không tồn tại.',
+      'error.version': 'Dữ liệu đã thay đổi; hãy tải lại trước khi thao tác.',
+      'error.state': 'Trạng thái hiện tại không cho phép thao tác này.',
+      'error.stockShortage': 'Chưa cấp đủ nguyên liệu để hoàn tất lệnh sản xuất.',
+      'error.codeInvalid': 'Mã tối đa 10 ký tự, chỉ gồm chữ in hoa, số và dấu gạch ngang.',
+      'error.codeTaken': 'Mã này đã dùng cho khu sản xuất khác.',
+      'error.capacityInvalid': 'Công suất phải lớn hơn 0.',
+      'error.moneyInvalid': 'Giá giờ phải là số nguyên không âm.',
+      'error.lineProduct': 'Chưa chọn nguyên liệu.',
+      'error.lineQty': 'Số lượng không hợp lệ.',
+      'error.lineLoss': 'Hao hụt phải từ 0 đến 50%.',
+      'error.operationCenter': 'Chưa chọn khu sản xuất cho công đoạn.',
+      'error.bomEmpty': 'Định mức cần ít nhất một nguyên liệu.',
+      'error.sameReviewer': 'Người gửi duyệt không tự duyệt định mức của mình.',
+      'error.bomInUse': 'Định mức đang có lệnh sản xuất dùng; hãy tạo phiên bản mới.',
+      'error.noBom': 'Sản phẩm này chưa có định mức đang dùng.',
+      'error.reasonRequired': 'Cần nhập lý do.',
+      'error.nothingMade': 'Chưa nhập thành phẩm nào, chưa thể đóng lệnh.',
+      'error.minutesInvalid': 'Số phút thực tế phải là số nguyên từ 1 đến 100.000.',
+      'error.consumeWarning':
+        '{product}: dùng quá định mức (cần {need}); tick "Xác nhận dùng quá định mức" để ghi.',
+      'error.returnTooMuch': 'Trả nhiều hơn số đã dùng (đang dùng {held}).',
+      'error.weightOutOfRange': 'Khối lượng phải từ {min} đến {max} kg.',
+      'error.phRange': 'Nhập cả hai đầu khoảng pH, đầu dưới không lớn hơn đầu trên.',
+      'error.phReading': 'Nhập pH từ 0 đến 14.',
+      'error.qualityChecked': 'Lô này đã được kiểm chất lượng.',
+      'error.scrapProduct': 'Chỉ báo phế được thành phẩm hoặc nguyên liệu của lệnh.',
+      'error.operatorSkill': 'Người này chưa đủ mức kỹ năng của khu (cần mức 2 trở lên).',
+      'error.workLeft': 'Còn công đoạn chưa xong: {operations}.',
+      'error.consumeDecrease':
+        '{product}: không giảm được số đã dùng (đã ghi {consumed}); trả nguyên liệu dư là thao tác riêng.',
+      'error.consumeStrict': '{product}: định mức chặn dùng quá {need}.',
+      'error.componentUnit': '{product}: đơn vị này không quy về đơn vị của sản phẩm được.',
+      'error.consumeShort': '{product}: không đủ tồn, chỉ còn {available}.',
+      'error.consumePiecesUnsupported': 'Nơi này không ghi tiêu hao theo số cái; hãy nhập số đã dùng.',
+      'error.componentUsed': '{product}: đã ghi tiêu hao nên không bỏ hay đổi sản phẩm được.',
+      'error.planProduct':
+        'Dòng {line}: chọn hàng hoá đang dùng, khác thành phẩm của lệnh và chưa có ở dòng khác.',
+      'error.planQty': 'Dòng {line}: số lượng cần phải lớn hơn 0.',
+      'error.bomEditDenied':
+        'Bạn không có quyền sửa định mức nên không cập nhật định mức theo lệnh này được.',
+      'error.recordNoSale': 'Lệnh này không thuộc đơn bán nào: chỉ xưởng ghi tiêu hao được.',
+      'error.recordNoSeller': 'Đơn bán của lệnh này chưa có người bán: chỉ xưởng ghi tiêu hao được.',
+      'error.recordNotYourSale':
+        'Lệnh này thuộc đơn bán của người khác: bạn chỉ ghi tiêu hao cho đơn mình bán.',
+      'error.reporterRequired': 'Chọn người báo số ở xưởng (quản đốc hoặc công nhân).',
+      'error.componentProduct': 'Không dùng được {product} làm nguyên liệu của lệnh này.',
+      'error.makeToOrderProduct':
+        'Không thêm được {product} vào danh sách làm theo đơn: chỉ hàng hoá đang dùng.',
+    },
+    en: {
+      'app.title': 'Manufacturing',
+      'app.summary': 'Bills of materials, operations, and stock-backed production orders.',
+      'app.category': 'Manufacturing',
+      'error.required': 'A required field is missing.',
+      'error.invalid': 'The manufacturing data is invalid.',
+      'error.qualityMissing': '{criterion}: no result entered.',
+      'error.qualityValue': '{criterion}: the result is invalid.',
+      'error.qualityCriteria': 'A template needs 1 to 50 criteria.',
+      'error.criterionName': 'Criterion on row {row}: a name is needed.',
+      'error.criterionKind': 'Criterion on row {row}: choose a range or pass/fail.',
+      'error.criterionRange':
+        'Criterion on row {row}: enter at least one limit, the lower no greater than the upper.',
+      'error.qualityTemplateProduct': 'This product already has a template in use.',
+      'error.skillPerson': 'Row {row}: this person is not in the company or may not run operations.',
+      'error.skillUnknown': 'Row {row}: no work center needs this skill.',
+      'error.skillLevel': 'Row {row}: the level is a whole number from 0 to 5.',
+      'error.skillDuplicate': 'Row {row}: this person already has a row for this skill.',
+      'error.missing': 'The record does not exist.',
+      'error.version': 'The record changed; reload it before acting.',
+      'error.state': 'The current state does not allow this action.',
+      'error.stockShortage': 'All components must be allocated before production can finish.',
+      'error.codeInvalid': 'Use at most 10 capital letters, digits or dashes.',
+      'error.codeTaken': 'Another work center already uses this code.',
+      'error.capacityInvalid': 'Capacity must be greater than 0.',
+      'error.moneyInvalid': 'The hourly cost must be a whole, non-negative amount.',
+      'error.lineProduct': 'Choose a component.',
+      'error.lineQty': 'The quantity is not valid.',
+      'error.lineLoss': 'Loss must be between 0 and 50%.',
+      'error.operationCenter': 'Choose a work center for the operation.',
+      'error.bomEmpty': 'A bill of materials needs at least one component.',
+      'error.sameReviewer': 'Whoever submitted a bill of materials cannot approve it.',
+      'error.bomInUse': 'Production orders use this bill of materials; create a new version.',
+      'error.noBom': 'This product has no bill of materials in use.',
+      'error.reasonRequired': 'A reason is required.',
+      'error.nothingMade': 'No finished goods have been recorded yet, so the order cannot close.',
+      'error.minutesInvalid': 'Actual minutes must be a whole number from 1 to 100,000.',
+      'error.consumeWarning':
+        '{product}: more than the BOM asks ({need}); tick "Confirm using more than the BOM" to record it.',
+      'error.returnTooMuch': 'More than was used is being returned ({held} in use).',
+      'error.weightOutOfRange': 'The weight must be from {min} to {max} kg.',
+      'error.phRange': 'Enter both ends of the pH range, the lower one not above the upper.',
+      'error.phReading': 'Enter a pH from 0 to 14.',
+      'error.qualityChecked': 'This lot has already been checked.',
+      'error.scrapProduct': "Only the order's product or its components can be scrapped.",
+      'error.operatorSkill':
+        'This person is not skilled enough for the work center (level 2 or more is needed).',
+      'error.workLeft': 'Operations still open: {operations}.',
+      'error.consumeDecrease':
+        '{product}: recorded use cannot go down (already {consumed}); returning the excess is its own action.',
+      'error.consumeStrict': '{product}: the bill of materials blocks using more than {need}.',
+      'error.componentUnit': '{product}: this unit does not convert to the product unit.',
+      'error.consumeShort': '{product}: not enough in stock, only {available} left.',
+      'error.consumePiecesUnsupported': 'Use is not recorded in pieces here; enter the quantity used.',
+      'error.componentUsed': '{product}: use is already recorded, so it cannot be dropped or swapped.',
+      'error.planProduct':
+        "Row {line}: choose goods in use, other than the order's product and not on another row.",
+      'error.planQty': 'Row {line}: the quantity needed must be above 0.',
+      'error.bomEditDenied':
+        'You may not edit bills of materials, so the BOM cannot be updated from this order.',
+      'error.recordNoSale': 'This order is not from a sale: only the floor records its use.',
+      'error.recordNoSeller': 'The sale of this order names no salesperson: only the floor records its use.',
+      'error.recordNotYourSale':
+        "This order is from someone else's sale: you record use only for your own sales.",
+      'error.reporterRequired': 'Choose who on the floor reported the figures (a foreman or a worker).',
+      'error.componentProduct': '{product} cannot be a component of this order.',
+      'error.makeToOrderProduct': '{product} cannot be made to order: only goods in use can.',
+    },
+  },
+})
+
+export { functions as manufacturingFunctionSpecs } from './functions/index.ts'
+/** P12: a Stock composition that makes goods, and a Sale module that drafts orders on confirmation. */
+export {
+  manufactureReplenishment,
+  manufacturingWithSaleProductionJobs,
+  withSaleProductions,
+} from './demand.ts'
+export { ACTUAL_USE_EFFECTS, closeWithActualUse } from './functions/actual-use.ts'
+export type { ActualUse } from './functions/actual-use.ts'
+export { atomically as manufacturingTransaction } from './functions/shared.ts'
+export { productWithMakeToOrder } from './product-make-to-order.ts'
+export { BOM_TYPES, PRODUCTION_STATES, WORK_ORDER_STATES } from './types.ts'
+export type { BomType, ProductionState, WorkOrderState } from './types.ts'
