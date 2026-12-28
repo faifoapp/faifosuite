@@ -10,8 +10,11 @@ import { test } from 'node:test'
  * however small A is and even on a screen with no A: one such rule took an inserted span in a table
  * cell from 1 ms to over 300 ms.
  *
- * So a `:has()` goes on the styled element itself, or before sibling combinators only, or in front
- * of an element styled by a class or id, which limits the restyle to the elements carrying it.
+ * So a `:has()` goes on the styled element itself, or in front of an element styled by a class or id,
+ * which limits the restyle to the elements carrying it. A sibling combinator after it is no
+ * exception: `slot:has(x) ~ content` still cost 15 ms a change on a record page. Where another element
+ * needs the answer, a region sets a custom property on itself and the element reads it with a style
+ * query.
  */
 const ROOTS = ['packages/faifosuite/src', 'packages/website-client/client', 'packages/flow-ui/src']
 
@@ -106,12 +109,7 @@ const reachesDescendants = (selector: string): boolean => {
   const keyed = keyedByClassOrId(compounds.at(-1)?.text ?? '')
   return compounds.some((compound, index) => {
     const after = compounds.slice(index + 1)
-    if (
-      !keyed &&
-      compound.text.includes(':has(') &&
-      after.some(({ combinator }) => !/[~+]/u.test(combinator))
-    )
-      return true
+    if (!keyed && compound.text.includes(':has(') && after.length > 0) return true
     // `:not(A:has(B) *)` hides the same shape inside the list.
     return nestedOf(compound.text).some((list) =>
       split(list, /,/u).some(({ part }) => reachesDescendants(part)),
@@ -138,13 +136,14 @@ test('the :has() check finds the shapes it guards against', () => {
     '[data-ui="x"]:not([data-ui="content"]:has([data-ui="y"]) *) {}',
     ':is([data-ui="a"]:has(> b) [data-ui="c"]) {}',
     '.a:has(.b) [data-x="1.5"] {}',
+    '[data-ui="a"]:has(> [data-ui="b"] > *) ~ [data-ui="c"] {}',
+    '[data-ket-slot="backend.topbar"]:has(> [data-ui="topbar"] [data-ui="list-chrome"]) ~ [data-ui="content"] {}',
   ])
     assert.equal(selectorsOf(css).some(reachesDescendants), true, css)
   // The styled element itself, a sibling before it, or an element keyed by its class.
   for (const css of [
     '[data-ui="content"]:has([data-ui="table-scroll"]):not(:has(> [data-ui="form-page"])) {}',
     '[data-ui="a"] > [data-ui="b"]:has(~ [data-ui="c"] [data-ui="d"]) {}',
-    '[data-ui="a"]:has(> [data-ui="b"]) ~ [data-ui="c"] {}',
     '[data-ui="a"] [data-ui="c"]:not(:has([data-ui="b"]))::after {}',
     '[data-ui="a"]:has(.b) .c {}',
   ])

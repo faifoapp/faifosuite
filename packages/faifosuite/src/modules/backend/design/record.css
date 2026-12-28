@@ -319,7 +319,7 @@
     display: grid;
     min-inline-size: 0;
     grid-area: record-aside;
-    max-block-size: var(--ks-record-aside-max-block, calc(100dvh - 2 * var(--admin-gap)));
+    max-block-size: calc(100dvh - 2 * var(--admin-gap));
     align-content: start;
     gap: var(--admin-gap);
     padding: var(--admin-gap-md);
@@ -327,10 +327,16 @@
     border-inline-start: 1px solid var(--admin-divider-subtle);
     background: var(--admin-rail-bg);
   }
-  /* Under a topbar the aside is that much shorter. The pane learns it from its sibling slot, which is
-     empty without one, and the aside reads the value: no :has() is needed on either. */
-  [data-ket-slot="backend.topbar"]:not(:empty) ~ [data-ui="content"] {
-    --ks-record-aside-max-block: calc(100dvh - var(--admin-topbar-height) - 2 * var(--admin-gap));
+  /* Under a topbar the aside is that much shorter. app-main notes it on itself and the aside reads the
+     note with a style query. A :has() on the topbar slot, carried to the content by a sibling
+     combinator, restyled far more than the aside. */
+  [data-ui="app-main"]:has(> [data-ket-slot="backend.topbar"] > [data-ui="topbar"] > *) {
+    --ks-pane-under-topbar: true;
+  }
+  @container style(--ks-pane-under-topbar: true) {
+    [data-ui="content"][data-ui][data-ui] [data-ui="record-aside"] {
+      max-block-size: calc(100dvh - var(--admin-topbar-height) - 2 * var(--admin-gap));
+    }
   }
   [data-ui="record-aside"] :is([data-ui="chatter"], [data-ui="activity-record"]) {
     max-inline-size: none;
@@ -496,7 +502,7 @@
     }
     [data-ui="record-aside"] {
       position: static;
-      max-block-size: var(--ks-record-aside-max-block, none);
+      max-block-size: none;
       padding: var(--admin-gap-md);
       overflow: visible;
       border-inline-start: 0;

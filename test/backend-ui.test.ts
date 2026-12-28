@@ -1503,19 +1503,19 @@ test('backend layout: canonical screen wrappers leave context to the shell and f
 test('record workspace: collaboration aligns with the sheet when the topbar collapses', () => {
   const css = ADMIN_CSS
   assert.match(css, /\[data-ui="record-aside"\][\s\S]*?inset-block-start: 0/)
-  // A filled topbar reaches the aside through its content sibling, so the
+  // app-main notes a filled topbar on itself and the aside reads the note, so the
   // aside's height drops by exactly the topbar and stays level with the sheet.
   assert.match(
     css,
-    /\[data-ket-slot="backend\.topbar"\]:not\(:empty\)\s+~ \[data-ui="content"\] \{\s+--ks-record-aside-max-block: calc\(100dvh - var\(--admin-topbar-height\) - 2 \* var\(--admin-gap\)\)/,
+    /\[data-ui="app-main"\]:has\(> \[data-ket-slot="backend\.topbar"\] > \[data-ui="topbar"\] > \*\) \{\s+--ks-pane-under-topbar: true;/,
   )
   assert.match(
     css,
-    /max-block-size: var\(--ks-record-aside-max-block, calc\(100dvh - 2 \* var\(--admin-gap\)\)\)/,
+    /@container style\(--ks-pane-under-topbar: true\) \{[\s\S]*?max-block-size: calc\(100dvh - var\(--admin-topbar-height\) - 2 \* var\(--admin-gap\)\)/,
   )
-  // Non-subject :has() on app-main restyles the whole page on every change
-  // under the main area; the topbar anchor must not come back there.
-  assert.doesNotMatch(css, /\[data-ui="app-main"\]:has\(> \[data-ket-slot="backend\.topbar"\]/)
+  // A :has() on app-main in front of a selector for its content restyles the page
+  // on every change under the main area; only app-main itself may be styled.
+  assert.doesNotMatch(css, /\[data-ui="app-main"\]:has\([^{]*?\)\s*[>~+]?\s*\[data-ui="content"\]/)
 })
 
 test('record workspace: stacked collaboration keeps the same page gutter as the record body', () => {

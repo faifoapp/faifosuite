@@ -925,15 +925,22 @@
     margin: 0;
   }
 
-  [data-ui="content"][data-ui]
-    [data-ui="table-scroll"]:not([data-pattern="data-table"]):not([data-gutter="compact"]):not(
-      [data-ui="record-workspace"] *,
-      [data-ui="content"] > [data-ui="form-page"] *
-    ) {
-    border-radius: 0;
-    border-block-start: 0;
-    border-inline: 0;
-    box-shadow: none;
+  /* A pane holding a record workspace or a form page keeps its tables framed, wherever in the pane they
+     are. The pane notes that on itself, which is cheap, and the tables read the note with a style
+     query: a :has() above them restyled the whole page on every change. The repeated attributes keep
+     the specificity of the selector this replaced. */
+  [data-ui="content"]:has([data-ui="record-workspace"]),
+  [data-ui="content"]:has(> [data-ui="form-page"]) {
+    --ks-pane-framed-tables: true;
+  }
+  @container not style(--ks-pane-framed-tables: true) {
+    [data-ui="content"][data-ui][data-ui][data-ui]
+      [data-ui="table-scroll"]:not([data-pattern="data-table"]):not([data-gutter="compact"]) {
+      border-radius: 0;
+      border-block-start: 0;
+      border-inline: 0;
+      box-shadow: none;
+    }
   }
 
   [data-ui="content"]

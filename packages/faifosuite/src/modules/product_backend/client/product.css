@@ -2,6 +2,55 @@
   /* Product records follow the FaifoSuite form composition: a light record
      header, a facts strip, business sections, and an independent context rail. */
 
+  /* A workspace with a media panel or attribute lines is a product record. It says so on itself, and
+     its parts read that with a style query: a :has() above them restyled the whole page. */
+  [data-ui="record-workspace"]:has([data-ui="media"]),
+  [data-ui="record-workspace"]:has(form[action*="attribute-lines"]) {
+    --ks-product-record: true;
+  }
+  [data-ui="record-workspace"]:has(form[action*="attribute-lines"]) {
+    --ks-product-attributes: true;
+  }
+  @container style(--ks-product-record: true) {
+    [data-ui="record-workspace"][data-ui] [data-ui="record-top"] {
+      gap: var(--space-4, 16px);
+      padding: var(--space-4, 16px) var(--space-5, 20px) var(--space-3, 12px);
+      border-block-end: 0;
+    }
+
+    [data-ui="record-workspace"][data-ui] [data-ui="record-navigation"] {
+      padding-inline: var(--space-5, 20px);
+      border-block-end: 1px solid var(--admin-divider-subtle);
+    }
+
+    [data-ui="record-workspace"][data-ui] [data-ui="record-body"] {
+      padding: var(--space-4, 16px) var(--space-5, 20px) var(--space-8, 32px);
+      border-block-start: 0;
+    }
+    [data-ui="record-workspace"][data-ui] [data-ui="section"] {
+      gap: var(--space-3, 12px);
+      padding: var(--space-4, 16px);
+      border: 1px solid var(--admin-divider-subtle);
+      border-radius: var(--radius-md, 7px);
+      background: var(--admin-card);
+    }
+
+    [data-ui="record-workspace"][data-ui]
+      [data-ui="section"]
+      > [data-ui="section-body"]
+      > [data-ui="surface"] {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+  @container style(--ks-product-attributes: true) {
+    [data-ui="record-workspace"][data-ui] [data-ui="record-body"] > [data-ui="stack"] {
+      gap: var(--space-3, 12px);
+    }
+  }
+
   [data-ui="record-field-grid"] {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -424,6 +473,13 @@
      name/category/tracking on their own row and pair only compact fields. */
 
   @media (max-width: 47.9375rem) {
+    @container style(--ks-product-record: true) {
+      [data-ui="record-workspace"][data-ui] [data-ui="record-top"],
+      [data-ui="record-workspace"][data-ui] [data-ui="record-body"] {
+        padding-inline: var(--space-3, 12px);
+      }
+    }
+
     [data-ui="record-field-grid"],
     [data-ui="record-workspace"] [data-ui="media"][data-ui] {
       grid-template-columns: minmax(0, 1fr);
