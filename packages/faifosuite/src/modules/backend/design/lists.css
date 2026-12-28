@@ -903,28 +903,33 @@
     padding: 0;
   }
 
-  /* The topbar's state reaches the content through the sibling combinator, from a :has() on the topbar
-     slot. A :has() on app-main above a selector for its content made Chromium restyle everything under
-     app-main whenever anything in it changed, such as a chat message drawn or a photo shown (T-6).
-     Each rewrite keeps the old selector's specificity. */
+  /* The catalogue state comes from the marker in the pane (ui/layout.tsx). A :has() on app-main or on
+     the topbar slot, in front of a selector for the content, restyled far more than the content on
+     every change under the main area, such as a chat message drawn or a photo shown (T-6). The
+     repeated attributes keep the specificity of the selector this replaced. */
   [data-ui="app-main"]
-    > [data-ket-slot="backend.topbar"]:has(
-      > [data-ui="topbar"] [data-ui="list-chrome"][data-layout="catalogue"]
-    )
-    ~ [data-ui="content"] {
+    > [data-ket-slot="backend.topbar"]
+    ~ [data-ui="content"]:has(> [data-list-layout="catalogue"][data-list-layout][data-list-layout]) {
     padding: 0 var(--admin-gap-lg) var(--admin-gap-lg);
   }
 
-  [data-ket-slot="backend.topbar"]:has(> [data-ui="topbar"] [data-ui="list-chrome"][data-layout="catalogue"])
-    ~ [data-ui="content"]
+  /* Rows and cells read the same marker: it travels with the content slot, and needs no :has() above
+     them. */
+  [data-ui="content"]
+    > [data-list-layout="catalogue"][data-list-layout][data-list-layout][data-list-layout]
+    ~ [data-ui="table-scroll"][data-gutter="compact"],
+  [data-ui="content"]
+    > [data-list-layout="catalogue"][data-list-layout][data-list-layout][data-list-layout]
+    ~ *
     [data-ui="table-scroll"][data-gutter="compact"] {
     margin: 0;
   }
 
-  [data-ui="content"]:has([data-ui="table-scroll"]):not(:has([data-ui="record-workspace"])):not(
-      :has(> [data-ui="form-page"])
-    )
-    [data-ui="table-scroll"]:not([data-pattern="data-table"]):not([data-gutter="compact"]) {
+  [data-ui="content"][data-ui]
+    [data-ui="table-scroll"]:not([data-pattern="data-table"]):not([data-gutter="compact"]):not(
+      [data-ui="record-workspace"] *,
+      [data-ui="content"] > [data-ui="form-page"] *
+    ) {
     border-radius: 0;
     border-block-start: 0;
     border-inline: 0;
@@ -1001,22 +1006,36 @@
     white-space: nowrap;
   }
 
-  [data-ket-slot="backend.topbar"]:has(> [data-ui="topbar"] [data-ui="list-chrome"][data-layout="catalogue"])
-    ~ [data-ui="content"]
+  [data-ui="content"]
+    > [data-list-layout="catalogue"][data-list-layout][data-list-layout][data-list-layout]
+    ~ [data-ui="table"]
+    th,
+  [data-ui="content"]
+    > [data-list-layout="catalogue"][data-list-layout][data-list-layout][data-list-layout]
+    ~ *
     [data-ui="table"]
     th {
     block-size: var(--table-header-height);
     background: var(--admin-table-header);
   }
 
-  [data-ket-slot="backend.topbar"]:has(> [data-ui="topbar"] [data-ui="list-chrome"][data-layout="catalogue"])
-    ~ [data-ui="content"]
+  [data-ui="content"]
+    > [data-list-layout="catalogue"][data-list-layout][data-list-layout][data-list-layout]
+    ~ [data-ui="row"],
+  [data-ui="content"]
+    > [data-list-layout="catalogue"][data-list-layout][data-list-layout][data-list-layout]
+    ~ *
     [data-ui="row"] {
     block-size: var(--table-row-height);
   }
 
-  [data-ket-slot="backend.topbar"]:has(> [data-ui="topbar"] [data-ui="list-chrome"][data-layout="catalogue"])
-    ~ [data-ui="content"]
+  [data-ui="content"]
+    > [data-list-layout="catalogue"][data-list-layout][data-list-layout][data-list-layout]
+    ~ [data-ui="row"]
+    td,
+  [data-ui="content"]
+    > [data-list-layout="catalogue"][data-list-layout][data-list-layout][data-list-layout]
+    ~ *
     [data-ui="row"]
     td {
     padding-block: var(--admin-gap-sm);

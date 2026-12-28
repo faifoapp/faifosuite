@@ -106,6 +106,14 @@ const topbarContent = (_: Translator, title: string, frame: Frame): TemplateResu
 const topbarRegion = (_: Translator, title: string, frame: Frame): JSXChild =>
   frame.topbar === false ? '' : <header data-ui="topbar">{topbarContent(_, title, frame)}</header>
 
+/** Tells the pane's styles that its topbar carries the catalogue list layout: see design/lists.css. */
+const listLayoutMarker = (frame: Frame): JSXChild =>
+  frame.topbar !== false && frame.chrome?.layout === 'catalogue' ? (
+    <span hidden data-list-layout="catalogue" />
+  ) : (
+    ''
+  )
+
 const locationBar = (_: Translator, frame: Frame): TemplateResult => (
   <AppTopbar
     location={frame.viewer ? viewerContext(frame.viewer, 'topbar') : null}
@@ -198,7 +206,10 @@ const renderShell = (_: Translator, title: string, body: TemplateResult, frame: 
         )}
         <template data-ket-slot="backend.topbar">{topbarRegion(_, title, frame)}</template>
         <template data-ket-slot="backend.global-topbar">{locationBar(_, frame)}</template>
-        <template data-ket-slot="backend.content">{screenBody}</template>
+        <template data-ket-slot="backend.content">
+          {listLayoutMarker(frame)}
+          {screenBody}
+        </template>
       </ket-fragments>
     )
   // The design-system application shell. The theme scope sits above it, as the
@@ -224,6 +235,7 @@ const renderShell = (_: Translator, title: string, body: TemplateResult, frame: 
           <>
             <div data-ket-slot="backend.topbar">{topbarRegion(_, title, frame)}</div>
             <div data-ui="content" data-ket-slot="backend.content">
+              {listLayoutMarker(frame)}
               {screenBody}
             </div>
           </>

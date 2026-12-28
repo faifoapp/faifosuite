@@ -161,13 +161,13 @@
 }
 
 /* GAP ds-builder-compact-identity: WorkspacePage lacks a compact editor identity with a back link and inline save/publication states. Scope to builder geometry; the public pattern owns typography and page inset. Remove when the native pattern exposes this composition. */
-.website-workspace:has(.website-builder-workspace) [data-ui="board-page-header"] {
+.website-workspace.website-workspace-builder [data-ui="board-page-header"] {
   display: flex;
   align-items: center;
   gap: var(--faifo-space-2);
   min-height: 3.5rem;
 }
-.website-workspace:has(.website-builder-workspace) [data-ui="board-page-heading"] {
+.website-workspace.website-workspace-builder [data-ui="board-page-heading"] {
   display: flex;
   flex: 1;
   align-items: center;
@@ -175,50 +175,50 @@
   gap: var(--faifo-space-2);
   min-width: 0;
 }
-.website-workspace:has(.website-builder-workspace) [data-ui="board-page-title-row"] {
+.website-workspace.website-workspace-builder [data-ui="board-page-title-row"] {
   display: contents;
 }
-.website-workspace:has(.website-builder-workspace) [data-ui="board-page-title"] {
+.website-workspace.website-workspace-builder [data-ui="board-page-title"] {
   margin: 0;
   max-width: 20ch;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.website-workspace:has(.website-builder-workspace) [data-ui="board-page-meta"] {
+.website-workspace.website-workspace-builder [data-ui="board-page-meta"] {
   order: -1;
   margin: 0;
   flex-shrink: 0;
 }
-.website-workspace:has(.website-builder-workspace) [data-ui="board-page-actions"] {
+.website-workspace.website-workspace-builder [data-ui="board-page-actions"] {
   order: 3;
   margin-inline-start: auto;
 }
-.website-workspace:has(.website-builder-workspace) [data-ui="board-page-subline"] {
+.website-workspace.website-workspace-builder [data-ui="board-page-subline"] {
   margin: 0;
 }
 @media (max-width: 64rem) {
-  .website-workspace:has(.website-builder-workspace) [data-ui="board-page-header"] {
+  .website-workspace.website-workspace-builder [data-ui="board-page-header"] {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
   }
-  .website-workspace:has(.website-builder-workspace) [data-ui="board-page-heading"] {
+  .website-workspace.website-workspace-builder [data-ui="board-page-heading"] {
     display: contents;
   }
-  .website-workspace:has(.website-builder-workspace) [data-ui="board-page-title"] {
+  .website-workspace.website-workspace-builder [data-ui="board-page-title"] {
     grid-column: 1;
     grid-row: 2;
   }
-  .website-workspace:has(.website-builder-workspace) [data-ui="board-page-subline"] {
+  .website-workspace.website-workspace-builder [data-ui="board-page-subline"] {
     grid-column: 1;
     grid-row: 3;
   }
-  .website-workspace:has(.website-builder-workspace) [data-ui="board-page-meta"] {
+  .website-workspace.website-workspace-builder [data-ui="board-page-meta"] {
     grid-column: 1;
     grid-row: 1;
   }
-  .website-workspace:has(.website-builder-workspace) [data-ui="board-page-actions"] {
+  .website-workspace.website-workspace-builder [data-ui="board-page-actions"] {
     grid-column: 1 / -1;
     grid-row: 4;
     margin-inline-start: 0;
@@ -226,15 +226,15 @@
 }
 
 @media (max-width: 48rem) {
-  .website-workspace:has(.website-builder-workspace) [data-ui="board-page-header"] {
+  .website-workspace.website-workspace-builder [data-ui="board-page-header"] {
     --faifo-touch-target: 2.25rem;
     --faifo-control-height-compact: 2.25rem;
     row-gap: var(--faifo-space-1);
   }
-  .website-workspace:has(.website-builder-workspace) [data-ui="board-page-meta"] [data-ui="action"] {
+  .website-workspace.website-workspace-builder [data-ui="board-page-meta"] [data-ui="action"] {
     padding-inline: var(--faifo-space-1);
   }
-  .website-workspace:has(.website-builder-workspace) [data-ui="board-page-status"] [data-ui="badge"] {
+  .website-workspace.website-workspace-builder [data-ui="board-page-status"] [data-ui="badge"] {
     font-size: var(--faifo-text-xs);
     padding-block: 0;
   }

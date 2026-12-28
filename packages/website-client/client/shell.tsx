@@ -209,7 +209,15 @@ export function studioFrame(ctx: StudioContext, content: StudioContent, toasts: 
   if (content.route?.frame === 'workspace')
     return (
       <>
-        <div class="website-workspace">{content.body ?? loadingView()}</div>
+        <div
+          class={
+            content.route.path === 'pages/:id/builder'
+              ? 'website-workspace website-workspace-builder'
+              : 'website-workspace'
+          }
+        >
+          {content.body ?? loadingView()}
+        </div>
         {region}
       </>
     )

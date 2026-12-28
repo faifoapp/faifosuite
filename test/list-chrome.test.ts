@@ -1,10 +1,10 @@
 import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-import { renderToString } from '@faifoapp/ketjs-view'
+import { html, renderToString } from '@faifoapp/ketjs-view'
 import { compose, translator } from '@faifoapp/ketjs'
 import backend from 'faifosuite/backend'
-import { listChrome, PAGE_SIZE, pageOf, pager, searchOf, withParam } from 'faifosuite/backend'
+import { listChrome, PAGE_SIZE, pageOf, pager, searchOf, shell, withParam } from 'faifosuite/backend'
 import type { ListChrome } from 'faifosuite/backend'
 
 const _ = translator(compose([backend], { headless: true, companies: true }), 'vi')
@@ -223,4 +223,17 @@ test('command toolbar constrains its wrapping tail to the available width', () =
     css,
     /\[data-ui="list-chrome"\]\[data-layout="command"\] \[data-ui="chrome-tail"\] \{[^}]*max-inline-size: 100%;[^}]*justify-content: flex-end;/u,
   )
+})
+
+test('chrome: the shell marks the pane of a catalogue list, and only that pane', () => {
+  // design/lists.css sizes a catalogue table from this marker. It sits inside the content slot, so
+  // fragment navigation replaces it together with the page it describes.
+  const page = (chrome: ListChrome, navigation = false) =>
+    renderToString(shell(_, 'Trang', html`<p>Nội dung</p>`, { chrome, navigation }))
+  const marker = /<span hidden(?:="true")? data-list-layout="catalogue">/
+  assert.match(page({ layout: 'catalogue' }), marker)
+  assert.match(page({ layout: 'catalogue' }, true), marker)
+  assert.doesNotMatch(page({ layout: 'command' }), marker)
+  assert.doesNotMatch(page({}), marker)
+  assert.doesNotMatch(page({}, true), marker)
 })

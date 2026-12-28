@@ -1493,7 +1493,11 @@ test('backend layout: canonical screen wrappers leave context to the shell and f
   assert.doesNotMatch(rich, /data-ui="record-page-context"|data-ui="breadcrumbs"/)
 
   const css = ADMIN_CSS
-  assert.match(css, /\[data-ui="record-page"\]:has\([\s\S]*?\[data-ui="record-workspace"\]/)
+  // The page header leaves a rich record from the header itself, not from the page (test/has-anchors).
+  assert.match(
+    css,
+    /\[data-ui="record-page"\]\s+> \[data-ui="record-page-header"\]:has\(\s*~ [\s\S]*?\[data-ui="record-workspace"\]\s*\)/,
+  )
 })
 
 test('record workspace: collaboration aligns with the sheet when the topbar collapses', () => {
@@ -1503,7 +1507,11 @@ test('record workspace: collaboration aligns with the sheet when the topbar coll
   // aside's height drops by exactly the topbar and stays level with the sheet.
   assert.match(
     css,
-    /\[data-ket-slot="backend\.topbar"\]:has\(> \[data-ui="topbar"\] > \*\)\s+~ \[data-ui="content"\]\s+\[data-ui="record-aside"\] \{[^}]*?max-block-size: calc\(100dvh - var\(--admin-topbar-height\) - 2 \* var\(--admin-gap\)\)/,
+    /\[data-ket-slot="backend\.topbar"\]:not\(:empty\)\s+~ \[data-ui="content"\] \{\s+--ks-record-aside-max-block: calc\(100dvh - var\(--admin-topbar-height\) - 2 \* var\(--admin-gap\)\)/,
+  )
+  assert.match(
+    css,
+    /max-block-size: var\(--ks-record-aside-max-block, calc\(100dvh - 2 \* var\(--admin-gap\)\)\)/,
   )
   // Non-subject :has() on app-main restyles the whole page on every change
   // under the main area; the topbar anchor must not come back there.
