@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "countries": {
+    "VN": {
+      "recommendedCatalog": "2025-07-01",
+      "catalogs": {
+        "2025-07-01": {
+          "manifest": "VN/catalogs/2025-07-01/manifest.json",
+          "sha256": "f99b73eeff03fc026fc3d9ab5277ab81932137b3faa371df3c16437d9118672b"
+        }
+      }
+    }
+  }
+}

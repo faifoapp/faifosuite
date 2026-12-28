@@ -1,0 +1,15 @@
+{
+  "name": "__NAME__",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "faifosuite serve --deployment __DEPLOYMENT__ --dev-admin",
+    "start": "faifosuite serve --deployment __DEPLOYMENT__",
+    "provision": "ket provision user.provisionAdmin --workspace ket.workspace.mjs --input -"
+  },
+  "dependencies": {
+    "@faifoapp/ketjs": "__KETJS_VERSION__",
+    "faifosuite": "^__VERSION__"
+  }
+}

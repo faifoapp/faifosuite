@@ -1,0 +1,126 @@
+import { randomUUID } from 'node:crypto'
+import { prepareCollectionTable } from '../../../ui/index.ts'
+import { ListScreenFrame } from '../../../ui/list-screen.tsx'
+import { amenityColumns } from './shared/catalogue.tsx'
+import type { AmenityRow } from './shared/catalogue.tsx'
+import type { Choice } from './shared/common.tsx'
+import { choices, feedback } from './shared/common.tsx'
+import {
+  collectionTable,
+  emptyState,
+  linkButton,
+  modalForm,
+  modalWorkspace,
+  stack,
+} from '../../../ui/page-kit.ts'
+import type { DataTable, Frame } from '../../../ui/page-kit.ts'
+import type { TemplateResult } from '@faifoapp/ketjs-view'
+import type { Translator } from '@faifoapp/ketjs'
+
+export const amenitiesScreen = (
+  _: Translator,
+  rows: AmenityRow[],
+  categories: Choice[],
+  frame: Frame,
+  state?: string | null,
+  modal?: {
+    open: boolean
+    canCreate?: boolean
+    createHref: string
+    closeHref: string
+    action: string
+    errors?: readonly string[]
+    values?: Record<string, string>
+  },
+  /** What the route decided about the table, notably the groups it is read by. */
+  table?: Partial<DataTable<AmenityRow>>,
+): TemplateResult => {
+  const collection = prepareCollectionTable(
+    _,
+    frame,
+    { columns: amenityColumns(_), rows, id: (row) => row.id, ...table },
+    { paginate: !table?.groups },
+  )
+  const list = (
+    <ListScreenFrame
+      translator={_}
+      title={_('hospitality_core.screen.amenities.title')}
+      frame={collection.frame}
+      headerActions={
+        modal?.canCreate !== false
+          ? linkButton({
+              label: _('hospitality_core.screen.amenities.create'),
+              href: modal?.createHref ?? '/admin/hospitality/amenities?create=1',
+              variant: 'primary',
+            })
+          : undefined
+      }
+      body={stack([
+        feedback(_, state),
+        collection.table.rows.length || table?.groups?.length
+          ? collectionTable(_, collection.table)
+          : emptyState(
+              _('hospitality_core.screen.amenities.empty'),
+              _('hospitality_core.screen.amenities.emptyHint'),
+            ),
+      ])}
+    />
+  )
+  if (modal?.canCreate === false || !modal?.open) return list
+  return modalWorkspace(
+    list,
+    modalForm({
+      id: 'hospitality-amenity-create',
+      title: _('hospitality_core.screen.amenities.create'),
+      description: _('hospitality_core.screen.amenities.createHint'),
+      closeHref: modal.closeHref,
+      closeLabel: _('hospitality_core.action.cancel'),
+      unsavedPrompt: _('hospitality_core.form.discardDraft'),
+      presentation: 'dialog',
+      form: {
+        id: 'hospitality-amenity-create-form',
+        scope: 'hospitality-amenity-create',
+        action: modal.action,
+        submit: _('hospitality_core.action.saveAmenity'),
+        submitVariant: 'primary',
+        errors: modal.errors,
+        cancelHref: modal.closeHref,
+        cancelLabel: _('hospitality_core.action.cancel'),
+        hidden: {
+          operation: 'save-amenity',
+          id: modal.values?.id || randomUUID(),
+          expectedVersion: modal.values?.expectedVersion || '0',
+          requestKey: modal.values?.requestKey || randomUUID(),
+        },
+        fields: [
+          { name: 'code', label: _('hospitality_core.col.code'), value: modal.values?.code, required: true },
+          { name: 'name', label: _('hospitality_core.col.name'), value: modal.values?.name, required: true },
+          {
+            name: 'scope',
+            label: _('hospitality_core.col.scope'),
+            type: 'select',
+            value: modal.values?.scope ?? 'property',
+            options: ['property', 'room'].map((value) => ({
+              value,
+              label: _(`hospitality_core.amenityScope.${value}`),
+            })),
+            required: true,
+          },
+          {
+            name: 'categoryId',
+            label: _('hospitality_core.col.category'),
+            type: 'select',
+            value: modal.values?.categoryId,
+            options: [{ value: '', label: '—' }, ...choices(categories)],
+          },
+          {
+            name: 'sequence',
+            label: _('hospitality_core.field.sequence'),
+            type: 'number',
+            value: modal.values?.sequence ?? 10,
+          },
+        ],
+      },
+    }),
+  )
+}

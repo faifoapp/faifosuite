@@ -1,0 +1,222 @@
+import { vendorPricesHtml } from './purchase-list-page.ts'
+import { stockOverviewScreen } from '../packages/faifosuite/src/modules/stock_backend/screens/overview/page.tsx'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import type { MenuNode, Route, ServeContext, Translator } from '@faifoapp/ketjs'
+import { ModalSheet } from 'faifo-design'
+import { shell } from '../packages/faifosuite/src/ui/index.ts'
+import purchaseBackend from '../packages/faifosuite/src/modules/purchase_backend/index.ts'
+import { messages as backendMessages } from '../packages/faifosuite/src/modules/backend/messages.ts'
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { renderToString } from '@faifoapp/ketjs-view'
+import { purchaseOrderModalDefinition } from '../packages/faifosuite/src/modules/purchase_backend/screens/order/page.tsx'
+import { productTemplateDefinition as templateModalDefinition } from '../packages/faifosuite/src/modules/product_backend/screens/template/page.tsx'
+import { routes as productRoutes } from '../packages/faifosuite/src/modules/product_backend/routes.ts'
+import { saleOrderModalDefinition } from '../packages/faifosuite/src/modules/sale_backend/screens/order/page.tsx'
+import { salePolicyModalDefinition } from '../packages/faifosuite/src/modules/sale_backend/screens/policies/components/modal.tsx'
+import { inventoryCountDefinition } from '../packages/faifosuite/src/modules/stock_backend/screens/inventory/record.tsx'
+import { transferModalDefinition } from '../packages/faifosuite/src/modules/stock_backend/screens/transfer/record.tsx'
+import { stockConfigurationDefinition } from '../packages/faifosuite/src/modules/stock_backend/screens/configuration/record.tsx'
+import type { RecordContext, RecordDefinition } from '../packages/faifosuite/src/ui/client/record-runtime.tsx'
+
+const context = <T,>(definition: RecordDefinition<T>, creating = false): RecordContext<T> => ({
+  kind: definition.kind,
+  id: 'record-1',
+  creating,
+  tab: 'info',
+  busy: false,
+  dialog: null,
+  data: {
+    lang: 'vi',
+    record: {
+      id: 'record-1',
+      name: 'Purchase',
+      state: 'draft',
+      lines: [],
+      moves: [],
+      pickings: [],
+      bills: [],
+    },
+    draftId: 'draft-1',
+    choices: {},
+    permissions: { addLine: true },
+    products: [],
+    locations: [],
+    lots: [],
+    rules: [],
+    save: true,
+    rule: false,
+    run: false,
+  } as T,
+  t: (key) => key,
+  fieldError: () => null,
+  draft: (_name, value = '') => value,
+  draftChecked: (_name, _value, fallback = false) => fallback,
+  state: (_name, value = '') => value,
+  href: () => '',
+  outcome: <V,>() => null as V,
+})
+const size = <T,>(definition: RecordDefinition<T>, creating: boolean) =>
+  typeof definition.size === 'function' ? definition.size(context(definition, creating)) : definition.size
+
+test('Commerce favorite redirect opens the saved-filter record modal over the list, keeping the query and locale', async () => {
+  const entry = productRoutes['/admin/product/templates/favorites/new']
+  assert.equal(typeof entry, 'function')
+  if (typeof entry !== 'function') throw new Error('Expected favorite route factory')
+  const route = entry({} as unknown as ServeContext)
+  const record = 'record=product.savedFilter%3Anew'
+  for (const [returnTo, expected] of [
+    ['/admin/product/templates?q=AO', `/admin/product/templates?q=AO&lang=vi&${record}`],
+    ['/admin/product/templates?q=AO&lang=en', `/admin/product/templates?q=AO&lang=en&${record}`],
+    ['/elsewhere', `/admin/product/templates?lang=vi&${record}`],
+  ]) {
+    const url = new URL('http://commerce.test/admin/product/templates/favorites/new?lang=vi')
+    url.searchParams.set('returnTo', returnTo!)
+    const result = await route(url, { method: 'GET' } as Parameters<Route>[1], {})
+    assert.ok(result && typeof result === 'object' && 'headers' in result)
+    assert.equal(result.headers?.location, expected)
+  }
+})
+
+test('Commerce modal width depends on record purpose, not active tab', () => {
+  assert.equal(size(purchaseOrderModalDefinition as RecordDefinition<unknown>, true), 'default')
+  assert.equal(size(purchaseOrderModalDefinition as RecordDefinition<unknown>, false), 'large')
+  // A new quotation is as wide as a saved one, so its terms sit in the form's two columns.
+  assert.equal(size(saleOrderModalDefinition as RecordDefinition<unknown>, true), 'large')
+  assert.equal(size(saleOrderModalDefinition as RecordDefinition<unknown>, false), 'large')
+  // A product opens on its own page: wide (`size: 'large'`) whether new or saved, its
+  // cards and rail side by side.
+  assert.equal(size(templateModalDefinition as RecordDefinition<unknown>, true), 'large')
+  assert.equal(size(templateModalDefinition as RecordDefinition<unknown>, false), 'large')
+  assert.equal(size(salePolicyModalDefinition, false), 'small')
+  assert.equal(size(inventoryCountDefinition, false), 'small')
+  assert.equal(size(transferModalDefinition, true), 'small')
+  assert.equal(size(transferModalDefinition, false), 'default')
+  for (const key of ['location', 'lot', 'route', 'warehouse', 'picking-type', 'replenishment'] as const) {
+    const definition = stockConfigurationDefinition(key)
+    // A lot's record is a dense one, wide new or saved; every other dialog follows what it holds.
+    const lot = key === 'lot'
+    assert.equal(
+      size(definition, true),
+      lot ? 'large' : ['location', 'route'].includes(key) ? 'small' : 'default',
+    )
+    assert.equal(size(definition, false), key === 'location' ? 'small' : lot ? 'large' : 'default')
+  }
+})
+
+test('Purchase record edits its lines in one FaifoGrid, never through fields in the table', () => {
+  const base = context(purchaseOrderModalDefinition)
+  const c = { ...base, data: { ...base.data, permissions: { addLine: true, saveLines: true } } }
+  const tab = purchaseOrderModalDefinition.tabs?.[0]
+  assert.ok(tab)
+  const markup = renderToString(<>{tab.view(c)}</>)
+  assert.match(markup, /<form[^>]*id="purchase-order-lines-form"/)
+  assert.match(markup, /data-island="backend\.ket-grid"/)
+  assert.doesNotMatch(markup, /name="(productId|productQty|priceUnit|productUomId|taxId)"/)
+  // Without the grid's save the lines are read only, still without a field.
+  const denied = { ...c, data: { ...c.data, permissions: { addLine: true } } }
+  const readOnly = renderToString(<>{tab.view(denied)}</>)
+  assert.doesNotMatch(readOnly, /backend\.ket-grid|purchase-order-lines-form|name="productId"/)
+})
+
+test('Commerce shell expands inactive groups too, with independent disclosures', () => {
+  const menu: MenuNode[] = ['purchase', 'stock', 'sale'].map((id) => ({
+    id,
+    label: id,
+    path: null,
+    icon: 'box',
+    active: id === 'purchase',
+    secondary: false,
+    children: [
+      {
+        id: `${id}.list`,
+        label: `${id} list`,
+        path: `/admin/${id}`,
+        icon: null,
+        active: id === 'purchase',
+        secondary: false,
+        children: [],
+      },
+    ],
+  }))
+  const translate = ((key: string) =>
+    String(
+      key.startsWith('purchase_backend.')
+        ? (purchaseBackend.messages?.vi?.[key.slice(17)] ?? key)
+        : (backendMessages.vi[key.replace(/^backend\./, '')] ?? key),
+    )) as Translator
+  translate.locale = 'vi'
+  translate.has = () => true
+  translate.resolves = translate.has
+  const c = { ...context(purchaseOrderModalDefinition), t: translate }
+  const html = renderToString(
+    shell(
+      translate,
+      'Đơn mua hàng',
+      <ModalSheet
+        id="purchase-preview"
+        title="PO-2026-001"
+        closeLabel="Đóng"
+        closeHref="/admin/purchase/orders"
+        presentation="dialog"
+        size="large"
+        body={purchaseOrderModalDefinition.body?.(c)}
+      />,
+      {
+        menu,
+        topbar: false,
+        viewer: { name: 'Người dùng kiểm thử', company: 'Két Việt', companies: ['default'] },
+      },
+    ),
+  )
+  assert.equal((html.match(/data-ui="navigation-branch"[^>]*open/g) ?? []).length, 3)
+  assert.doesNotMatch(html, /<details[^>]*data-ui="navigation-branch"[^>]*name=/)
+  const capture = process.env.KET_COMMERCE_UI_CAPTURE
+  if (capture) {
+    mkdirSync(capture, { recursive: true })
+    writeFileSync(join(capture, '30.html'), html)
+  }
+})
+
+test('Commerce vendor prices and stock queue render collection data without requiring write actions', () => {
+  const t = ((key: string) => key) as Translator
+  t.locale = 'vi'
+  t.has = () => false
+  t.resolves = t.has
+  const prices = vendorPricesHtml(t, [
+    { id: 'vp-1', vendor: 'Nhà cung cấp miền Bắc', product: 'Áo khoác', min: '5', price: '120.000 ₫' },
+  ])
+  assert.match(prices, /Nhà cung cấp miền Bắc/)
+  assert.match(prices, /Áo khoác/)
+  assert.doesNotMatch(prices, /vendor-pricelists\/new/)
+  const queue = renderToString(
+    stockOverviewScreen(
+      t,
+      {},
+      {
+        rows: [
+          {
+            id: 'pick-1',
+            name: 'WH-IN-001',
+            operationType: 'Nhận hàng',
+            source: 'Nhà cung cấp',
+            destination: 'Kho nhận',
+            scheduledDate: '03/10/2026',
+            state: 'assigned',
+          },
+        ],
+        tiles: [],
+        warehouses: [],
+        warehouseChoices: [],
+        showValue: false,
+        at: (path) => path,
+        rowHref: (row) => `/admin/stock/transfers?record=stock.transfer:${row.id}`,
+        createHref: null,
+      },
+    ),
+  )
+  for (const text of ['WH-IN-001', 'Nhận hàng', 'Nhà cung cấp', 'Kho nhận', '03/10/2026'])
+    assert.ok(queue.includes(text))
+  assert.match(queue, /data-ui="faifo-table"/)
+})

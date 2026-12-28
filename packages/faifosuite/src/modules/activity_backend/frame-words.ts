@@ -1,0 +1,31 @@
+/** What the activities list shows before it answers. The rest of the words come with the page. */
+export const frameWords = {
+  vi: {
+    title: 'Hoạt động của tôi',
+    search: 'Tìm hoạt động',
+    placeholder: 'Tên việc, ghi chú, loại hoặc bản ghi',
+    'filter.label': 'Lọc hoạt động',
+    'filter.open': 'Cần xử lý',
+    'filter.all': 'Tất cả',
+    'field.summary': 'Việc cần làm',
+    'field.target': 'Bản ghi',
+    'field.type': 'Loại',
+    'field.note': 'Ghi chú',
+    'field.due': 'Hạn',
+    'field.state': 'Trạng thái',
+  },
+  en: {
+    title: 'My activities',
+    search: 'Search activities',
+    placeholder: 'Activity, note, type or record',
+    'filter.label': 'Filter activities',
+    'filter.open': 'To do',
+    'filter.all': 'All',
+    'field.summary': 'Activity',
+    'field.target': 'Record',
+    'field.type': 'Type',
+    'field.note': 'Note',
+    'field.due': 'Due',
+    'field.state': 'Status',
+  },
+}

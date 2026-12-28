@@ -1,0 +1,47 @@
+import { marked } from 'marked'
+import type { TemplateResult } from '@faifoapp/ketjs-view'
+import { HelpDrawer, MarkdownContent } from 'faifo-design'
+import { HELP } from '../../../product_backend/screens/help-words.ts'
+import { saleOrderHelpFor, type SaleOrderPaymentHelpPermissions } from './help-content.ts'
+
+// The quotation and sales order page's guide (Help drawer), in Markdown. It describes
+// the record page in ./page.tsx and what its context offers; change it
+// with them.
+
+export { saleOrderHelp, saleOrderHelpFor, type SaleOrderPaymentHelpPermissions } from './help-content.ts'
+
+/** The guide's drawer, rendered in the content slot beside the page so it follows navigation. */
+export const SaleOrderHelp = ({
+  lang,
+  id = 'sale-order-help',
+  paymentHelp,
+}: {
+  lang: 'vi' | 'en'
+  id?: string
+  paymentHelp?: SaleOrderPaymentHelpPermissions
+}): TemplateResult => {
+  const words = HELP[lang]
+  const guide = saleOrderHelpFor(lang, paymentHelp)
+  return (
+    <HelpDrawer
+      id={id}
+      label={words.label}
+      title={guide.title}
+      closeLabel={words.close}
+      body={
+        <MarkdownContent
+          source={guide.source}
+          lexer={marked.lexer}
+          headingOffset={1}
+          labels={{
+            diagram: words.diagram,
+            table: words.table,
+            source: words.source,
+            loading: words.loading,
+            error: words.error,
+          }}
+        />
+      }
+    />
+  )
+}

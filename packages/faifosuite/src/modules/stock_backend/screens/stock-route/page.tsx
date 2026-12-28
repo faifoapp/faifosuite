@@ -1,0 +1,287 @@
+import type { Translator } from '@faifoapp/ketjs'
+import type { TemplateResult } from '@faifoapp/ketjs-view'
+import { ActionGroup, LinkButton, RecordPage, Surface } from 'faifo-design'
+import {
+  badge,
+  button,
+  dataTable,
+  emptyState,
+  icon,
+  inline,
+  RecordForm,
+  shell,
+  stack,
+} from '../../../../ui/page-kit.ts'
+import type { Column, FormField, FormOption, Frame } from '../../../../ui/page-kit.ts'
+import { guideFrame, guideLang } from '../page-view.tsx'
+import { StockRouteHelp } from './components/help.tsx'
+
+export type StockRouteRuleRow = {
+  id: string
+  name: string
+  action: string
+  actionLabel: string
+  sequence: number
+  source: string
+  destination: string
+  operationType: string
+  procureMethod: string
+}
+
+export type StockRouteDetailOptions = {
+  route: { id: string; name: string; sequence: number; active: boolean }
+  rows: StockRouteRuleRow[]
+  locations: FormOption[]
+  pickingTypes: FormOption[]
+  action: string
+  /** The list this route came from. */
+  backHref: string
+  /** False for a reader who may not change routes: the page then holds no fields. */
+  editable?: boolean
+  routeErrors?: string[]
+  ruleErrors?: string[]
+  /** What a refused form was sent, and the complaint about each field. */
+  routeRefused?: RefusedForm | null
+  ruleRefused?: RefusedForm | null
+}
+
+type RefusedForm = { values: Record<string, string>; fields: Record<string, string> }
+
+/** A refused form's fields as they were sent, each with its complaint. */
+const answered = (fields: FormField[], refused?: RefusedForm | null): FormField[] =>
+  refused
+    ? fields.map((field) => ({
+        ...field,
+        value: refused.values[field.name] ?? '',
+        error: refused.fields[field.name] ?? null,
+      }))
+    : fields
+
+const ruleColumns = (_: Translator): Array<Column<StockRouteRuleRow>> => [
+  {
+    key: 'name',
+    label: _('stock_backend.stockRoute.rule.col.name'),
+    cell: (row) => row.name,
+    priority: 'primary',
+  },
+  {
+    key: 'action',
+    label: _('stock_backend.field.ruleAction'),
+    cell: (row) => badge(row.actionLabel, row.action === 'push' ? 'info' : 'neutral'),
+    priority: 'secondary',
+  },
+  {
+    key: 'source',
+    label: _('stock_backend.field.sourceLocation'),
+    cell: (row) => row.source,
+  },
+  {
+    key: 'destination',
+    label: _('stock_backend.field.destinationLocation'),
+    cell: (row) => row.destination,
+  },
+  {
+    key: 'operationType',
+    label: _('stock_backend.field.operationType'),
+    cell: (row) => row.operationType,
+  },
+  {
+    key: 'procureMethod',
+    label: _('stock_backend.field.procureMethod'),
+    cell: (row) => row.procureMethod,
+  },
+  {
+    key: 'sequence',
+    label: _('stock_backend.field.sequence'),
+    cell: (row) => String(row.sequence),
+    kind: 'number',
+  },
+]
+
+const routeForm = (_: Translator, options: StockRouteDetailOptions): TemplateResult => (
+  <RecordForm
+    id="stock-route-detail-form"
+    scope="stock-route"
+    action={options.action}
+    hidden={{ intent: 'route' }}
+    submit={_('stock_backend.action.save')}
+    submitVariant="primary"
+    submitPlacement="external"
+    inPlace={{ unknownResult: _('stock_backend.error.unknownResult') }}
+    errors={options.routeErrors}
+    fields={answered(
+      [
+        {
+          name: 'name',
+          label: _('stock_backend.stockRoute.field.name'),
+          value: options.route.name,
+          required: true,
+        },
+        {
+          name: 'sequence',
+          label: _('stock_backend.field.sequence'),
+          type: 'number',
+          value: options.route.sequence,
+          help: _('stock_backend.stockRoute.field.sequence.help'),
+        },
+      ],
+      options.routeRefused,
+    )}
+  />
+)
+
+const ruleForm = (_: Translator, options: StockRouteDetailOptions): TemplateResult => (
+  <RecordForm
+    id="stock-route-rule-form"
+    scope="stock-route-rule"
+    action={options.action}
+    hidden={{ intent: 'rule' }}
+    submit={_('stock_backend.action.addRule')}
+    submitVariant="secondary"
+    inPlace={{ unknownResult: _('stock_backend.error.unknownResult') }}
+    errors={options.ruleErrors}
+    fields={answered(
+      [
+        {
+          name: 'name',
+          label: _('stock_backend.col.name'),
+          placeholder: _('stock_backend.stockRoute.rule.name.placeholder'),
+          required: true,
+        },
+        {
+          name: 'action',
+          label: _('stock_backend.field.ruleAction'),
+          type: 'select',
+          options: [
+            { value: 'pull', label: _('stock_backend.ruleAction.pull') },
+            { value: 'push', label: _('stock_backend.ruleAction.push') },
+            { value: 'pull_push', label: _('stock_backend.ruleAction.pull_push') },
+          ],
+        },
+        { name: 'sequence', label: _('stock_backend.field.sequence'), type: 'number', value: 20 },
+        {
+          name: 'locationSrcId',
+          label: _('stock_backend.field.sourceLocation'),
+          type: 'select',
+          options: [{ value: '', label: '—' }, ...options.locations],
+        },
+        {
+          name: 'locationDestId',
+          label: _('stock_backend.field.destinationLocation'),
+          type: 'select',
+          options: [{ value: '', label: '—' }, ...options.locations],
+          required: true,
+        },
+        {
+          name: 'pickingTypeId',
+          label: _('stock_backend.field.operationType'),
+          type: 'select',
+          options: [{ value: '', label: '—' }, ...options.pickingTypes],
+          required: true,
+        },
+        {
+          name: 'procureMethod',
+          label: _('stock_backend.field.procureMethod'),
+          type: 'select',
+          options: [
+            { value: 'make_to_stock', label: _('stock_backend.procureMethod.make_to_stock') },
+            { value: 'make_to_order', label: _('stock_backend.procureMethod.make_to_order') },
+            { value: 'mts_else_mto', label: _('stock_backend.procureMethod.mts_else_mto') },
+          ],
+        },
+      ],
+      options.ruleRefused,
+    )}
+  />
+)
+
+export const stockRouteDetailScreen = (
+  _: Translator,
+  options: StockRouteDetailOptions,
+  frame: Frame,
+): TemplateResult => {
+  const pullCount = options.rows.filter((row) => row.action === 'pull' || row.action === 'pull_push').length
+  const pushCount = options.rows.filter((row) => row.action === 'push' || row.action === 'pull_push').length
+  const save = options.editable !== false
+  const page = (
+    <RecordPage
+      variant="operational"
+      scope="stock-route-page"
+      title={options.route.name}
+      status={badge(
+        options.route.active
+          ? _('stock_backend.stockRoute.status.active')
+          : _('stock_backend.stockRoute.status.archived'),
+        options.route.active ? 'positive' : 'neutral',
+      )}
+      actions={
+        <ActionGroup
+          label={options.route.name}
+          actions={[
+            <LinkButton href={options.backHref} label={_('stock_backend.action.back')} />,
+            ...(save
+              ? [
+                  button({
+                    label: _('stock_backend.action.save'),
+                    type: 'submit',
+                    form: 'stock-route-detail-form',
+                    variant: 'primary',
+                  }),
+                ]
+              : []),
+          ]}
+        />
+      }
+      meta={inline([
+        `${_('stock_backend.field.sequence')}: ${options.route.sequence}`,
+        badge(`${_('stock_backend.stockRoute.detail.summary.rules')}: ${options.rows.length}`, 'neutral'),
+        badge(`${_('stock_backend.stockRoute.detail.summary.pull')}: ${pullCount}`, 'neutral'),
+        badge(`${_('stock_backend.stockRoute.detail.summary.push')}: ${pushCount}`, 'info'),
+      ])}
+      body={stack(
+        [
+          save && (
+            <Surface
+              title={_('stock_backend.stockRoute.detail.information.title')}
+              description={_('stock_backend.stockRoute.detail.information.hint')}
+              body={routeForm(_, options)}
+            />
+          ),
+          <Surface
+            title={_('stock_backend.stockRoute.detail.rules.title')}
+            description={_('stock_backend.stockRoute.detail.rules.hint')}
+            body={
+              options.rows.length
+                ? dataTable(_, { columns: ruleColumns(_), rows: options.rows, id: (row) => row.id })
+                : emptyState(
+                    _('stock_backend.stockRoute.rule.empty'),
+                    _('stock_backend.stockRoute.rule.emptyHint'),
+                    { icon: icon('sliders-horizontal') },
+                  )
+            }
+          />,
+          save && (
+            <Surface
+              title={_('stock_backend.stockRoute.rule.create.title')}
+              description={_('stock_backend.stockRoute.rule.create.hint')}
+              body={ruleForm(_, options)}
+            />
+          ),
+        ].filter((surface) => surface !== false),
+      )}
+    />
+  )
+
+  return shell(
+    _,
+    options.route.name,
+    <>
+      {page}
+      <StockRouteHelp lang={guideLang(_)} />
+    </>,
+    { ...guideFrame(_, frame, 'stock_backend.stockRoute.detail.help'), titled: false },
+  )
+}
+
+export const stockRoutePageView = (_: Translator, frame: Frame, data: StockRouteDetailOptions) =>
+  stockRouteDetailScreen(_, data, frame)

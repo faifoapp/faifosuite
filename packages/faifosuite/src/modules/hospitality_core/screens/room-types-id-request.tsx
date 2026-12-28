@@ -1,0 +1,38 @@
+import { operationErrors } from './request/common.tsx'
+import { readForm, seeOther } from '../../backend/forms.ts'
+import { renderRoomTypeDetail, roomTypeFormValues, roomTypeInputErrors } from './request/room-type.tsx'
+import { text } from '@faifoapp/ketjs'
+import type { OperationResult } from './request/common.tsx'
+import type { RoomTypeDetail } from './shared/room-type.tsx'
+import type { Route, ServeContext } from '@faifoapp/ketjs'
+import type { RouteEntry } from '@faifoapp/ketjs'
+import { hospitalityScopedHref } from './scoped-href.ts'
+import { cataloguePageRequest } from './catalogue-record/answer.ts'
+
+export const hospitalityRequestRoomTypesId: RouteEntry =
+  (ctx: ServeContext): Route =>
+  async (url, req, params) => {
+    if (req.method === 'GET')
+      return (await ctx.allows('hospitality_core.getRoomTypeRecord', url, req))
+        ? cataloguePageRequest(ctx, url, req, params.id, 'roomType')
+        : renderRoomTypeDetail(ctx, url, req, params.id)
+    if (req.method !== 'POST') return text('GET or POST', { status: 405 })
+    if (!(await ctx.allows('hospitality_core.saveRoomType', url, req)))
+      return text('Forbidden', { status: 403 })
+    const current = (await ctx.call(
+      'hospitality_core.getRoomType',
+      { id: params.id },
+      url,
+      req,
+    )) as RoomTypeDetail | null
+    if (!current) return text('Not found', { status: 404 })
+    const form = await readForm(req)
+    const values = roomTypeFormValues(params.id, form, current)
+    const inputErrors = roomTypeInputErrors(ctx, url, req, values)
+    if (inputErrors.length) return renderRoomTypeDetail(ctx, url, req, params.id, inputErrors, values)
+    const result = (await ctx.call('hospitality_core.saveRoomType', values, url, req)) as OperationResult
+    if (!result.ok)
+      return renderRoomTypeDetail(ctx, url, req, params.id, operationErrors(ctx, url, req, result), values)
+    const query = new URLSearchParams({ status: 'saved', lang: ctx.localeOf(url, req) })
+    return seeOther(hospitalityScopedHref(url, `${url.pathname}?${query.toString()}`))
+  }

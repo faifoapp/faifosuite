@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["esnext", "dom"],
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "paths": {
+      "faifosuite/flow-client/exchange-contract.mjs": [
+        "./packages/flow-client/client/exchange-contract.d.mts"
+      ],
+      "faifosuite/flow-client/server": ["./packages/flow-client/client/server-extensions.d.mts"],
+      "faifosuite/flow-client/command-contract.mjs": ["./packages/flow-client/client/command-contract.d.mts"],
+      "faifosuite/flow-client/workspace.mjs": ["./packages/flow-client/client/workspace.d.mts"],
+      "faifosuite/flow-client/shell-model.mjs": ["./packages/flow-client/client/shell-model.d.mts"],
+      "faifosuite/flow-client/i18n.mjs": ["./packages/flow-client/client/i18n.d.mts"],
+      "faifosuite/flow-client/navigation.mjs": ["./packages/flow-client/client/navigation.d.mts"],
+      "faifosuite/flow-client/custom-fields.mjs": ["./packages/flow-client/client/custom-fields.d.mts"],
+      "faifosuite/flow-client/catalog-contract.mjs": ["./packages/flow-client/client/catalog-contract.d.mts"],
+      "faifosuite/website-client": ["./packages/website-client/client/index.ts"],
+      "faifosuite": ["./packages/faifosuite/src/index.ts"],
+      "faifosuite/flow/server": ["./packages/faifosuite/src/modules/flow/server.ts"],
+      "faifosuite/deployment": ["./packages/faifosuite/src/deployment.ts"],
+      "faifosuite/ui": ["./packages/faifosuite/src/ui/index.ts"],
+      "faifosuite/ui/application-switcher": ["./packages/faifosuite/src/ui/application-switcher.ts"],
+      "faifosuite/backend": ["./packages/faifosuite/src/modules/backend/index.ts"],
+      "faifosuite/livedoc": ["./packages/faifosuite/src/ui/client/live-doc-view.tsx"],
+      "faifosuite/livedoc/render": ["./packages/faifosuite/src/ui/client/live-doc-shell.tsx"],
+      "faifosuite/ui/icons": ["./packages/faifosuite/src/ui/icons.ts"]
+    },
+    "jsx": "react-jsx",
+    "jsxImportSource": "@faifoapp/ketjs-view"
+  }
+}
