@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Breaking changes
+
+- Components are styled by class, not by `data-ui`. Requires Faifo Design 0.9.0, whose stylesheets select `.fd-<hook>`; KetSuite's own stylesheets select `.ks-<hook>`. The rendered look is meant to stay the same. `data-ui` stays in the markup as the hook for scripts and tests.
+- Markup an application writes itself with a component's `data-ui` gets no style until it also carries the class. For Faifo Design's hooks run `npx faifo-design-migrate-classes <paths>` (`--check` to list what is missing). The tool does not know KetSuite's own hooks: add `class="ks-<hook>"` to those by hand.
+- A stylesheet of your own that selects `[data-ui="x"]` of these components still matches, but loses to the class rules where it relied on equal specificity. Select `.fd-x` or `.ks-x` instead.
+- HTML saved by an earlier release, outside of what the screens render again, carries no class and shows unstyled until it is rendered or migrated again.
+
 ## 0.2.0-rc.2
 
 ### Breaking changes
