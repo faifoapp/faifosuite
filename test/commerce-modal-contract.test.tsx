@@ -151,6 +151,7 @@ test('read-only purchase and sale modal hide mutations; sent and external orders
 test('Commerce modal views resolve Vietnamese and English labels from the real catalogue', async (t) => {
   const app = await createTestDeployment(faifosuite, { worker: false })
   t.after(() => app.close())
+  const warehouse = stockConfigurationDefinition('warehouse')
   const definitions: RecordDefinition<unknown>[] = [
     purchaseOrderModalDefinition,
     saleOrderModalDefinition,
@@ -158,12 +159,14 @@ test('Commerce modal views resolve Vietnamese and English labels from the real c
     vendorPricelistDefinition,
     salePolicyModalDefinition,
     inventoryCountDefinition,
-    ...['warehouse', 'location', 'picking-type', 'lot', 'route', 'replenishment'].map(
-      stockConfigurationDefinition,
-    ),
+    warehouse,
+    ...['location', 'picking-type', 'lot', 'route', 'replenishment'].map(stockConfigurationDefinition),
   ] as RecordDefinition<unknown>[]
   for (const lang of ['vi', 'en']) {
     const messages = app.deployment.manifest.messages?.[lang] ?? {}
+    // The delivery module adds this optional section to Commerce's warehouse guide.
+    const pickupGuide = 'stock_backend.warehouse.pickupAddressGuide'
+    assert.ok(!(pickupGuide in messages), lang)
     const missing = new Set<string>()
     for (const definition of definitions) {
       for (const state of ['draft', 'sent', 'purchase', 'sale', 'assigned']) {
@@ -176,12 +179,16 @@ test('Commerce modal views resolve Vietnamese and English labels from the real c
           permissions: new Proxy({}, { get: () => true }),
         })
         c.t = (key) => {
-          if (!(key in messages) && !key.startsWith('recordModal.')) missing.add(key)
+          if (!(key in messages) && !key.startsWith('recordModal.') && key !== pickupGuide) missing.add(key)
           return String(messages[key] ?? key)
         }
         for (const creating of [false, true]) {
           c.creating = creating
-          renderToString(template`${definition.body?.(c)}${definition.actions?.(c)}`)
+          const html = renderToString(template`${definition.body?.(c)}${definition.actions?.(c)}`)
+          if (definition.kind === warehouse.kind) {
+            assert.match(html, /Kho hàng là gì/)
+            assert.doesNotMatch(html, /Địa chỉ lấy hàng|Pickup address|warehouse\.pickupAddressGuide/)
+          }
           for (const tab of definition.tabs ?? []) {
             if (!tab.visible || tab.visible(c)) {
               tab.label(c)

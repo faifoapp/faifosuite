@@ -218,6 +218,7 @@ export const baseline = {
         purchaseTaxAccountRoots: 'json?',
         pinned: 'json?',
         taxPriceMode: 'text?',
+        chosenTaxPriceMode: 'text?',
         revision: 'int?',
       },
       effects: [
