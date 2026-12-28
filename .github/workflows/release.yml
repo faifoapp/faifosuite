@@ -1,0 +1,112 @@
+name: publish npm packages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to publish, for example v0.1.3
+        required: true
+        type: string
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.repository == 'faifoapp/faifosuite'
+    runs-on: ${{ vars.CI_RUNNER == 'self-hosted' && 'kv-ci' || 'ubuntu-24.04' }}
+    # release:check runs the whole verify suite before packing; at 0.1.44 the tests alone
+    # take more than 18 minutes on a hosted runner.
+    timeout-minutes: 60
+    environment: npm
+    env:
+      DATABASE_URL: postgres://dev:devpassword@127.0.0.1:5432/ketjs_ci
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: dev
+          POSTGRES_PASSWORD: devpassword
+          POSTGRES_DB: ketjs_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+          # The design-system release audit compares the tagged source with
+          # origin/develop to reject new deprecated page consumers.
+          fetch-depth: 0
+
+      - name: release source belongs to master
+        run: |
+          git fetch --no-tags origin master
+          git merge-base --is-ancestor HEAD origin/master
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.15.0'
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+
+      # format and lint run before the build: the build writes untracked
+      # generated files (for example sale_backend/client/*.mjs) that biome
+      # would otherwise reject.
+      - uses: ./.github/actions/task-cache
+        with:
+          task: format
+      - uses: ./.github/actions/task-cache
+        with:
+          task: lint
+
+      - uses: ./.github/actions/build
+
+      - name: release tag matches package version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: >-
+          node --input-type=module --eval
+          "import fs from 'node:fs';
+          const version = JSON.parse(fs.readFileSync('package.json', 'utf8')).version;
+          if (process.env.RELEASE_TAG !== 'v' + version)
+          throw new Error('release tag ' + process.env.RELEASE_TAG + ' does not match v' + version)"
+
+      - uses: ./.github/actions/task-cache
+        with:
+          task: types
+      - uses: ./.github/actions/task-cache
+        with:
+          task: unit-cache
+
+      # The build above emits generated islands under packages/. A tag cut
+      # before one of them was listed in .gitignore leaves it untracked and
+      # not ignored, so the format check inside release:check would reject it.
+      # Tags are immutable, so the workflow removes such files here (no -x:
+      # ignored output stays) and the build inside verify regenerates them.
+      - name: remove untracked generated files under packages
+        run: git clean -fd -- packages
+
+      - name: verify packages and clean-room scaffold
+        run: npm run release:check
+
+      # Internal dependencies use exact versions, so the release tool publishes
+      # in dependency order. A retry skips an identical package already on npm
+      # and stops if the registry contains different bytes for the same version.
+      - name: publish packages resumably
+        run: node tools/release.mjs publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}

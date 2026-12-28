@@ -1,0 +1,46 @@
+{
+  "name": "faifosuite-website-client",
+  "version": "0.4.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Website Studio CSR client and server extension contracts for FaifoSuite.",
+  "exports": {
+    ".": {
+      "types": "./dist/client/index.d.ts",
+      "default": "./dist/client/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/extensions.d.ts",
+      "default": "./dist/server/extensions.js"
+    },
+    "./styles.css": "./dist/client/styles.css"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "CONTRACT.md",
+    "API-CONTRACT.md",
+    "EXTENSIONS.md",
+    "README.md"
+  ],
+  "dependencies": {
+    "@faifoapp/ketjs-view": "1.2.0-rc.3",
+    "faifo-design": "0.8.3"
+  },
+  "main": "./dist/client/index.js",
+  "types": "./dist/client/index.d.ts",
+  "engines": {
+    "node": "^24.24.0 || >=26.15.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faifoapp/faifosuite.git",
+    "directory": "packages/website-client"
+  },
+  "homepage": "https://github.com/faifoapp/faifosuite#readme",
+  "bugs": {
+    "url": "https://github.com/faifoapp/faifosuite/issues"
+  },
+  "scripts": {},
+  "private": true
+}

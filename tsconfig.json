@@ -1,0 +1,26 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": false
+  },
+  "include": [
+    "packages/*/src/**/*",
+    "packages/website-client/client/**/*",
+    "packages/website-client/server/**/*",
+    "apps/**/*",
+    "ket.workspace.ts",
+    "examples/**/*",
+    "test/**/*",
+    "tools/**/*",
+    "bench/**/*"
+  ],
+  // Generated, minified output: the bundled Mermaid for screen help (tools/build-backend-mermaid.mjs)
+  // and the chunks the backend client entries share (tools/build-backend-client.mjs).
+  "exclude": [
+    "node_modules",
+    "packages/faifosuite/src/modules/backend/design/client/mermaid",
+    "packages/faifosuite/src/modules/backend/design/client/ket-chunk-*.mjs"
+  ]
+}

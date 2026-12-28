@@ -1,0 +1,603 @@
+import { WorkspacePage, RecordPage } from '../page-regions.tsx'
+import { renderEntryBody } from '../post-document.tsx'
+import { ArchiveActions, archiveCapability } from '../archive-actions.tsx'
+import { postFields, readPostFields } from './post-fields.tsx'
+import { Surface, Stack, FormGrid, Field, TextField, Select, Link, LinkButton, Notice } from 'faifo-design'
+import { StudioTable } from '../table.tsx'
+import { CommandButton, fragments } from '../ui.tsx'
+import { safeHref } from '../renderer.tsx'
+import { EMPTY_VALUE, formatTime, revisionLabel } from './format.ts'
+import type { Entry, Screen, SiteTheme, StudioContext, TaxonomyTerm, Viewport } from '../types.ts'
+import type { EntryHistory, RevisionChange } from './builder-types.ts'
+
+/** `website_studio.preview`: one revision of a page, the site's look, and the share link if any. */
+type PreviewData = {
+  entry: Entry
+  theme?: SiteTheme | null
+  preview?: { audience: string; expiresAt: string; url?: string | null; token: string } | null
+}
+
+/** `website.listTranslations`: the entries of one group, one per language. */
+type Translation = {
+  id: string
+  locale: string
+  title: string
+  path: string
+  status: string
+  published: boolean
+}
+
+/** The languages a piece of content is written in, and the ones it can still be translated into. */
+function translationPanel(ctx: StudioContext, entryId: string, rows: Translation[]) {
+  const locales = ctx.site().locales
+  const missing = locales.filter((locale) => !rows.some((row) => row.locale === locale))
+  const writable = ctx.can('website.content.write')
+  const language = (locale: string) =>
+    ctx.tr(`website.locale.${locale}`) === `website.locale.${locale}`
+      ? locale.toUpperCase()
+      : ctx.tr(`website.locale.${locale}`)
+  return (
+    <Surface
+      title={ctx.tr('website.translation.title')}
+      description={ctx.tr('website.translation.help')}
+      body={
+        <Stack
+          divided
+          items={[
+            <StudioTable
+              rows={rows}
+              id={(row) => row.id}
+              columns={[
+                { key: 'locale', label: ctx.tr('website.entry.locale'), cell: (row) => language(row.locale) },
+                {
+                  key: 'title',
+                  label: ctx.tr('website.entry.title'),
+                  priority: 'primary',
+                  cell: (row) =>
+                    row.id === entryId ? (
+                      row.title
+                    ) : (
+                      <Link label={row.title} href={ctx.href('entry-details', { id: row.id })} />
+                    ),
+                },
+                { key: 'path', label: ctx.tr('website.entry.path'), cell: (row) => row.path },
+                {
+                  key: 'status',
+                  label: ctx.tr('website.translation.state'),
+                  cell: (row) =>
+                    ctx.tr(row.published ? 'website.translation.published' : 'website.translation.draft'),
+                },
+              ]}
+              emptyTitle={ctx.tr('website.translation.none')}
+            />,
+            locales.length < 2 ? (
+              <p>{ctx.tr('website.translation.oneLanguage')}</p>
+            ) : !missing.length ? (
+              <p>{ctx.tr('website.translation.complete')}</p>
+            ) : (
+              <form id="translation-create" novalidate>
+                <FormGrid
+                  columns={2}
+                  items={[
+                    <Select
+                      id="translation-locale"
+                      name="locale"
+                      label={ctx.tr('website.translation.locale')}
+                      value={missing[0]}
+                      disabled={!writable}
+                      options={missing.map((value) => ({ value, label: language(value) }))}
+                    />,
+                    <Select
+                      id="translation-copy"
+                      name="copy"
+                      label={ctx.tr('website.translation.copy')}
+                      value="all"
+                      disabled={!writable}
+                      options={[
+                        { value: 'all', label: ctx.tr('website.translation.copyAll') },
+                        { value: 'structure', label: ctx.tr('website.translation.copyStructure') },
+                      ]}
+                    />,
+                  ]}
+                />
+              </form>
+            ),
+            <Stack
+              items={[
+                missing.length && locales.length > 1 ? (
+                  <CommandButton
+                    label={ctx.tr('website.translation.create')}
+                    command="content.translate"
+                    type="submit"
+                    form="translation-create"
+                    disabled={ctx.busy() || !writable}
+                  />
+                ) : null,
+                rows.length > 1 ? (
+                  <CommandButton
+                    label={ctx.tr('website.translation.unlink')}
+                    command="content.unlinkTranslation"
+                    variant="tertiary"
+                    disabled={ctx.busy() || !writable}
+                  />
+                ) : null,
+              ]}
+            />,
+          ]}
+        />
+      }
+    />
+  )
+}
+
+export function createEntryDetails(ctx: StudioContext) {
+  let current: EntryHistory | undefined
+  let translations: Translation[] = []
+  let compareRevision: string | null = null
+  let terms: TaxonomyTerm[] = []
+  let changes: RevisionChange[] = []
+  return {
+    readKey: (route) => route.params.id,
+    read: async (route, signal) => {
+      current = await ctx.call<EntryHistory>(
+        'website_studio.entryHistory',
+        { id: route.params.id, siteId: ctx.site().id },
+        { signal },
+      )
+      if (current.entry.type === 'post' && ctx.can('website.content.write'))
+        terms = (
+          await ctx.call<{ rows: TaxonomyTerm[] }>(
+            'website_studio.listResources',
+            { siteId: ctx.site().id, kind: 'taxonomy' },
+            { signal },
+          )
+        ).rows
+      translations = await ctx.call<Translation[]>(
+        'website.listTranslations',
+        { id: current.entry.id },
+        { signal },
+      )
+      changes = ctx.can('website.content.write')
+        ? ((
+            await ctx.call<{ changes?: RevisionChange[] }>(
+              'website.diffRevisions',
+              {
+                entryId: current.entry.id,
+                fromRevisionId:
+                  compareRevision ?? current.liveRevisionId ?? current.revisions.at(-1)?.revisionId,
+                toRevisionId: current.entry.revisionId,
+              },
+              { signal },
+            )
+          ).changes ?? [])
+        : []
+      return current
+    },
+    view: (data) => (
+      <RecordPage
+        width="wide"
+        title={data.entry.title}
+        actions={
+          <>
+            <LinkButton
+              label={ctx.tr(
+                data.entry.type === 'post' ? 'website.postEditor.edit' : 'website.builder.canvas',
+              )}
+              href={ctx.href(data.entry.type === 'post' ? 'post-edit' : 'builder', { id: data.entry.id })}
+            />
+            <CommandButton
+              label={ctx.tr('website.action.save')}
+              command="content.metadata"
+              type="submit"
+              form="entry-metadata"
+              variant="primary"
+              disabled={ctx.busy() || !ctx.can('website.content.write')}
+            />
+            {ArchiveActions(ctx, {
+              id: 'entry-archive',
+              title: data.entry.title,
+              command: 'content.archive',
+              // Archiving a live page takes it off the site, so that is the publisher's; a draft is the author's.
+              disabled: ctx.busy() || !ctx.can(archiveCapability(data.entry)),
+              usage: data.entry.trashed
+                ? []
+                : (data.usage ?? []).map((u) => ({
+                    ...u,
+                    title: ctx.tr(`website.entry.usage.${u.type}`, { title: u.title }),
+                  })),
+              restore: data.entry.trashed,
+            })}
+          </>
+        }
+        body={
+          <Stack
+            items={[
+              <Surface
+                title={ctx.tr('website.resource.details')}
+                body={
+                  <form id="entry-metadata" novalidate>
+                    <FormGrid
+                      columns={2}
+                      items={[
+                        <TextField
+                          id="entry-title"
+                          name="title"
+                          label={ctx.tr('website.entry.title')}
+                          value={data.entry.title}
+                          required
+                        />,
+                        <TextField
+                          id="entry-path"
+                          name="path"
+                          label={ctx.tr('website.entry.path')}
+                          value={data.entry.path}
+                          required
+                        />,
+                        <Select
+                          id="entry-locale"
+                          name="locale"
+                          label={ctx.tr('website.entry.locale')}
+                          value={data.entry.locale}
+                          options={ctx.site().locales.map((value) => ({ value, label: value.toUpperCase() }))}
+                        />,
+                      ]}
+                    />
+                    {data.entry.type === 'post' ? postFields(ctx, data.entry, terms) : null}
+                  </form>
+                }
+              />,
+              translationPanel(ctx, data.entry.id, translations),
+              <Surface
+                title={ctx.tr('website.content.compare')}
+                body={
+                  <>
+                    <form id="history-compare">
+                      <Select
+                        id="history-before"
+                        name="revision"
+                        label={ctx.tr('website.content.before')}
+                        value={compareRevision ?? data.liveRevisionId ?? data.revisions.at(-1)?.revisionId}
+                        options={data.revisions.map((r) => ({
+                          value: r.revisionId,
+                          label: revisionLabel(r),
+                        }))}
+                      />
+                      <CommandButton
+                        label={ctx.tr('website.content.compare')}
+                        command="content.compare"
+                        type="submit"
+                        form="history-compare"
+                        disabled={ctx.busy()}
+                      />
+                    </form>
+                    <StudioTable
+                      rows={changes}
+                      id={(r) => `${r.id}:${r.change}`}
+                      columns={[
+                        { key: 'id', label: ctx.tr('website.workspace.block'), cell: (r) => r.id },
+                        {
+                          key: 'change',
+                          label: ctx.tr('website.workspace.change'),
+                          cell: (r) => ctx.tr(`website.change.${r.change}`),
+                        },
+                        {
+                          key: 'fields',
+                          label: ctx.tr('website.content.changedField'),
+                          cell: (r) => r.fields?.join(', ') ?? r.path,
+                        },
+                      ]}
+                      emptyTitle={ctx.tr('website.content.noChanges')}
+                      emptyMessage={ctx.tr('website.content.noChangesHelp')}
+                    />
+                  </>
+                }
+              />,
+              <Surface
+                title={ctx.tr('website.content.history')}
+                body={
+                  <StudioTable
+                    rows={data.revisions}
+                    id={(row) => row.revisionId}
+                    columns={[
+                      {
+                        key: 'revision',
+                        label: ctx.tr('website.resource.revision'),
+                        cell: (row) => row.revisionId.slice(0, 6),
+                        kind: 'identifier',
+                        priority: 'primary',
+                      },
+                      { key: 'title', label: ctx.tr('website.entry.title'), cell: (row) => row.title },
+                      {
+                        key: 'actor',
+                        label: ctx.tr('website.publication.preparedBy'),
+                        cell: (r) => r.updatedBy || EMPTY_VALUE,
+                      },
+                      {
+                        key: 'time',
+                        label: ctx.tr('website.entry.updated'),
+                        cell: (r) => formatTime(r.updatedAt),
+                        kind: 'date',
+                      },
+                      {
+                        key: 'hash',
+                        label: ctx.tr('website.content.digest'),
+                        cell: (r) => r.digest?.slice(0, 12) ?? '—',
+                      },
+                      {
+                        key: 'live',
+                        label: ctx.tr('website.workspace.liveRevision'),
+                        cell: (r) =>
+                          r.revisionId === data.liveRevisionId
+                            ? ctx.tr('website.entry.state.published')
+                            : '—',
+                      },
+                      {
+                        key: 'actions',
+                        label: ctx.tr('website.content.history'),
+                        cell: (row) => (
+                          <>
+                            <LinkButton
+                              label={ctx.tr('website.builder.preview')}
+                              href={ctx.href('preview', { id: row.id }, { revision: row.revisionId })}
+                            />
+                            <CommandButton
+                              label={ctx.tr('website.content.restore')}
+                              command="content.restore"
+                              args={{ revision: row.revisionId }}
+                              disabled={
+                                !ctx.can('website.content.write') ||
+                                row.revisionId === data.entry.revisionId ||
+                                ctx.busy()
+                              }
+                            />
+                          </>
+                        ),
+                      },
+                    ]}
+                  />
+                }
+              />,
+            ]}
+          />
+        }
+      />
+    ),
+    commands: {
+      'content.compare': async (_, form) => {
+        compareRevision = String(form!.get('revision'))
+        await ctx.refresh()
+      },
+      'content.archive': async (_, form) => {
+        if (!form?.has('confirmed')) return
+        const { entry } = current!
+        await ctx.call('website_studio.setEntryArchived', {
+          id: entry.id,
+          siteId: ctx.site().id,
+          archived: !entry.trashed,
+          expectedRevisionId: entry.revisionId,
+        })
+        await ctx.navigate(entry.type === 'post' ? 'posts' : 'pages')
+      },
+      'content.metadata': async (_args, form) => {
+        form = form!
+        const entry = current!.entry
+        const title = String(form.get('title') ?? '').trim()
+        const path = String(form.get('path') ?? '').trim()
+        if (!title || !path.startsWith('/'))
+          throw Object.assign(new Error(ctx.tr('website.page.invalid')), { code: 'validation' })
+        await ctx.call('website.saveEntry', {
+          ...entry,
+          ...(entry.type === 'post' ? readPostFields(form) : {}),
+          title,
+          path,
+          slug: path.slice(1) || 'index',
+          locale: String(form.get('locale')),
+          expectedRevisionId: entry.revisionId,
+        })
+        ctx.notify(ctx.tr('website.resource.saved'))
+        await ctx.refresh()
+      },
+      'content.translate': async (_args, form) => {
+        const { entry } = current!
+        const created = await ctx.call<{ id: string }>('website.createTranslation', {
+          id: entry.id,
+          locale: String(form!.get('locale')),
+          copy: String(form!.get('copy') ?? 'all'),
+          newId: crypto.randomUUID(),
+        })
+        ctx.notify(ctx.tr('website.translation.created'))
+        await ctx.navigate('entry-details', { id: created.id })
+      },
+      'content.unlinkTranslation': async () => {
+        await ctx.call('website.unlinkTranslation', { id: current!.entry.id })
+        ctx.notify(ctx.tr('website.translation.unlinked'))
+        await ctx.refresh()
+      },
+      'content.restore': async ({ revision }) => {
+        const { entry } = current!
+        await ctx.call('website_studio.restoreEntry', {
+          id: entry.id,
+          siteId: ctx.site().id,
+          revisionId: revision,
+          expectedRevisionId: entry.revisionId,
+        })
+        ctx.notify(ctx.tr('website.resource.saved'))
+        await ctx.refresh()
+      },
+    },
+  } satisfies Screen<EntryHistory>
+}
+
+export function createPreview(ctx: StudioContext) {
+  let current: PreviewData | undefined
+  return {
+    readKey: (route) => [
+      route.params.id,
+      route.query.revision,
+      route.query.token,
+      route.query.device,
+      route.query.profile,
+    ],
+    read: async (route, signal) =>
+      (current = await ctx.call<PreviewData>(
+        'website_studio.preview',
+        {
+          id: route.params.id,
+          siteId: ctx.site().id,
+          revisionId: route.query.revision,
+          token: route.query.token,
+        },
+        { signal },
+      )),
+    view: (data, route) => (
+      <WorkspacePage
+        title={data.entry.title}
+        actions={
+          <LinkButton
+            label={ctx.tr(data.entry.type === 'post' ? 'website.postEditor.edit' : 'website.content.back')}
+            href={ctx.href(data.entry.type === 'post' ? 'post-edit' : 'builder', { id: data.entry.id })}
+          />
+        }
+        body={
+          <Stack
+            items={[
+              <Notice
+                title={ctx.tr('website.route.preview')}
+                message={ctx.tr('website.content.previewHelp')}
+                tone="info"
+              />,
+              <form id="website-preview-options">
+                <Select
+                  id="preview-device"
+                  name="device"
+                  label={ctx.tr('website.preview.device')}
+                  value={route.query.device ?? 'desktop'}
+                  options={['desktop', 'tablet', 'mobile'].map((value) => ({
+                    value,
+                    label: ctx.tr(`website.workspace.device.${value}`),
+                  }))}
+                />
+                <Select
+                  id="preview-profile"
+                  name="profile"
+                  label={ctx.tr('website.preview.profile')}
+                  value={route.query.profile ?? 'guest'}
+                  options={['guest', 'registered'].map((value) => ({
+                    value,
+                    label: ctx.tr(`website.workspace.${value}`),
+                  }))}
+                />
+                <CommandButton
+                  label={ctx.tr('website.preview.apply')}
+                  command="preview.options"
+                  form="website-preview-options"
+                  type="submit"
+                  disabled={ctx.busy()}
+                />
+              </form>,
+              data.preview ? (
+                <Notice
+                  title={ctx.tr('website.preview.link')}
+                  message={`${ctx.tr(`website.preview.audience.${data.preview.audience}`)} · ${ctx.tr('website.preview.expires')}: ${formatTime(data.preview.expiresAt)}`}
+                  tone="info"
+                  // Staff open the preview here; anyone else gets the site's own address.
+                  actions={fragments([
+                    data.preview.url ? (
+                      <LinkButton label={ctx.tr('website.preview.share')} href={data.preview.url} />
+                    ) : null,
+                    ctx.can('website.content.write') ? (
+                      <CommandButton
+                        label={ctx.tr('website.preview.revoke')}
+                        command="preview.revoke"
+                        args={{ token: data.preview.token }}
+                        disabled={ctx.busy()}
+                      />
+                    ) : null,
+                  ])}
+                />
+              ) : null,
+              ctx.can('website.content.write') ? (
+                <form id="website-preview-share">
+                  <Select
+                    id="preview-audience"
+                    name="audience"
+                    label={ctx.tr('website.preview.audience')}
+                    value="staff"
+                    options={['staff', 'link'].map((value) => ({
+                      value,
+                      label: ctx.tr(`website.preview.audience.${value}`),
+                    }))}
+                  />
+                  <Field
+                    id="preview-minutes"
+                    name="minutes"
+                    label={ctx.tr('website.preview.minutes')}
+                    value="30"
+                    type="number"
+                  />
+                  <CommandButton
+                    label={ctx.tr('website.preview.create')}
+                    command="preview.create"
+                    form="website-preview-share"
+                    type="submit"
+                    disabled={ctx.busy()}
+                  />
+                </form>
+              ) : null,
+              <div class="website-preview-device" data-device={route.query.device ?? 'desktop'}>
+                <div
+                  class="wt-site"
+                  data-theme-preset={data.theme?.preset ?? 'default'}
+                  data-accent={data.theme?.accent}
+                  data-font={data.theme?.font}
+                  data-buttons={data.theme?.buttons}
+                  data-spacing={data.theme?.spacing}
+                >
+                  {renderEntryBody(data.entry, {
+                    locale: data.entry.locale,
+                    profile: route.query.profile ?? 'guest',
+                    viewport: (route.query.device ?? 'desktop') as Viewport,
+                    preset: data.theme?.preset,
+                    // A site address opens the published page; there is no visitor view in the Studio.
+                    href: (path) =>
+                      path.startsWith('/')
+                        ? ctx.site().url
+                          ? `${ctx.site().url}${path}`
+                          : '#'
+                        : safeHref(path),
+                  })}
+                </div>
+              </div>,
+            ]}
+          />
+        }
+      />
+    ),
+    commands: {
+      'preview.options': (_, form) =>
+        ctx.navigate(
+          'preview',
+          { id: current!.entry.id },
+          {
+            ...ctx.route().query,
+            device: String(form!.get('device')),
+            profile: String(form!.get('profile')),
+          },
+        ),
+      'preview.create': async (_, form) => {
+        const r = await ctx.call<{ id: string; token: string }>('website_studio.createPreview', {
+          siteId: ctx.site().id,
+          id: current!.entry.id,
+          revisionId: current!.entry.revisionId,
+          audience: String(form!.get('audience')),
+          minutes: Number(form!.get('minutes')),
+        })
+        await ctx.navigate('preview', { id: r.id }, { token: r.token })
+      },
+      'preview.revoke': async ({ token }) => {
+        await ctx.call('website_studio.revokePreview', { siteId: ctx.site().id, token })
+        await ctx.navigate('preview', { id: current!.entry.id }, { revision: current!.entry.revisionId })
+      },
+    },
+  } satisfies Screen<PreviewData>
+}

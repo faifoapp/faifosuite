@@ -1,0 +1,43 @@
+import { json, text } from '@faifoapp/ketjs'
+import type { Route, ServeContext } from '@faifoapp/ketjs'
+import type { VariantMatrixData } from './components/matrix-view.tsx'
+import { USER_RECORD_LABELS } from '../../../user/modal-labels.ts'
+import { copyScope } from '../../../../ui/scope.ts'
+import { salesOrderPath } from '../order/paths.ts'
+export const variantMatrixContext =
+  (ctx: ServeContext): Route =>
+  async (url, req, params) => {
+    if (req.method !== 'GET') return text('GET', { status: 405 })
+    if (!(await ctx.allows('sale.getVariantMatrix', url, req))) return text('Forbidden', { status: 403 })
+    const orderId = url.searchParams.get('matrixOrderId')
+    if (!orderId) return text('Not found', { status: 404 })
+    const result = (await ctx.call(
+      'sale.getVariantMatrix',
+      { id: orderId, templateId: params.id },
+      url,
+      req,
+    )) as Omit<VariantMatrixData, 'save' | 'orderHref' | 'lang'> | null
+    if (!result) return text('Not found', { status: 404 })
+    const lang = ctx.localeOf(url, req) === 'en' ? 'en' : 'vi'
+    const orderHref = new URL(salesOrderPath(result.order.state, orderId), url)
+    copyScope(url, orderHref)
+    if (url.searchParams.has('returnTo'))
+      orderHref.searchParams.set('returnTo', url.searchParams.get('returnTo')!)
+    const save =
+      (await ctx.allows('sale.setVariantMatrix', url, req)) &&
+      !result.order.locked &&
+      ['draft', 'sent', 'sale'].includes(String(result.order.state)) &&
+      (!result.order.orderAuthority || result.order.orderAuthority === 'local')
+    const manifest = await ctx.live(req)
+    return json({
+      data: { ...result, save, orderHref: orderHref.pathname + orderHref.search, lang },
+      messages: {
+        ...Object.fromEntries(
+          Object.entries(manifest.messages?.[lang] ?? {}).filter(
+            ([key]) => key.startsWith('sale_backend.') || key.startsWith('sale.'),
+          ),
+        ),
+        ...USER_RECORD_LABELS[lang],
+      },
+    })
+  }

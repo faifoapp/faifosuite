@@ -1,0 +1,31 @@
+/** Titles and column headings of the document lists. The client draws them before the page answers. */
+export const documentListWords = {
+  vi: {
+    'customerInvoices.title': 'Hoá đơn khách hàng',
+    'vendorBills.title': 'Hoá đơn nhà cung cấp',
+    'payments.title': 'Thanh toán',
+    'field.name': 'Tên',
+    'field.partnerId': 'Đối tác',
+    'field.date': 'Ngày',
+    'field.moveType': 'Loại chứng từ',
+    'field.state': 'Trạng thái',
+    'field.paymentState': 'Thanh toán',
+    'field.amountTotal': 'Tổng tiền',
+    'field.paymentType': 'Loại thanh toán',
+    'field.paymentAmount': 'Số tiền',
+  },
+  en: {
+    'customerInvoices.title': 'Customer invoices',
+    'vendorBills.title': 'Vendor bills',
+    'payments.title': 'Payments',
+    'field.name': 'Name',
+    'field.partnerId': 'Partner',
+    'field.date': 'Date',
+    'field.moveType': 'Document type',
+    'field.state': 'State',
+    'field.paymentState': 'Payment',
+    'field.amountTotal': 'Total',
+    'field.paymentType': 'Payment type',
+    'field.paymentAmount': 'Amount',
+  },
+}

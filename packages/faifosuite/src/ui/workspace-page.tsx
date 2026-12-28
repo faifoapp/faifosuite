@@ -1,0 +1,34 @@
+import {
+  WorkspacePage as DesignSystemWorkspacePage,
+  type WorkspacePageProps as DesignSystemWorkspacePageProps,
+} from 'faifo-design'
+import type { JSXChild, TemplateResult } from '@faifoapp/ketjs-view'
+import type { Frame } from './layout.tsx'
+
+type WorkspacePageFrame = Pick<Frame, 'menu' | 'viewer' | 'extras'>
+
+type ContextSource =
+  | { frame: WorkspacePageFrame; context?: never }
+  | { frame?: WorkspacePageFrame; context: Exclude<JSXChild, undefined> }
+
+export type WorkspacePageProps = Omit<DesignSystemWorkspacePageProps, 'context'> & ContextSource
+
+/** The sole FaifoSuite contract for vertical workspaces and horizontal canvases. */
+export const WorkspacePage = (props: WorkspacePageProps): TemplateResult => {
+  const extensionActions = props.frame?.extras?.['topbar.end']
+  const actions =
+    extensionActions !== undefined || props.actions !== undefined ? (
+      <>
+        {props.actions ?? ''}
+        {extensionActions ?? ''}
+      </>
+    ) : undefined
+
+  if (props.context !== undefined) {
+    const { frame: _frame, context, ...page } = props
+    return <DesignSystemWorkspacePage {...page} actions={actions} context={context} />
+  }
+
+  const { frame, context: _context, ...page } = props
+  return <DesignSystemWorkspacePage {...page} actions={actions} context={null} />
+}

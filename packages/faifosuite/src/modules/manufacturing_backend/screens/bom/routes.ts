@@ -1,0 +1,54 @@
+import { text } from '@faifoapp/ketjs'
+import type { Route, ServeContext } from '@faifoapp/ketjs'
+import { renderIsland } from '@faifoapp/ketjs-view'
+import { defineRecordPageIsland, RECORD_NEW_ID } from '../../../../ui/record-islands.tsx'
+import type { RecordPageIslandProps } from '../../../../ui/record-islands.tsx'
+import { adminClientPage } from '../../../backend/client-page.ts'
+import { recordBackHref } from '../../navigation.ts'
+import { BOMS_PATH } from '../paths.ts'
+import { bomPageView } from './help.tsx'
+
+export const bomPageIsland = defineRecordPageIsland({
+  kind: 'manufacturing.bom',
+  client: 'bom-page.mjs',
+  export: 'bomPage',
+})
+
+/** The reader who may not save a BOM has no create page: `new` is a 403 for them, not an empty form. */
+const bomPage =
+  (ctx: ServeContext): Route =>
+  async (url, req, params) => {
+    if (req.method !== 'GET') return text('GET', { status: 405 })
+    const creating = params.id === RECORD_NEW_ID
+    if (!(await ctx.allows(creating ? 'manufacturing.saveBom' : 'manufacturing.getBom', url, req)))
+      return text('Forbidden', { status: 403 })
+    return adminClientPage(ctx, url, req, {
+      title: 'manufacturing_backend.boms.title',
+      active: BOMS_PATH,
+      words: ['manufacturing_backend.'],
+      view: bomPageView,
+      prepare: (_) => ({
+        island: renderIsland(
+          'manufacturing.bom-page',
+          (props) => bomPageIsland.view!(props as unknown as RecordPageIslandProps),
+          {
+            id: params.id,
+            title: _('manufacturing_backend.boms.title'),
+            loading: _('backend.relation.loading'),
+            back: recordBackHref(url, BOMS_PATH),
+            width: 'wide',
+            reserve: 'toolbar',
+            dialog: url.searchParams.get('dialog'),
+          },
+        ),
+      }),
+    })
+  }
+
+export const bomPageRoute = bomPage
+
+/** `/admin/manufacturing/boms/new`: the BOM page in create mode. */
+export const bomNewRoute =
+  (ctx: ServeContext): Route =>
+  (url, req) =>
+    bomPage(ctx)(url, req, { id: RECORD_NEW_ID })
