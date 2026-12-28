@@ -80,3 +80,34 @@ test('the record aside is shorter only under a topbar that holds something', asy
   expect(await measure('<header data-ui="topbar"><h1 data-ui="title">A</h1></header>')).toBeLessThan(without)
   expect(await measure('<header data-ui="topbar"></header>')).toBe(without)
 })
+
+test('attribute lines outweigh a media panel by one type selector, as before', async ({ page }) => {
+  await signIn(page, 'admin', '/admin/product/templates')
+  await listReady(page)
+  // Later rules of the same layer, as heavy as the media selectors: they win over those only.
+  const parts: [string, string][] = [
+    ['record-top', '[data-ui="record-top"]'],
+    ['record-navigation', '[data-ui="record-navigation"]'],
+    ['record-body', '[data-ui="record-body"]'],
+    ['section', '[data-ui="section"]'],
+    ['surface', '[data-ui="section"] > [data-ui="section-body"] > [data-ui="surface"]'],
+  ]
+  await page.addStyleTag({
+    content: `@layer faifo.app { ${parts
+      .map(([, part]) => `[data-ui="record-workspace"][data-ui] ${part} { padding-left: 3px }`)
+      .join(' ')} }`,
+  })
+  const workspace = (extra: string) =>
+    '<div data-ui="record-workspace"><div data-ui="record-top"></div><div data-ui="record-navigation"></div>' +
+    '<div data-ui="record-body"><div data-ui="stack"><div data-ui="section"><div data-ui="section-body">' +
+    `<div data-ui="surface">${extra}</div></div></div></div></div></div>`
+  for (const width of [DESKTOP.width, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    await fill(page, '[data-ui="content"]', workspace('<div data-ui="media"></div>'))
+    for (const [hook] of parts)
+      expect(await style(page, `[data-ui="content"] [data-ui="${hook}"]`, 'padding-left')).toBe('3px')
+    await fill(page, '[data-ui="content"]', workspace('<form action="/x/attribute-lines"></form>'))
+    for (const [hook] of parts)
+      expect(await style(page, `[data-ui="content"] [data-ui="${hook}"]`, 'padding-left')).not.toBe('3px')
+  }
+})
