@@ -1,0 +1,259 @@
+{
+  "name": "faifosuite",
+  "version": "0.4.0",
+  "description": "FaifoSuite — business modules built on Ket, using only the contract a third-party module has.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "faifosuite": "./dist/cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faifoapp/faifosuite.git",
+    "directory": "packages/faifosuite"
+  },
+  "homepage": "https://github.com/faifoapp/faifosuite#readme",
+  "bugs": {
+    "url": "https://github.com/faifoapp/faifosuite/issues"
+  },
+  "keywords": [
+    "erp",
+    "business",
+    "modules",
+    "ketjs",
+    "typescript"
+  ],
+  "engines": {
+    "node": "^24.24.0 || >=26.15.0"
+  },
+  "scripts": {
+    "prepack": "npm run build --prefix ../.."
+  },
+  "exports": {
+    "./product/company-migration": {
+      "types": "./dist/modules/product/company/migration.d.ts",
+      "default": "./dist/modules/product/company/migration.js"
+    },
+    "./company-migration": {
+      "types": "./dist/company-migration.d.ts",
+      "default": "./dist/company-migration.js"
+    },
+    "./flow/server": {
+      "types": "./dist/modules/flow/server.d.ts",
+      "default": "./dist/modules/flow/server.js"
+    },
+    "./shipping": {
+      "types": "./dist/shipping.d.ts",
+      "default": "./dist/shipping.js"
+    },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./deployment": {
+      "types": "./dist/deployment.d.ts",
+      "default": "./dist/deployment.js"
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.ts",
+      "default": "./dist/ui/index.js"
+    },
+    "./ui/application-switcher": {
+      "types": "./dist/ui/application-switcher.d.ts",
+      "default": "./dist/ui/application-switcher.js"
+    },
+    "./ui/page-kit": {
+      "types": "./dist/ui/page-kit.d.ts",
+      "default": "./dist/ui/page-kit.js"
+    },
+    "./later-pages": {
+      "types": "./dist/ui/client/later-pages.d.ts",
+      "default": "./dist/ui/client/later-pages.js"
+    },
+    "./client-pages": {
+      "types": "./dist/client-pages.d.ts",
+      "default": "./dist/client-pages.js"
+    },
+    "./backend": {
+      "types": "./dist/modules/backend/index.d.ts",
+      "default": "./dist/modules/backend/index.js"
+    },
+    "./accounting-pages": {
+      "types": "./dist/modules/account_backend/pages.d.ts",
+      "default": "./dist/modules/account_backend/pages.js"
+    },
+    "./accounting-pages/client": {
+      "types": "./dist/modules/account_backend/page-parts.d.ts",
+      "default": "./dist/modules/account_backend/page-parts.js"
+    },
+    "./user-backend": {
+      "types": "./dist/modules/user_backend/index.d.ts",
+      "default": "./dist/modules/user_backend/index.js"
+    },
+    "./livedoc": {
+      "types": "./dist/ui/client/live-doc-view.d.ts",
+      "default": "./dist/ui/client/live-doc-view.js"
+    },
+    "./livedoc/render": {
+      "types": "./dist/ui/client/live-doc-shell.d.ts",
+      "default": "./dist/ui/client/live-doc-shell.js"
+    },
+    "./user-modal-client": {
+      "types": "./dist/ui/client/user-modal-client.d.ts",
+      "default": "./dist/ui/client/user-modal-client.js"
+    },
+    "./ui/icons": {
+      "types": "./dist/ui/icons.d.ts",
+      "default": "./dist/ui/icons.js"
+    },
+    "./app-cache": {
+      "types": "./dist/ui/client/app-cache.d.ts",
+      "default": "./dist/ui/client/app-cache.js"
+    },
+    "./write-form": {
+      "types": "./dist/ui/client/write-form.d.ts",
+      "default": "./dist/ui/client/write-form.js"
+    },
+    "./write-form-suite": {
+      "types": "./dist/ui/client/write-form-suite.d.ts",
+      "default": "./dist/ui/client/write-form-suite.js"
+    },
+    "./list-client": {
+      "types": "./dist/ui/client/list-client.d.ts",
+      "default": "./dist/ui/client/list-client.js"
+    },
+    "./record-panel": {
+      "types": "./dist/ui/client/record-panel.d.ts",
+      "default": "./dist/ui/client/record-panel.js"
+    },
+    "./record-client": {
+      "types": "./dist/ui/client/record-runtime.d.ts",
+      "default": "./dist/ui/client/record-runtime.js"
+    },
+    "./record-page-runtime": {
+      "types": "./dist/ui/client/record-page-runtime.d.ts",
+      "default": "./dist/ui/client/record-page-runtime.js"
+    },
+    "./page-client": {
+      "types": "./dist/ui/client/page-client.d.ts",
+      "default": "./dist/ui/client/page-client.js"
+    },
+    "./screen-island": {
+      "types": "./dist/ui/client/headless-screen-island.d.ts",
+      "default": "./dist/ui/client/headless-screen-island.js"
+    },
+    "./livedoc/blocks": {
+      "types": "./dist/ui/client/live-doc-blocks.d.ts",
+      "default": "./dist/ui/client/live-doc-blocks.js"
+    },
+    "./website-client": {
+      "types": "./dist/website-client/client/index.d.ts",
+      "default": "./dist/website-client/client/index.js"
+    },
+    "./website-client/server": {
+      "types": "./dist/website-client/server/extensions.d.ts",
+      "default": "./dist/website-client/server/extensions.js"
+    },
+    "./website-client/styles.css": "./dist/website-client/client/styles.css",
+    "./flow-ui": {
+      "types": "./dist/flow-ui/index.d.mts",
+      "default": "./dist/flow-ui/index.mjs"
+    },
+    "./flow-ui/styles.css": "./dist/flow-ui/styles.css",
+    "./flow-ui/runtime": {
+      "types": "./dist/flow-ui/runtime.d.mts",
+      "default": "./dist/flow-ui/runtime.mjs"
+    },
+    "./flow-ui/workspace": {
+      "types": "./dist/flow-ui/workspace.d.mts",
+      "default": "./dist/flow-ui/workspace.mjs"
+    },
+    "./flow-ui/documents": {
+      "types": "./dist/flow-ui/documents.d.mts",
+      "default": "./dist/flow-ui/documents.mjs"
+    },
+    "./flow-ui/i18n": {
+      "types": "./dist/flow-ui/i18n.d.mts",
+      "default": "./dist/flow-ui/i18n.mjs"
+    },
+    "./flow-ui/messages": {
+      "types": "./dist/flow-ui/messages.d.mts",
+      "default": "./dist/flow-ui/messages.mjs"
+    },
+    "./flow-client": "./dist/flow-client/index.mjs",
+    "./flow-client/api": "./dist/flow-client/api.mjs",
+    "./flow-client/brand.css": "./dist/flow-client/brand/brand.css",
+    "./flow-client/extensions": "./dist/flow-client/extensions.mjs",
+    "./flow-client/server": "./dist/flow-client/server-extensions.mjs",
+    "./flow-client/access-model.mjs": "./dist/flow-client/access-model.mjs",
+    "./flow-client/api.mjs": "./dist/flow-client/api.mjs",
+    "./flow-client/audit-display.mjs": "./dist/flow-client/audit-display.mjs",
+    "./flow-client/command-search.mjs": "./dist/flow-client/command-search.mjs",
+    "./flow-client/content-layout.mjs": "./dist/flow-client/content-layout.mjs",
+    "./flow-client/custom-fields.mjs": "./dist/flow-client/custom-fields.mjs",
+    "./flow-client/catalog-contract.mjs": "./dist/flow-client/catalog-contract.mjs",
+    "./flow-client/document-access.mjs": "./dist/flow-client/document-access.mjs",
+    "./flow-client/document-tree.mjs": "./dist/flow-client/document-tree.mjs",
+    "./flow-client/documents.mjs": "./dist/flow-client/documents.mjs",
+    "./flow-client/extensions.mjs": "./dist/flow-client/extensions.mjs",
+    "./flow-client/first-run.mjs": "./dist/flow-client/first-run.mjs",
+    "./flow-client/getting-started.mjs": "./dist/flow-client/getting-started.mjs",
+    "./flow-client/i18n.mjs": "./dist/flow-client/i18n.mjs",
+    "./flow-client/screen-help.mjs": "./dist/flow-client/screen-help.mjs",
+    "./flow-client/index.mjs": "./dist/flow-client/index.mjs",
+    "./flow-client/messages.mjs": "./dist/flow-client/messages.mjs",
+    "./flow-client/mutation-feedback.mjs": "./dist/flow-client/mutation-feedback.mjs",
+    "./flow-client/navigation.mjs": "./dist/flow-client/navigation.mjs",
+    "./flow-client/notice.mjs": "./dist/flow-client/notice.mjs",
+    "./flow-client/operations-model.mjs": "./dist/flow-client/operations-model.mjs",
+    "./flow-client/operations.mjs": "./dist/flow-client/operations.mjs",
+    "./flow-client/organization.mjs": "./dist/flow-client/organization.mjs",
+    "./flow-client/paged-options.mjs": "./dist/flow-client/paged-options.mjs",
+    "./flow-client/project-catalogs.mjs": "./dist/flow-client/project-catalogs.mjs",
+    "./flow-client/project-setup.mjs": "./dist/flow-client/project-setup.mjs",
+    "./flow-client/routes.mjs": "./dist/flow-client/routes.mjs",
+    "./flow-client/server-extensions.mjs": "./dist/flow-client/server-extensions.mjs",
+    "./flow-client/shell-model.mjs": "./dist/flow-client/shell-model.mjs",
+    "./flow-client/setup-catalog.mjs": "./dist/flow-client/setup-catalog.mjs",
+    "./flow-client/sprint-cadence.mjs": "./dist/flow-client/sprint-cadence.mjs",
+    "./flow-client/task-assignees.mjs": "./dist/flow-client/task-assignees.mjs",
+    "./flow-client/task-autosave.mjs": "./dist/flow-client/task-autosave.mjs",
+    "./flow-client/task-composer.mjs": "./dist/flow-client/task-composer.mjs",
+    "./flow-client/task-relocation.mjs": "./dist/flow-client/task-relocation.mjs",
+    "./flow-client/task-order.mjs": "./dist/flow-client/task-order.mjs",
+    "./flow-client/timeline.mjs": "./dist/flow-client/timeline.mjs",
+    "./flow-client/workspace-overview.mjs": "./dist/flow-client/workspace-overview.mjs",
+    "./flow-client/workspace.mjs": "./dist/flow-client/workspace.mjs",
+    "./flow-client/command-contract.mjs": "./dist/flow-client/command-contract.mjs",
+    "./flow-client/navigation-host.mjs": "./dist/flow-client/navigation-host.mjs",
+    "./flow-client/production": "./dist/flow-client/production-entry.mjs",
+    "./flow-client/production-entry.mjs": "./dist/flow-client/production-entry.mjs",
+    "./flow-client/exchange-contract.mjs": {
+      "types": "./dist/flow-client/exchange-contract.d.mts",
+      "default": "./dist/flow-client/exchange-contract.mjs"
+    }
+  },
+  "dependencies": {
+    "@faifoapp/ketjs": "1.2.0-rc.3",
+    "@faifoapp/ketjs-view": "1.2.0-rc.3",
+    "chart.js": "4.5.1",
+    "faifo-design": "0.8.3",
+    "ioredis": "^6.0.0",
+    "marked": "18.1.0",
+    "sharp": "0.35.5",
+    "yjs": "13.6.32"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "dist"
+  ]
+}

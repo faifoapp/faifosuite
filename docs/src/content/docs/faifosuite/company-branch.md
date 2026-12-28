@@ -1,0 +1,351 @@
+---
+title: Company and Branch
+description: FaifoSuite company, branch, membership, and session-scope design notes.
+draft: true
+---
+
+# Company và Branch
+
+Tài liệu này mô tả Company/Branch được port từ the domain contract vào FaifoSuite, cách phạm vi
+đọc/ghi đi từ membership tới session, interface công khai và các bất biến được
+cưỡng chế ở PostgreSQL.
+
+Source chính:
+
+- `packages/faifosuite/src/modules/company` — pháp nhân và cây chi nhánh;
+- `packages/faifosuite/src/modules/user` — company/branch membership và session context;
+- `packages/faifosuite/src/modules/company_backend` — UI quản trị công ty và chi nhánh;
+- `packages/faifosuite/src/modules/user_backend` — màn đổi công ty `/admin/context`, có ở mọi deployment;
+- `packages/faifosuite/src/modules/backend` — named company/branch selector trên topbar.
+
+## Phạm vi
+
+Cụm này cung cấp:
+
+- Company là pháp nhân, gắn một-một với Partner loại `company`;
+- cây Company cho quan hệ công ty mẹ/con có sổ sách riêng;
+- cây Branch vận hành nằm trong đúng một Company;
+- một root/default Branch được tạo cùng Company trong một transaction;
+- Company membership và Branch membership riêng cho từng User;
+- mỗi phiên làm việc trong đúng một Company (đọc và ghi), cùng một Branch để ghi và tập Branch được đọc trong Company đó;
+- live session resolution ở mỗi request;
+- UI list, form, hierarchy, branch management và context switcher vi/en.
+
+Không dùng `Company.parentId` để biểu diễn Branch. Branch cũng không phải pháp nhân
+và không có Partner riêng trong subset này.
+
+## Kiến trúc
+
+```mermaid
+%% File: docs/src/content/docs/faifosuite/company-branch.md
+flowchart LR
+  subgraph Legal["Pháp nhân · company"]
+    P["partner.Partner<br/>kind = company"]
+    C["company.Company<br/>shared"]
+    B["company.Branch<br/>shared tree"]
+    R["Root Branch<br/>rootKey = companyId"]
+
+    P -->|UNIQUE partnerId| C
+    C -->|parentId| C
+    C -->|has many| B
+    B -->|parentId, same company| B
+    C -->|created atomically| R
+    R --> B
+  end
+
+  subgraph Identity["Quyền truy cập · user"]
+    U["user.User"]
+    CM["Membership<br/>UNIQUE user + company"]
+    BM["BranchMembership<br/>UNIQUE user + branch"]
+
+    U --> CM --> C
+    U --> BM --> B
+    CM -. grants automatically .-> R
+  end
+
+  subgraph Session["Session context"]
+    RC["companies[] · exactly the active company"]
+    WC["company · one write target"]
+    RB["branches[] · readable"]
+    WB["branch · one write target"]
+  end
+
+  CM --> RC
+  CM --> WC
+  BM --> RB
+  BM --> WB
+```
+
+## Company khác Branch như thế nào
+
+| Khái niệm | Company | Branch |
+|---|---|---|
+| Ý nghĩa | Pháp nhân có sổ sách và currency | Điểm vận hành trong một pháp nhân |
+| Đại diện đối tác | Bắt buộc một Partner loại company | Không có Partner riêng |
+| Quan hệ cha | Công ty mẹ/con vẫn là các pháp nhân độc lập | Parent phải thuộc cùng Company |
+| Scope dữ liệu | `companyId` | `companyId` và `branchId` |
+| Membership | Cho phép đọc/ghi dữ liệu pháp nhân | Cho phép đọc/ghi dữ liệu theo điểm vận hành |
+| Mặc định | `User.defaultCompanyId` | `User.defaultBranchId` |
+
+Đây là phần giữ đúng ý nghĩa đa công ty của the domain contract nhưng tránh dùng cây pháp nhân
+để mô phỏng kho, cửa hàng hoặc văn phòng.
+
+## Mô hình và bất biến
+
+### Company
+
+`company.Company` là model shared với các field:
+
+- `code` — mã nghiệp vụ unique trong tenant;
+- `partnerId` — reference unique tới Partner loại `company`;
+- `parentId` — công ty mẹ tùy chọn;
+- `currency` — currency của chính pháp nhân;
+- `currencyLocked` — cờ optional do Accounting đặt khi khởi tạo sổ cái;
+- `active` — archive/restore không xóa lịch sử.
+
+Service kiểm tra toàn bộ chuỗi `parentId`, không chỉ self-parent, nên cycle nhiều cấp
+được từ chối. Một Partner không thể đại diện cho hai Company ngay cả khi hai request
+tạo đồng thời.
+
+Company vẫn là module độc lập và không đọc model của Accounting. Trước khi khởi tạo sổ cái,
+`company.saveCompany` cho phép sửa `currency`. Khởi tạo sổ cái đặt `currencyLocked` và tăng
+`version` trong cùng transaction với `account.Setup`; từ đó request đổi currency bị từ chối
+bằng `company.error.currencyLocked`, còn sửa code, Partner hoặc công ty mẹ với cùng currency
+vẫn hoạt động. Retry đúng cùng payload tiếp tục là no-op thành công. Token `version` chung
+đóng khe race giữa một request sửa Company và một request mở Accounting lần đầu.
+
+### Root Branch và cây Branch
+
+Khi tạo Company, service mở transaction:
+
+```mermaid
+%% File: docs/src/content/docs/faifosuite/company-branch.md
+sequenceDiagram
+  participant Client
+  participant Service as company.saveCompany
+  participant DB as PostgreSQL
+
+  Client->>Service: Company + representative Partner
+  Service->>DB: BEGIN
+  Service->>DB: insertIfAbsent Company
+  Note over DB: UNIQUE(code)<br/>UNIQUE(partnerId)
+  Service->>DB: insertIfAbsent root Branch
+  Note over DB: rootKey = companyId<br/>UNIQUE(rootKey)
+  Service->>DB: COMMIT
+  DB-->>Client: companyId + rootBranchId
+```
+
+`rootKey` chỉ có giá trị trên root row. Unique nullable index cho phép nhiều Branch
+thường nhưng chỉ một root trong mỗi Company. Generic `saveBranch` luôn gắn Branch
+mới dưới root hoặc một parent đã tồn tại, nên không thể tạo root thứ hai qua API.
+
+Với Branch thường:
+
+- code unique trong Company;
+- Company không thể đổi sau khi tạo;
+- parent phải tồn tại và cùng Company;
+- cấm cycle ở mọi độ sâu;
+- root được quản lý từ Company và không thể archive trực tiếp.
+
+### Membership
+
+`user.Membership` có unique `(userId, companyId)`. Khi cấp Company:
+
+1. kiểm tra Company đang hoạt động;
+2. insert Company membership idempotent;
+3. tự cấp root Branch bằng `BranchMembership`;
+4. nếu User chưa có default, đặt Company và root Branch làm default;
+5. commit toàn bộ trong một transaction.
+
+Branch ngoài root phải được cấp rõ ràng bằng `user.grantBranch`. Service kiểm tra
+User đã có Company membership tương ứng trước khi ghi.
+
+Không cho thu hồi default membership của User hoạt động. Quản trị viên phải chọn
+default hợp lệ khác trước, tránh để User tồn tại với context không xác định.
+
+### Archive guards
+
+Trong app có User, archive phải đi qua `user.archiveCompany` hoặc
+`user.archiveBranch`; core Company từ chối bỏ qua identity guard.
+
+- không archive Company đang là default của User hoạt động;
+- không archive pháp nhân hoạt động cuối cùng;
+- không archive root Branch;
+- không archive Branch đang là default của User hoạt động;
+- không archive Branch hoạt động cuối cùng trong Company;
+- không restore Branch nếu Company đã archive.
+
+## Session context
+
+Owner chốt ngày 19/10/2026: mọi luồng làm việc trong FaifoSuite phải đổi công ty. Một
+phiên làm việc trong đúng một company, cả đọc lẫn ghi; muốn xem hay sửa dữ liệu công ty
+khác thì đổi công ty ở `/admin/context` (mục đổi công ty trong menu người dùng):
+
+```text
+# File: docs/src/content/docs/faifosuite/company-branch.md
+companies[]  -> đúng [company]; danh sách công ty gửi lên bị bỏ qua
+company      -> company đang làm việc, đọc và ghi
+branches[]   -> các branch được đọc, chỉ trong company đó
+branch       -> đúng một branch được ghi
+```
+
+`user.resolveSessionContext` và `user.prepareContext` luôn trả `companies = [company]`,
+kể cả khi User là thành viên nhiều công ty. `branch` bắt buộc nằm trong `branches` và
+thuộc `company`; khi đổi công ty mà danh sách branch gửi lên không có branch nào của
+công ty mới, phiên đọc mọi branch được cấp của công ty đó. Màn đổi công ty chọn branch
+gốc của công ty mới khi branch đang chọn thuộc công ty cũ. Engine tự stamp `companyId`/`branchId` cho model
+`company+branch`, không nhận hai field này từ payload.
+
+```mermaid
+%% File: docs/src/content/docs/faifosuite/company-branch.md
+sequenceDiagram
+  participant Browser
+  participant Session as Signed session
+  participant Resolver as user.resolveSessionContext
+  participant DB as PostgreSQL
+  participant Request
+
+  Browser->>Session: Cookie + selected context
+  Session->>Resolver: userId and cached selections
+  Resolver->>DB: live User, Company and Branch memberships
+  DB-->>Resolver: active rows only
+  alt account or every membership is invalid
+    Resolver-->>Session: null
+    Session-->>Browser: 401 and destroy session
+  else valid context
+    Resolver-->>Session: reconciled readable sets + write targets
+    Session->>Request: Scope
+    Request-->>Browser: response
+  end
+```
+
+Cookie chỉ cache lựa chọn gần nhất, không phải nguồn quyền. Resolver chạy ở mỗi
+request, vì vậy revoke membership, archive User, Company hoặc Branch có hiệu lực từ
+request kế tiếp trên mọi pod. Database session store cập nhật context bằng CAS
+`revision`, nên hai thao tác đổi context đồng thời không âm thầm ghi đè nhau.
+
+### Trang vẽ cho công ty cũ
+
+Các tab dùng chung một phiên. Khi tab B đổi công ty, tab A vẫn hiện dữ liệu công ty cũ, còn
+lệnh ghi của nó chạy trong công ty mới của phiên. Vì vậy mỗi lệnh ghi từ giao diện quản trị
+gửi kèm công ty mà màn đã được vẽ cho:
+
+| Đường ghi | Cách gửi |
+| --- | --- |
+| `fetch` cùng origin, khác `GET`/`HEAD` | Header `x-faifosuite-company`, shell tự thêm |
+| Form gốc của trình duyệt | Hỏi `POST /admin/context/check` trước, rồi shell gửi form bằng `fetch` với cùng header |
+| Form gốc mở kết quả ở tab khác (`target`) | Hỏi trước, rồi trình duyệt gửi kèm cookie sống 10 giây |
+
+`user.resolveUserSession` so giá trị này với company của phiên trước khi xét quyền, giữ khoá
+idempotency hay gọi handler. Khác nhau thì trả `409` với `message` là
+`user.workingCompanyChanged`; không có gì được ghi. Giá trị client gửi chỉ dùng để so, không
+chọn company và không cấp quyền. Trang giữ nguyên nội dung đang nhập và báo cần tải lại.
+
+Công ty gửi kèm đi theo màn đang hiển thị. Khi router chuyển màn, hoặc khi một lần đọc trả về
+sau khi công ty đổi, thanh đầu trang nhận tên và mã công ty mới (`GET /admin/context/check`),
+nên lưu tiếp từ đó không bị từ chối. Nếu đang có nội dung chưa lưu hoặc hộp thoại đang mở,
+trang giữ công ty cũ: form điền cho công ty cũ vẫn phải bị từ chối. Bản ghi mở thành hộp thoại
+trên trang của công ty cũ cũng gửi công ty mà thanh đầu trang đang hiện.
+
+Form gốc chỉ được gửi khi `POST /admin/context/check` trả `204`. Mất mạng hoặc câu trả lời khác
+thì form ở lại trang cùng nội dung đang nhập, và người dùng có nút gửi lại.
+
+Trang chỉ được rời đi khi lệnh ghi trả về chuyển hướng. Nếu công ty đổi sau lượt hỏi, chính lệnh ghi
+nhận `409` và form vẫn còn trên trang. Các câu trả lời khác: màn vẽ lại kèm lỗi thì thay vào shell,
+tệp đính kèm thì tải xuống, còn lại thì báo chưa rõ kết quả và không tự gửi lần hai.
+
+Request không gửi công ty (API ngoài, agent, tab mở từ bản cũ) chạy như trước. Lệnh đọc,
+đăng nhập, đăng xuất, `/admin/context` và `/flow/context` không bị chặn. Module có `POST` chỉ đọc hoặc giữ
+kết nối (cuộc gọi, realtime) gửi header rỗng để bỏ qua phép so.
+
+## Interface công khai
+
+### Company
+
+| Function | Mục đích |
+|---|---|
+| `company.listCompanies` | Danh sách có tên Partner thật, code, currency, trạng thái và root Branch |
+| `company.getCompany` | Company detail cùng toàn bộ Branch |
+| `company.saveCompany` | Tạo/cập nhật Company và tạo root nguyên tử |
+| `company.listBranches` | Liệt kê Branch theo Company |
+| `company.saveBranch` | Tạo/cập nhật Branch và kiểm tra cây |
+| `company.contextLabels` | Internal lookup tên Company/Branch cho backend shell |
+
+### User và session bridge
+
+| Function | Mục đích |
+|---|---|
+| `user.grantCompany` / `revokeCompany` | Company membership và root grant |
+| `user.grantBranch` / `revokeBranch` | Explicit Branch membership |
+| `user.setDefaultContext` | Đặt default Company/Branch hợp lệ |
+| `user.contextOptions` | Internal data cho context screen |
+| `user.prepareContext` | Internal actor-bound validation trước session CAS |
+| `user.resolveSessionContext` | Internal live reconciliation mỗi request |
+| `user.archiveCompany` / `archiveBranch` | Archive qua identity guards |
+
+Mọi lỗi nghiệp vụ trả `{field, code, params?}` và được dịch bằng catalog vi/en.
+
+## Giao diện quản trị
+
+`company_backend` cung cấp:
+
+- danh sách Company và filter archived;
+- form tạo/cập nhật Company;
+- cây pháp nhân;
+- danh sách, form tạo và form chi tiết Branch;
+- context screen chọn một Company/Branch để ghi và nhiều Company/Branch để đọc;
+- named selector trên topbar luôn hiển thị tên Company và tên/code Branch thật.
+
+Context mutation chỉ chấp nhận POST same-origin. Toàn bộ màn hình giữ locale trong
+link và đã được kiểm tra bằng trình duyệt thật ở desktop 1440×900, mobile 390×844,
+tiếng Việt và tiếng Anh.
+
+## Kiểm thử theo phạm vi
+
+Các test trực tiếp của cụm:
+
+```sh
+# Run from: /path/to/ketjs
+npm run build
+node --test \
+  .build/test/identity.test.js \
+  .build/test/session.test.js \
+  .build/test/identity-engine.test.js \
+  .build/test/company-branch.test.js \
+  .build/test/company-branch-e2e.test.js \
+  .build/test/backend-ui.test.js \
+  .build/test/faifosuite-i18n.test.js
+```
+
+PostgreSQL integration trong `test/pg-live.test.ts` chạy nhiều request đồng thời để
+xác nhận chỉ có một Company, một root Branch, một Company membership và một
+membership cho mỗi Branch. HTTP E2E đi qua login, cookie, permission, routes,
+context switch và live membership revocation.
+
+Theo `AGENT.md`, full suite không chạy cục bộ; CI chạy full suite khi PR target
+`develop`. Benchmark PostgreSQL phải chạy ngay trước mỗi commit.
+
+## Benchmark PostgreSQL
+
+`bench/identity-company.bench.ts` dựng schema và fixture trước, warm up từng phép
+đo, sau đó chỉ tính thời gian của function call bằng monotonic clock. Kết quả báo
+`p50`, `p95` và throughput; thời gian build, migration, seed và hash mật khẩu lúc
+tạo User không nằm trong mẫu.
+
+Ba workload chung được chạy trên cả `origin/develop` và code của PR:
+
+- list hai Company;
+- authenticate User có hai Company membership;
+- cấp lại cùng Company membership theo đường idempotent.
+
+Hai workload live session chỉ có ở code mới: resolve context ở mỗi request và
+validate context do User yêu cầu. Benchmark yêu cầu URL PostgreSQL tường minh:
+
+```sh
+# Run from: /path/to/ketjs
+KET_BENCH_PG=postgres://... npm run bench:company-identity
+```
+
+Baseline được nạp bằng `KET_BENCH_FAIFOSUITE_MODULE` trỏ tới bản build sạch của
+`origin/develop`, nên cùng benchmark, Node.js, engine, PostgreSQL và máy chạy được
+dùng cho hai phía. Chênh lệch trên ngưỡng được tối ưu hoặc giải trình trong PR.

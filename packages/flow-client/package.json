@@ -1,0 +1,93 @@
+{
+  "name": "faifosuite-flow-client",
+  "version": "0.4.0",
+  "description": "MIT Flow core client and extension contracts for FaifoSuite deployments.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faifoapp/faifosuite.git",
+    "directory": "packages/flow-client"
+  },
+  "homepage": "https://github.com/faifoapp/faifosuite#readme",
+  "bugs": {
+    "url": "https://github.com/faifoapp/faifosuite/issues"
+  },
+  "engines": {
+    "node": "^24.24.0 || >=26.15.0"
+  },
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./api": "./dist/api.mjs",
+    "./brand.css": "./dist/brand/brand.css",
+    "./extensions": "./dist/extensions.mjs",
+    "./server": "./dist/server-extensions.mjs",
+    "./access-model.mjs": "./dist/access-model.mjs",
+    "./api.mjs": "./dist/api.mjs",
+    "./audit-display.mjs": "./dist/audit-display.mjs",
+    "./command-search.mjs": "./dist/command-search.mjs",
+    "./content-layout.mjs": "./dist/content-layout.mjs",
+    "./custom-fields.mjs": "./dist/custom-fields.mjs",
+    "./catalog-contract.mjs": "./dist/catalog-contract.mjs",
+    "./document-access.mjs": "./dist/document-access.mjs",
+    "./document-tree.mjs": "./dist/document-tree.mjs",
+    "./documents.mjs": "./dist/documents.mjs",
+    "./extensions.mjs": "./dist/extensions.mjs",
+    "./first-run.mjs": "./dist/first-run.mjs",
+    "./getting-started.mjs": "./dist/getting-started.mjs",
+    "./i18n.mjs": "./dist/i18n.mjs",
+    "./screen-help.mjs": "./dist/screen-help.mjs",
+    "./index.mjs": "./dist/index.mjs",
+    "./messages.mjs": "./dist/messages.mjs",
+    "./mutation-feedback.mjs": "./dist/mutation-feedback.mjs",
+    "./navigation.mjs": "./dist/navigation.mjs",
+    "./notice.mjs": "./dist/notice.mjs",
+    "./operations-model.mjs": "./dist/operations-model.mjs",
+    "./operations.mjs": "./dist/operations.mjs",
+    "./organization.mjs": "./dist/organization.mjs",
+    "./paged-options.mjs": "./dist/paged-options.mjs",
+    "./project-catalogs.mjs": "./dist/project-catalogs.mjs",
+    "./project-setup.mjs": "./dist/project-setup.mjs",
+    "./routes.mjs": "./dist/routes.mjs",
+    "./server-extensions.mjs": "./dist/server-extensions.mjs",
+    "./shell-model.mjs": "./dist/shell-model.mjs",
+    "./setup-catalog.mjs": "./dist/setup-catalog.mjs",
+    "./sprint-cadence.mjs": "./dist/sprint-cadence.mjs",
+    "./task-assignees.mjs": "./dist/task-assignees.mjs",
+    "./task-autosave.mjs": "./dist/task-autosave.mjs",
+    "./task-composer.mjs": "./dist/task-composer.mjs",
+    "./task-relocation.mjs": "./dist/task-relocation.mjs",
+    "./task-order.mjs": "./dist/task-order.mjs",
+    "./timeline.mjs": "./dist/timeline.mjs",
+    "./workspace-overview.mjs": "./dist/workspace-overview.mjs",
+    "./workspace.mjs": "./dist/workspace.mjs",
+    "./command-contract.mjs": "./dist/command-contract.mjs",
+    "./navigation-host.mjs": "./dist/navigation-host.mjs",
+    "./production": "./dist/production-entry.mjs",
+    "./production-entry.mjs": "./dist/production-entry.mjs",
+    "./exchange-contract.mjs": {
+      "types": "./dist/exchange-contract.d.mts",
+      "default": "./dist/exchange-contract.mjs"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "atlas": "node atlas/server.mjs"
+  },
+  "dependencies": {
+    "faifo-design": "0.8.3",
+    "@faifoapp/ketjs-view": "1.2.0-rc.3",
+    "@faifoapp/ketjs": "1.2.0-rc.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "files": [
+    "dist",
+    "EXTENSIONS.md",
+    "NOTICE",
+    "API-CONTRACT.md",
+    "PROVENANCE.md"
+  ],
+  "private": true
+}

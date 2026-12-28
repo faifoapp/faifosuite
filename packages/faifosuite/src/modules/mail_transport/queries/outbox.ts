@@ -1,0 +1,116 @@
+import { desc, eq, from, ilike, inArray, likeLiteral, or } from '@faifoapp/ketjs'
+import type { Ctx } from '@faifoapp/ketjs'
+import { actor } from '../functions/shared.ts'
+
+/**
+ * What narrows the outbox: one delivery, a state, or text in the template's or the record's name.
+ * The rendered subject and body stay out of the search, as they stay out of the answer.
+ */
+export async function outboxMatches(ctx: Ctx, args: Record<string, unknown>) {
+  const D = ctx.table('mail_transport.Delivery')
+  const q = String(args.q ?? '').trim()
+  const matches = [
+    ...(args.id == null ? [] : [eq(D.id, args.id)]),
+    ...(args.state ? [eq(D.state, args.state)] : []),
+  ]
+  if (!q) return matches
+  const pattern = `%${likeLiteral(q)}%`
+  const T = ctx.table('mail_transport.Template')
+  const H = ctx.table('mail.Thread')
+  const M = ctx.table('mail.Message')
+  const [templates, threads] = await Promise.all([
+    ctx.db.all(
+      from(T)
+        .select(T.id)
+        .where(ilike(T.name, pattern, true)),
+    ),
+    ctx.db.all(
+      from(H)
+        .select(H.id)
+        .where(ilike(H.displayName, pattern, true)),
+    ),
+  ])
+  const messages = threads.length
+    ? await ctx.db.all(
+        from(M)
+          .select(M.id)
+          .where(
+            inArray(
+              M.threadId,
+              threads.map((row) => row.id),
+            ),
+          ),
+      )
+    : []
+  const ids = (rows: { id?: unknown }[]) => rows.map((row) => row.id)
+  return [...matches, or(inArray(D.templateId, ids(templates)), inArray(D.messageId, ids(messages)))]
+}
+
+export async function outboxRows(ctx: Ctx, args: Record<string, unknown>) {
+  actor(ctx)
+  const D = ctx.table('mail_transport.Delivery')
+  const rows = await ctx.db.all(
+    from(D)
+      .select(
+        D.id,
+        D.to,
+        D.state,
+        D.version,
+        D.attempts,
+        D.queuedAt,
+        D.updatedAt,
+        D.sentAt,
+        D.acceptedAt,
+        D.providerMessageId,
+        D.templateId,
+        D.templateVersion,
+        D.messageId,
+        D.lastError,
+      )
+      .where(...(await outboxMatches(ctx, args)))
+      .orderBy(desc(D.queuedAt), desc(D.id))
+      .offset(Math.max(0, Number(args.offset ?? 0)))
+      .limit(Math.max(1, Math.min(200, Number(args.limit ?? 100)))),
+  )
+  const templateIds = [...new Set(rows.flatMap((row) => (row.templateId ? [row.templateId] : [])))]
+  const T = ctx.table('mail_transport.Template')
+  const templates = templateIds.length
+    ? await ctx.db.all(from(T).select(T.id, T.name).where(inArray(T.id, templateIds)))
+    : []
+  const templateById = new Map(templates.map((row) => [String(row.id), row]))
+  const messageIds = [...new Set(rows.flatMap((row) => (row.messageId ? [row.messageId] : [])))]
+  const M = ctx.table('mail.Message')
+  const messages = messageIds.length
+    ? await ctx.db.all(from(M).select(M.id, M.threadId).where(inArray(M.id, messageIds)))
+    : []
+  const threadIds = [...new Set(messages.map((row) => row.threadId))]
+  const H = ctx.table('mail.Thread')
+  const threads = threadIds.length
+    ? await ctx.db.all(from(H).select(H.id, H.displayName).where(inArray(H.id, threadIds)))
+    : []
+  const threadById = new Map(threads.map((row) => [String(row.id), row]))
+  const messageById = new Map(messages.map((row) => [String(row.id), row]))
+  return {
+    deliveries: rows.map((row) => {
+      const message = messageById.get(String(row.messageId ?? ''))
+      return {
+        id: row.id,
+        to: row.to,
+        state: row.state,
+        version: row.version,
+        attempts: row.attempts,
+        queuedAt: row.queuedAt,
+        updatedAt: row.updatedAt,
+        sentAt: row.sentAt ?? null,
+        acceptedAt: row.acceptedAt ?? null,
+        providerMessageId: row.providerMessageId ?? null,
+        templateId: row.templateId ?? null,
+        templateVersion: row.templateVersion ?? null,
+        // A template may put reset links in the subject too. Never expose its snapshot.
+        failureCode: row.lastError ? 'E_MAIL_DELIVERY_FAILED' : null,
+        templateName: templateById.get(String(row.templateId ?? ''))?.name ?? null,
+        targetName: message ? (threadById.get(String(message.threadId))?.displayName ?? null) : null,
+      }
+    }),
+  }
+}

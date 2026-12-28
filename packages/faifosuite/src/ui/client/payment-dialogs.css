@@ -1,0 +1,562 @@
+/*
+ * Collect payment and refund dialogs on the sales order page.
+ * Uses only Faifo Design tokens and module-owned classes; never restyles any `data-ui` hook.
+ */
+
+.sale-pay-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--faifo-space-5);
+  min-width: 0;
+}
+
+.sale-pay-form p,
+.sale-pay-form dl,
+.sale-pay-form dd {
+  margin: 0;
+}
+
+.sale-pay-amount {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--faifo-space-2);
+}
+
+.sale-pay-label,
+.sale-pay-amount > label,
+.sale-pay-fieldset > legend {
+  padding: 0;
+  color: var(--faifo-color-ink-secondary);
+  font-size: var(--faifo-text-sm);
+  font-weight: var(--faifo-weight-medium);
+}
+
+.sale-pay-sums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--faifo-space-1) var(--faifo-space-5);
+  margin-bottom: var(--faifo-space-2);
+  font-size: var(--faifo-text-sm);
+}
+
+.sale-pay-sum-item {
+  display: flex;
+  gap: var(--faifo-space-2);
+}
+
+.sale-pay-sum-item dt {
+  color: var(--faifo-color-ink-secondary);
+}
+
+.sale-pay-sum-item dd {
+  color: var(--faifo-color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sale-pay-money {
+  display: flex;
+  align-items: baseline;
+  gap: var(--faifo-space-2);
+  padding: var(--faifo-space-2) var(--faifo-space-4);
+  border: var(--faifo-border-width-1) solid var(--faifo-color-line-strong);
+  border-radius: var(--faifo-radius-md);
+  background: var(--faifo-color-surface-subtle);
+  cursor: text;
+}
+
+.sale-pay-money:focus-within {
+  border-color: var(--faifo-color-accent);
+  box-shadow: 0 0 0 3px var(--faifo-color-accent-soft);
+}
+
+.sale-pay-money:has([aria-invalid="true"]) {
+  border-color: var(--faifo-color-danger);
+}
+
+.sale-pay-money input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--faifo-color-ink);
+  font: inherit;
+  font-size: 2rem;
+  line-height: 1.3;
+  font-weight: var(--faifo-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.sale-pay-money-suffix {
+  color: var(--faifo-color-ink-secondary);
+  font-size: 1.25rem;
+}
+
+.sale-pay-after {
+  color: var(--faifo-color-ink-secondary);
+  font-size: var(--faifo-text-sm);
+}
+
+.sale-pay-after[data-full="true"] {
+  color: var(--faifo-color-positive);
+}
+
+.sale-pay-error {
+  color: var(--faifo-color-danger);
+  font-size: var(--faifo-text-sm);
+}
+
+.sale-pay-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--faifo-space-2);
+}
+
+.sale-pay-chip {
+  height: 2.25rem;
+  padding-inline: var(--faifo-space-3);
+  border: var(--faifo-border-width-1) solid var(--faifo-color-line-strong);
+  border-radius: var(--faifo-radius-md);
+  background: var(--faifo-color-surface);
+  color: var(--faifo-color-ink);
+  font: inherit;
+  font-size: var(--faifo-text-sm);
+  cursor: pointer;
+}
+
+.sale-pay-chip:hover:not(:disabled) {
+  background: var(--faifo-color-surface-hover);
+}
+
+.sale-pay-chip:focus-visible {
+  outline: 2px solid var(--faifo-color-focus);
+  outline-offset: 2px;
+}
+
+.sale-pay-chip[aria-pressed="true"] {
+  border-color: var(--faifo-color-accent);
+  background: var(--faifo-color-accent-soft);
+  font-weight: var(--faifo-weight-semibold);
+}
+
+.sale-pay-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--faifo-space-2);
+}
+
+.sale-pay-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--faifo-space-2);
+}
+
+.sale-pay-tiles--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sale-pay-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--faifo-space-1);
+  min-height: 4rem;
+  padding: var(--faifo-space-2);
+  border: var(--faifo-border-width-1) solid var(--faifo-color-line-strong);
+  border-radius: var(--faifo-radius-md);
+  background: var(--faifo-color-surface);
+  color: var(--faifo-color-ink);
+  font-size: var(--faifo-text-sm);
+  text-align: center;
+  cursor: pointer;
+}
+
+.sale-pay-tile:not([data-off="true"]):hover {
+  background: var(--faifo-color-surface-hover);
+}
+
+.sale-pay-tile input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.sale-pay-tile:has(input:checked) {
+  border-color: var(--faifo-color-accent);
+  box-shadow: inset 0 0 0 1px var(--faifo-color-accent);
+  background: var(--faifo-color-accent-soft);
+  font-weight: var(--faifo-weight-semibold);
+}
+
+.sale-pay-tile:has(input:focus-visible) {
+  outline: 2px solid var(--faifo-color-focus);
+  outline-offset: 2px;
+}
+
+.sale-pay-tile[data-off="true"] {
+  border-style: dashed;
+  color: var(--faifo-color-ink-muted);
+  cursor: not-allowed;
+}
+
+.sale-pay-tile-sub {
+  display: block;
+  font-size: var(--faifo-text-xs);
+  font-weight: var(--faifo-weight-regular);
+}
+
+.sale-pay-more summary {
+  display: flex;
+  align-items: center;
+  gap: var(--faifo-space-2);
+  min-height: 2.25rem;
+  color: var(--faifo-color-ink);
+  font-size: var(--faifo-text-sm);
+  font-weight: var(--faifo-weight-medium);
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--faifo-radius-sm);
+}
+
+.sale-pay-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.sale-pay-more summary:focus-visible {
+  outline: 2px solid var(--faifo-color-focus);
+  outline-offset: 2px;
+}
+
+.sale-pay-more-chevron {
+  display: inline-flex;
+  transition: transform 150ms;
+}
+
+.sale-pay-more[open] .sale-pay-more-chevron {
+  transform: rotate(90deg);
+}
+
+.sale-pay-when {
+  margin-inline-start: auto;
+  color: var(--faifo-color-ink-secondary);
+  font-size: var(--faifo-text-sm);
+  font-weight: var(--faifo-weight-regular);
+}
+
+.sale-pay-more-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--faifo-space-4);
+  padding-top: var(--faifo-space-3);
+}
+
+.sale-pay-proof {
+  --sale-pay-proof-h: var(--faifo-control-height);
+  display: grid;
+  gap: var(--faifo-space-2);
+  min-width: 0;
+}
+
+.sale-pay-proof-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: var(--faifo-space-3);
+  min-width: 0;
+}
+
+.sale-pay-proof-photo {
+  display: grid;
+  gap: var(--faifo-space-1);
+  min-width: 0;
+}
+
+.sale-pay-or {
+  align-self: end;
+  line-height: var(--sale-pay-proof-h);
+  color: var(--faifo-color-ink-secondary);
+  font-size: var(--faifo-text-sm);
+}
+
+.sale-pay-pick,
+.sale-pay-shot {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--faifo-space-2);
+  width: 100%;
+  height: var(--sale-pay-proof-h);
+  border: var(--faifo-border-width-1) dashed var(--faifo-color-line-strong);
+  border-radius: var(--faifo-radius-md);
+  background: var(--faifo-color-surface);
+  color: var(--faifo-color-ink);
+  font: inherit;
+  font-size: var(--faifo-text-sm);
+}
+
+.sale-pay-pick {
+  justify-content: center;
+  padding-inline: var(--faifo-space-3);
+  cursor: pointer;
+}
+
+.sale-pay-pick:hover:not(:disabled) {
+  background: var(--faifo-color-surface-hover);
+}
+
+.sale-pay-pick:focus-visible,
+.sale-pay-shot-view:focus-visible,
+.sale-pay-link-btn:focus-visible {
+  outline: 2px solid var(--faifo-color-focus);
+  outline-offset: 2px;
+}
+
+.sale-pay-form[data-drag="true"] .sale-pay-pick,
+.sale-pay-form[data-drag="true"] .sale-pay-shot {
+  border-color: var(--faifo-color-accent);
+  background: var(--faifo-color-accent-soft);
+}
+
+.sale-pay-shot {
+  border-style: solid;
+  border-color: var(--faifo-color-accent);
+  padding-inline-end: var(--faifo-space-1);
+}
+
+.sale-pay-shot-view {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--faifo-space-2);
+  min-width: 0;
+  height: 100%;
+  padding: 0 0 0 var(--faifo-space-1);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+
+.sale-pay-shot-thumb {
+  flex: none;
+  width: calc(var(--sale-pay-proof-h) - var(--faifo-space-2));
+  height: calc(var(--sale-pay-proof-h) - var(--faifo-space-2));
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--faifo-radius-sm);
+}
+
+.sale-pay-shot-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sale-pay-link-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--faifo-color-ink);
+  font: inherit;
+  font-size: var(--faifo-text-sm);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.sale-pay-sources {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--faifo-space-2);
+}
+
+.sale-pay-source {
+  display: flex;
+  align-items: center;
+  gap: var(--faifo-space-3);
+  min-height: 3rem;
+  padding: var(--faifo-space-2) var(--faifo-space-3);
+  border: var(--faifo-border-width-1) solid var(--faifo-color-line-strong);
+  border-radius: var(--faifo-radius-md);
+  background: var(--faifo-color-surface);
+  color: var(--faifo-color-ink);
+  font-size: var(--faifo-text-sm);
+  cursor: pointer;
+}
+
+.sale-pay-source:hover {
+  background: var(--faifo-color-surface-hover);
+}
+
+.sale-pay-source:has(input:checked) {
+  border-color: var(--faifo-color-accent);
+  background: var(--faifo-color-accent-soft);
+}
+
+.sale-pay-source:has(input:focus-visible) {
+  outline: 2px solid var(--faifo-color-focus);
+  outline-offset: 2px;
+}
+
+.sale-pay-source input[type="checkbox"] {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--faifo-color-accent);
+}
+
+.sale-pay-source-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: var(--faifo-space-0-5);
+}
+
+.sale-pay-source-meta {
+  color: var(--faifo-color-ink-secondary);
+  font-size: var(--faifo-text-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sale-pay-source-amount {
+  flex: none;
+  font-weight: var(--faifo-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.sale-pay-reason {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--faifo-space-2);
+}
+
+.sale-pay-foot {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--faifo-space-4);
+  min-width: 0;
+}
+
+.sale-pay-foot-hint {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--faifo-color-ink-secondary);
+  font-size: var(--faifo-text-sm);
+  text-wrap: pretty;
+}
+
+.sale-pay-foot-actions {
+  display: flex;
+  flex: none;
+  gap: var(--faifo-space-2);
+}
+
+.sale-pay-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--faifo-layer-toast);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: center;
+  gap: var(--faifo-space-4);
+  padding: var(--faifo-space-5);
+  background: color-mix(in srgb, var(--faifo-color-canvas) 92%, transparent);
+}
+
+.sale-pay-lightbox[hidden] {
+  display: none;
+}
+
+.sale-pay-lightbox-img {
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: var(--faifo-radius-md);
+}
+
+.sale-pay-ref-cell {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--faifo-space-1);
+}
+
+@media (max-width: 767px) {
+  .sale-pay-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sale-pay-chips .sale-pay-chip {
+    height: 2.75rem;
+    flex: 1 0 auto;
+    white-space: nowrap;
+  }
+
+  .sale-pay-reason .sale-pay-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sale-pay-more summary {
+    min-height: 2.75rem;
+  }
+
+  .sale-pay-proof {
+    --sale-pay-proof-h: 2.75rem;
+  }
+
+  .sale-pay-proof-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--faifo-space-2);
+  }
+
+  .sale-pay-or {
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .sale-pay-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--faifo-space-3);
+  }
+
+  .sale-pay-foot-hint {
+    flex: none;
+  }
+
+  .sale-pay-foot-actions {
+    display: flex;
+    width: 100%;
+  }
+
+  .sale-pay-foot-actions > :last-child {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sale-pay-more-chevron {
+    transition: none;
+  }
+}

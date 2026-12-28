@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "packages",
+    "outDir": ".types",
+    "declaration": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "rewriteRelativeImportExtensions": true
+  },
+  "include": [
+    "packages/*/src/**/*",
+    "packages/website-client/client/**/*",
+    "packages/website-client/server/**/*"
+  ],
+  "exclude": [
+    "packages/*/dist",
+    "node_modules",
+    "packages/faifosuite/src/modules/backend/design/client/mermaid",
+    "packages/faifosuite/src/modules/backend/design/client/ket-chunk-*.mjs"
+  ]
+}

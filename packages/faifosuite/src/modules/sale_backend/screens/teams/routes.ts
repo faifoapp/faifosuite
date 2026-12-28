@@ -1,0 +1,22 @@
+import { text } from '@faifoapp/ketjs'
+import type { RouteEntry } from '@faifoapp/ketjs'
+import { adminClientPage } from '../../../backend/client-page.ts'
+import { teamContext } from './context.ts'
+import { TEAM_LIST_FN, TEAM_PATH, TEAM_READ_PATH, TEAM_SAVE_FN, teamContextPath } from './paths.ts'
+import { teamRead } from './read.ts'
+import { teamsPageView } from './shell.tsx'
+
+export const teamRoutes: Record<string, RouteEntry> = {
+  [TEAM_PATH]: (ctx) => async (url, req) => {
+    if (req.method !== 'GET') return text('GET', { status: 405 })
+    if (!(await ctx.allows(TEAM_LIST_FN, url, req))) return text('Forbidden', { status: 403 })
+    const create = await ctx.allows(TEAM_SAVE_FN, url, req)
+    return adminClientPage(ctx, url, req, {
+      title: 'sale_backend.team.title',
+      view: teamsPageView,
+      prepare: () => ({ href: url.href, create }),
+    })
+  },
+  [TEAM_READ_PATH]: teamRead,
+  [teamContextPath('{id}')]: teamContext,
+}

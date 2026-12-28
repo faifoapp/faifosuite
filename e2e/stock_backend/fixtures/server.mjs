@@ -1,0 +1,181 @@
+import { spawn } from 'node:child_process'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { callFn, compose, migrateOne, sqliteAdapter } from '@faifoapp/ketjs'
+import { faifosuite } from '../../../.build/apps/faifosuite/deployment.js'
+
+const root = resolve(fileURLToPath(new URL('../../..', import.meta.url)))
+const runtime = mkdtempSync(join(tmpdir(), 'ketjs-stock-inventory-e2e-'))
+const database = join(runtime, 'stock.sqlite')
+const modules = [...faifosuite.modules, ...(faifosuite.theme ? [faifosuite.theme] : [])]
+const manifest = compose(modules, { companies: true })
+const adapter = sqliteAdapter(database)
+const scope = {
+  company: 'default',
+  companies: ['default'],
+  branch: 'root:default',
+  branches: ['root:default'],
+}
+
+const call = async (name, input) => {
+  const result = await callFn(name, input, { adapter, manifest, scope })
+  if (result.value?.ok === false) throw new Error(`${name}: ${JSON.stringify(result.value.errors)}`)
+  return result.value
+}
+
+const seed = async () => {
+  await adapter.open()
+  await migrateOne(adapter, manifest)
+  await call('partner.savePartner', {
+    id: 'ket-company',
+    kind: 'company',
+    name: 'Công ty Cổ phần Kết Việt',
+    ref: 'KET',
+  })
+  await call('company.saveCompany', {
+    id: 'default',
+    code: 'KET',
+    partnerId: 'ket-company',
+    currency: 'VND',
+  })
+  await call('partner.savePartner', {
+    id: 'stock-admin-partner',
+    kind: 'person',
+    name: 'Quản trị kho',
+    email: 'stock-admin@ket.local',
+  })
+  await call('user.createUser', {
+    id: 'stock-admin',
+    login: 'admin',
+    password: 'stock-demo',
+    name: 'Quản trị kho',
+    partnerId: 'stock-admin-partner',
+    defaultCompanyId: 'default',
+    defaultBranchId: 'root:default',
+    superuser: true,
+  })
+  await call('user.grantCompany', {
+    id: 'stock-admin:default',
+    userId: 'stock-admin',
+    companyId: 'default',
+  })
+  await call('user.grantBranch', {
+    id: 'stock-admin:root:default',
+    userId: 'stock-admin',
+    branchId: 'root:default',
+  })
+  await call('uom.saveUnit', {
+    id: 'unit',
+    name: 'Cái',
+    relativeFactor: '1',
+    sequence: 10,
+    active: true,
+  })
+  await call('product.saveTemplate', {
+    id: 'stock-template',
+    name: 'Áo khoác kiểm kê FAIFOSUITE',
+    type: 'goods',
+    uomId: 'unit',
+    listPrice: '1299000',
+    saleOk: true,
+    purchaseOk: true,
+    defaultCode: 'STOCK-JACKET',
+    barcode: '8938500000201',
+  })
+  await call('stock.configureProduct', {
+    templateId: 'stock-template',
+    isStorable: true,
+    tracking: 'none',
+  })
+  await call('stock.saveWarehouse', {
+    id: 'wh',
+    name: 'Kho trung tâm',
+    code: 'WH',
+    receptionSteps: 'one_step',
+    deliverySteps: 'ship_only',
+  })
+  await call('stock.saveLocation', {
+    id: 'inventory',
+    name: 'Điều chỉnh kiểm kê',
+    usage: 'inventory',
+  })
+  await call('stock.adjustInventory', {
+    id: 'opening-balance',
+    productId: 'stock-template:default',
+    locationId: 'wh:stock',
+    inventoryLocationId: 'inventory',
+    countedQuantity: '12',
+    productUomId: 'unit',
+  })
+  await call('stock.createPicking', {
+    id: 'transfer-review',
+    name: 'WH/OUT/REVIEW',
+    pickingTypeId: 'wh:outgoing',
+    scheduledDate: '2026-08-21T08:30:00.000Z',
+  })
+  await call('stock.addMove', {
+    id: 'move-review',
+    name: 'Áo khoác xuất kho',
+    pickingId: 'transfer-review',
+    productId: 'stock-template:default',
+    productUomId: 'unit',
+    productUomQty: '3',
+  })
+  // K40: an overdue delivery of more than the warehouse holds, so the forecast runs short from today.
+  await call('stock.createPicking', {
+    id: 'forecast-late',
+    name: 'WH/OUT/LATE',
+    pickingTypeId: 'wh:outgoing',
+    scheduledDate: '2026-01-05T03:00:00.000Z',
+  })
+  await call('stock.addMove', {
+    id: 'move-forecast-late',
+    name: 'Áo khoác giao trễ',
+    pickingId: 'forecast-late',
+    productId: 'stock-template:default',
+    productUomId: 'unit',
+    productUomQty: '20',
+  })
+  await call('stock.confirmPicking', { id: 'forecast-late' })
+  await adapter.close()
+}
+
+await seed()
+const child = spawn(
+  process.execPath,
+  [
+    'node_modules/@faifoapp/ketjs/dist/cli.js',
+    'serve',
+    '--workspace',
+    '.build/ket.workspace.js',
+    '--port',
+    process.env.E2E_PORT ?? '4173',
+  ],
+  {
+    cwd: root,
+    stdio: 'inherit',
+    env: {
+      ...process.env,
+      KET_SQLITE: database,
+      KET_SECRET: 'stock-inventory-e2e-secret',
+      KET_LOCALE: 'vi',
+      KET_FALLBACK_LOCALE: 'vi',
+    },
+  },
+)
+
+let stopping = false
+const stop = (signal) => {
+  if (stopping) return
+  stopping = true
+  child.kill(signal)
+}
+
+process.on('SIGINT', () => stop('SIGINT'))
+process.on('SIGTERM', () => stop('SIGTERM'))
+child.on('exit', (code) => {
+  rmSync(runtime, { recursive: true, force: true })
+  process.exit(code ?? 0)
+})
