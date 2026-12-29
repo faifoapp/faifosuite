@@ -54,8 +54,11 @@ Paths in the tables are relative to these roots:
 - Record context belongs in one aside, not repeated in the shell rail.
 - A table navigates through its rows, with one keyboard link per record and no row action buttons.
   Selection is separate from navigation, and bulk commands are collection controls outside the table.
-- Collection controls sit in `ListChrome` above the body, including the result context and `pager`.
-  Do not add a pagination panel in `ListPage.footer`; prefer the visible record range with previous
+- Collection controls sit in `ListChrome` above the body. Where the pager goes depends on how the
+  list is built. A list of client islands ([Choose the list engine](#choose-the-list-engine)) draws it
+  as the `pager` of a `ListChrome` in its footer island, passed to `ListPage.footer`, as
+  `rowListIslands` does. A list without islands puts `pager` in the `ListChrome` above the body and
+  adds no pagination panel below the table. Either way, prefer the visible record range with previous
   and next.
 
 ### Choose the list engine
