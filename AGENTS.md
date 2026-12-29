@@ -7,6 +7,13 @@ It is the single repository source for component selection, typography, spacing,
 surface/border levels, responsive behavior and UI verification. When invoked, it
 has priority over other repository design guidance. Do not duplicate its rules here.
 
+What this repository adds is owned by two pages; read the one that applies:
+
+- [Screen patterns](docs/src/content/docs/faifosuite/screen-patterns.md): page pattern,
+  page frame, collections, files, reading, writing, caching and the way back.
+- [Design system](docs/src/content/docs/faifosuite/design-system.md): the installed
+  package, ownership between it and the modules, and its APIs.
+
 ## Source and release ownership
 
 - Product source is developed in this repository; changes go through pull requests into `integration`.
@@ -34,10 +41,10 @@ has priority over other repository design guidance. Do not duplicate its rules h
 ## Working rules
 
 - Everything written into the repository or onto GitHub is in English: branch names, commit messages, pull request titles and descriptions, review comments, and issue comments. Vietnamese remains correct for product strings, user-facing copy, and the handoff documents written for a specific team; conversation with a maintainer follows whatever language they are using.
-- Branch names must start with `feat/` or `fix/`. Do not use agent-specific prefixes such as `claude/` or `codex/`.
+- Branch names are `<prefix>/<topic>`, with the prefix `feat`, `fix`, `chore`, `docs`, `refactor`, `test` or `release` (`release/<version>`, see [RELEASING.md](RELEASING.md)). Do not use agent-specific prefixes such as `claude/` or `codex/`.
 - Develop and test in the same scope: while implementing a change, run the targeted tests for the package, module, screen, or flow being changed.
-- Feature pull requests carry no CI apart from `permission coverage` (into `develop`). Before pushing, run the tests for the part you changed — including its live-Postgres tests when it has them — plus the quality contracts in `verify.yml` (format, lint, terminology, build, zero-dep, UI, staff-channel, Channel API, doc snippets, types), and list the commands and results in the pull request description. Re-run them after review changes or a rebase.
-- Do not run the full test suite as part of routine local development. The HTTP and unit suite (`test/*.test.ts`) runs in CI on the promotion pull request from `integration` into `develop` and on the release pull request into `master`, and gates the merge. The browser suites (`test/browser/`, `e2e/`, the `tools/*-browser-e2e.ts` runners) are not a merge gate while the product settles: `browser.yml` runs them every four hours on `integration` and `develop` when the head moved; read its result before merging. A test that drives a browser goes in `test/browser/`, never `test/`; `test/ci-test-groups.test.ts` fails a gate test that starts one. A Playwright module under `e2e/<module>/` also needs its line in the `playwright` matrix of `browser.yml` (the same test compares the two), and its specs wait for `globalThis.__ketNavigation` after navigating, not for `load`; see `e2e/README.md`.
+- Feature pull requests carry no CI apart from `permission coverage` (into `develop`). What to run before pushing is set by [Local verification scope](#local-verification-scope); list the commands and results in the pull request description, and re-run them after review changes or a rebase.
+- The HTTP and unit suite (`test/*.test.ts`) runs in CI on the promotion pull request from `integration` into `develop` and on the release pull request into `master`, and gates the merge. The browser suites (`test/browser/`, `e2e/`, the `tools/*-browser-e2e.ts` runners) are not a merge gate while the product settles: `browser.yml` runs them every four hours on `integration` and `develop` when the head moved; read its result before merging. A test that drives a browser goes in `test/browser/`, never `test/`; `test/ci-test-groups.test.ts` fails a gate test that starts one. A Playwright module under `e2e/<module>/` also needs its line in the `playwright` matrix of `browser.yml` (the same test compares the two), and its specs wait for `globalThis.__ketNavigation` after navigating, not for `load`; see `e2e/README.md`.
 - Every style change must be verified in a real browser at desktop and mobile widths for every affected locale and screen state. Check horizontal gaps between adjacent controls, vertical spacing at header/tab/body boundaries, identical body padding across sibling tabs, overflow, and that hidden or empty elements occupy zero layout space. Record or update visual evidence before considering the style work complete.
 - Every behavior, public contract, configuration, workflow, or architecture change must update the corresponding documentation in the same change. Use the documentation index below to find the owning page; update every affected page when a change crosses boundaries.
 - All new or updated documentation pages belong under `docs/src/content/docs/`; never add documentation Markdown at the root of `docs/`. `docs/README.md` is reserved for maintaining the docs application, and existing root-level Markdown is legacy material to migrate into the content collection rather than extend.
@@ -45,14 +52,19 @@ has priority over other repository design guidance. Do not duplicate its rules h
 
 ## Local verification scope
 
+- Before pushing, run the commit checks of `.githooks/pre-commit` (the hook does this on every
+  commit) and the tests related to what you changed, including its live-Postgres tests when it
+  has them. The `verify.yml` quality contracts are gated by CI; run one locally when your change
+  touches what it checks, such as `npm --prefix docs run check:snippets` for documentation or the
+  types check for TypeScript.
 - Before running local verification, identify the deployment being worked on from the task and its application composition. For consumer work in Két Việt, use that consumer deployment as the boundary in both repositories. A feature/module name or a CI test group is not itself a deployment. Use established task context; if the deployment is still ambiguous, ask before running deployment-dependent tests.
 - Run only focused tests for the changed behaviour and its directly affected dependencies within that deployment. Do not run other deployments' suites merely because they share the repository, an image, a dependency, or an aggregate test script.
 - Inspect scripts before invoking them. Do not run repository-wide `npm test`, `npm run check`, `npm run verify`, all-group test commands, or CI full-suite workflows locally by default. `test:group` is appropriate only when the whole group fits the task's deployment scope; otherwise select explicit test files. Do not fall back to a full suite when a scoped command is missing.
 - Scope compilation, type checks, lint, and browser verification to the same work where supported. If a tool requires a broader build or check, report that limitation and distinguish it from running tests; do not silently expand local verification to unrelated deployments.
 - For shared runtime/design-system changes, run focused producer contract tests and the affected behaviour in the current deployment. Keep the design inventory/governance checks in the skill when their public contract changes; they do not authorize full runtime regression. Cross-deployment regression belongs to the develop gate unless the user explicitly requests broader local verification.
-- Documentation-only changes need a diff/content check, not a runtime test suite. Once the scoped checks pass, do not broaden or repeat them without a new change or a specific unresolved failure in scope.
+- Documentation-only changes need a diff/content check and `check:snippets`, not a runtime test suite. Once the scoped checks pass, do not broaden or repeat them without a new change or a specific unresolved failure in scope.
 - Report the deployment, commands/checks run, results, and anything not verified. A local scoped pass is not a full-suite pass. Out-of-scope failures must be reported without turning this task into unrelated repairs.
-- Preserve the existing branch policy: integration has no CI; promotion to develop owns the broad verification gate. That gate is the HTTP and unit suite; browser suites run on the schedule in `browser.yml` and are not a merge gate. Do not move that gate into local work or change CI to compensate for scoped local testing.
+- Preserve the existing branch policy: integration has no CI, except that a push changing `browser.yml` runs the browser lane, which gates nothing; promotion to develop owns the broad verification gate. That gate is the HTTP and unit suite; browser suites run on the schedule in `browser.yml` and are not a merge gate. Do not move that gate into local work or change CI to compensate for scoped local testing.
 - These local verification rules apply to work spanning both KétJS and Két Việt; keep the same deployment boundary across repositories. A broader local run requires an explicit user request.
 
 ## Mandatory FaifoSuite handler and screen organization
@@ -65,32 +77,6 @@ has priority over other repository design guidance. Do not duplicate its rules h
 - Do not call another handler directly for internal code reuse. The narrow exception is an explicitly documented, publicly exported function spec for composition within one transaction, such as `pricingFunctionSpecs.priceFor` or `accountFunctionSpecs.quoteLine`. Consumers must preserve its input/output contract, declare all effects, and use the caller's authorized context and scope. User-facing routes still use `ctx.call()`. Replacing this extension contract requires a compatible public service and a released version before private consumers migrate.
 - When editing a routed business screen or its route, move the complete affected screen into its own `screens/<screen>/` directory and write its composition in JSX. This applies regardless of the current name, including `screen.ts`, `screen.tsx`, `screens.ts`, `screens.tsx`, `routes.ts`, and `routes.tsx`. Route files contain only declarations/adapters, never JSX, view builders, or screen-specific rendering logic; `screens/index.ts` only exports.
 - Shared response/frame helpers such as `modules/backend/screen.ts` are infrastructure, not legacy business screens. Keep using them for locale, session/frame context, and document/fragment responses. API/webhook handlers and public website theme pipelines are not routed business screens; do not add an admin shell to a portal or kiosk while organizing its JSX components.
-
-## Design system contract
-
-- The public `faifo-design` package (repository `ketvietlab/faifo-design`, installed from npm at an exact version) is the single source of truth for FaifoSuite UI tokens, typography, primitives, layouts, patterns, and `data-ui` contracts. Use `npm run design:system` to inspect the canonical catalogue.
-- Every new or modified FaifoSuite UI must consume the design system before introducing local components or CSS. Inter is the canonical UI typeface; colour, spacing, density, radius, shadow, and motion must come from design-system tokens.
-- FaifoSuite modules own business data, translated labels, routes, and domain behaviour. Reusable presentation belongs in faifo-design, which must remain domain-neutral and depend only on `@faifoapp/ketjs-view`.
-- Do not create or retain parallel token scales, generic primitives, or copied component styles. When a reusable capability is missing, add it to the design system first, expose its states in the catalogue, and then migrate the consuming UI.
-- Group content with unframed `Section`, `Stack` and `Grid`. `DataTable`, `Metric` and `ContentCard` already own their surfaces; do not nest them inside `Surface` or another card. Record context belongs in one aside, not duplicated in the shell rail.
-- Section headings have no bottom border or divider padding in any page pattern. Separate sections with layout gaps, not implicit section borders or page-specific heading overrides. Dividers must be explicit where content requires them.
-- For titled form/table blocks, keep the title inside their owning surface: `Surface title` + `RecordForm`, or `DataTable title`. These headings use `--faifo-text-xl` (18px). A titled table owns a single panel with 12px inset (the sales demo card) and an unframed inner viewport; consumers must not add another `Surface` around it. Plain tables and unframed section headings remain available.
-- The connected sales demo uses `data-presentation="grouped"`: grey canvas, grey page chrome and white working groups, with a grey FaifoSuite sidebar in light mode. Keep one visible boundary per independent working group. The record aside is one continuous white region with unframed subsections; Kanban retains separate record cards. Do not apply this opt-in presentation globally or wrap whole pages in cards.
-- Tables navigate through the row, with one keyboard link per record. Do not add row action buttons. Keep selection separate from navigation and place bulk commands in collection controls outside the table.
-- Collection controls belong in `ListChrome` above the body, including result context and `pager`. Do not put a separate pagination panel below the table in `ListPage.footer`; prefer the visible record range with previous/next navigation.
-- Field labels always sit above their control at every width, with help/errors under the control; only a lone checkbox, and a switch from tablet width in a column wider than 28rem, keep the label beside the control. Do not reintroduce left-hand labels; only the number of fields per row may collapse. Check the containing panel width, not only the viewport. Canvas workspaces preserve spatial columns with local horizontal scrolling on small screens.
-- Every design-system component or visual-state change requires contract/unit coverage plus browser E2E at desktop and mobile widths. Read the generated visual evidence before handoff and never commit that evidence.
-- When touching legacy FaifoSuite UI, bring the affected surface onto the design-system contract within the same change; unrelated screens do not require a big-bang migration.
-
-### Mandatory FaifoSuite page design
-
-- `docs/src/content/docs/faifosuite/screen-patterns.md` is the one standard for a screen's pattern, file names, read, write, form, cache and way back. Read it before adding or changing a screen.
-- Every routed FaifoSuite administration screen must use exactly one canonical full-page pattern: `ListPage` for collections and result sets, `RecordPage` for create/edit/detail/workflow around one durable subject, or `WorkspacePage` for dashboards and operational surfaces. Use `layout="canvas"` only for horizontally spatial work such as boards, maps, timelines, floor plans, and KDS. Do not introduce another full-page pattern.
-- `FormPage`, `DashboardPage`, and `BoardPage` are compatibility adapters only. Do not add new consumers. `Framed` is deprecated and must not appear in production screen code.
-- Application screens must use the FaifoSuite page boundary so navigation and organisation context come from `Frame`. The shell location band owns company context; operational pages do not render breadcrumbs or a page context band. Every operational page renders one identity header. Disable the shell topbar when the page owns that identity; never render duplicate page titles or rebuild breadcrumbs inside a module.
-- Canonical page titles are 24px on desktop and 16px at the compact breakpoint, with tight `1.2` line height. Descriptions use normal `1.45` line height. Title-to-description spacing is the heading's 4px gap; do not add per-pattern title, subtitle, eyebrow, or subline margins.
-- Canonical page headers use `var(--faifo-space-4) var(--faifo-page-padding-x)` on desktop and `var(--faifo-space-4) var(--faifo-space-4) var(--faifo-space-3)` at the compact breakpoint. The application `[data-ui="content"]` must not add padding around these patterns. A dense operational list body begins with `var(--faifo-space-2)` top padding.
-- These measurements belong to faifo-design; modules must not override them locally. Any intentional change must update all canonical patterns, their compatibility adapters, contract tests, catalogue specimens, desktop/mobile browser coverage, and affected locales in the same change.
 
 ## Documentation index
 

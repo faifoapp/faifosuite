@@ -11,6 +11,19 @@ Design guidance is maintained only in [Faifo Design](https://github.com/ketvietl
 Install it with `npx faifo-design-skill@latest`. This page documents
 APIs and runtime delivery; it does not define a competing visual rulebook.
 
+## Using the package
+
+- FaifoSuite installs `faifo-design` from npm at an exact version. The package stays domain-neutral
+  and depends only on `@faifoapp/ketjs-view`; a missing reusable capability is added there, with its
+  catalogue states, before FaifoSuite consumes it.
+- A change to FaifoSuite UI brings the affected surface onto the current contract in the same change;
+  unrelated screens need no migration.
+- The connected sales demo opts into `data-presentation="grouped"`: grey canvas and page chrome,
+  white working groups and, in light mode, a grey sidebar. It keeps one visible boundary per working
+  group, a continuous white record aside and separate Kanban cards. Do not apply it globally or wrap
+  whole pages in cards.
+- Visual evidence from browser checks is read before handoff and never committed.
+
 Porto Faifo Sans supplies the interface and display roles, and Porto Faifo Mono
 supplies the monospace role. Both cover Vietnamese and ₫. Inter 4.1 is included
 as a sans fallback. The OFL-licensed fonts and their pinned sources live in

@@ -18,10 +18,10 @@ pass.
 
 ## Commit checks
 
-`npm ci` installs a pre-commit hook. It runs `tools/precommit.mjs` on the staged files: formatting,
-lint and terminology on every commit, and the design-system inventory and governance audits when a
-change touches what they read. The development source in Két Việt runs the same file, so a tree it
-accepts passes this repository's hook too. To check the whole tree the way CI does:
+`npm ci` installs a pre-commit hook. `.githooks/pre-commit` runs `tools/precommit.mjs` on the staged
+files: formatting, lint and terminology. What else to run before pushing is set by
+[Local verification scope](AGENTS.md#local-verification-scope). To run the hook's checks on the whole
+tree:
 
 ```sh
 # Run from: /path/to/faifosuite
@@ -30,7 +30,8 @@ npm run precommit -- --all
 
 ## Branches and releases
 
-Changes land through pull requests into `integration`. The branch flow is `integration` → `develop` →
+Changes land through pull requests into `integration`, from branches named as
+[AGENTS.md](AGENTS.md#working-rules) says. The branch flow is `integration` → `develop` →
 `master`. Integration has no full CI; promotion and release pull requests run the broad verification
 gate. [RELEASING.md](RELEASING.md) describes package checks, credentials, versioning and retrying a
 partial publication.
