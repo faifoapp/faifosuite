@@ -11,7 +11,8 @@ has priority over other repository design guidance. Do not duplicate its rules h
 
 - Product source is developed in this repository; changes go through pull requests into `integration`.
 - `UPSTREAM.json` records the origin of the first import. Do not update it or export over this tree.
-- Use the branch and publishing flow in [RELEASING.md](RELEASING.md).
+- Use the branch and publishing flow in [RELEASING.md](RELEASING.md); build and commit checks are in
+  [CONTRIBUTING.md](CONTRIBUTING.md).
 - KetJS is an npm dependency, not source owned by this workspace.
 
 ## Engineering boundaries

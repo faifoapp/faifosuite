@@ -1,54 +1,17 @@
 # FaifoSuite
 
-Native record dialogs default to confirming changed drafts before closing.
-`RecordDialog.discardPolicy: 'allow'` opts a non-persistent preview out of that
-confirmation. It applies only to that dialog; parent record drafts and ordinary
-editing/planning dialogs retain their existing guard. `RecordFieldForm.dirty`
-keeps its structural-edit meaning and is not a close-policy switch.
-
-Composable business modules and UI built on the public KetJS contracts. FaifoSuite includes backend,
-website, commerce, collaboration, accounting, inventory, CRM, and hospitality modules.
+FaifoSuite is a set of composable business modules (ERP) for Node.js, built on
+[KetJS](https://github.com/ketvietlab/ketjs): commerce, accounting, inventory, CRM, website,
+collaboration and hospitality, with the backend screens to run them.
 
 > FaifoSuite 0.x is preview software. Business contracts and migrations may change before 1.0.
 
-Native record commands may declare `clearRecordDrafts` to consume only named
-fields after all command steps succeed. Inline commands preserve other header
-or section drafts; child dialogs consume the declared parent fields. Omitting
-the option retains the existing full record-draft reset for record submissions.
-A dialog that saves a value the record form also shows names that field, so the
-form shows what was saved rather than what it held when the dialog opened. The
-option may be a function of the submitted context when the field depends on the
-dialog's subject, such as the row it edits. Failed commands preserve drafts.
+## Requirements
 
-Record contexts provide the optional, compatible `draftCheckedValues(name)` API
-to read captured checkbox/radio selections in the current record or child-dialog
-layer, including choices on unmounted pages. It returns a fresh readonly array;
-`draftChecked(name, value, fallback)` keeps its existing behavior. Paged selectors
-may submit hidden inputs for captured selections outside the visible page, once
-per value. `RecordStateTrigger.resetFields` and command `clearRecordDrafts` clear
-every checkbox value of each named field, preserving similarly named fields and
-drafts in other layers. This does not select unseen rows or bypass server validation.
+- Node.js 24.x (24.24.0 or later) or Node.js 26.15.0 or later, using ES modules.
+- A database: SQLite (the default), or PostgreSQL 17, 18 or 19.
 
-Record sheets defer Escape and Tab to an open native dialog, including the
-screen HelpDrawer, and ignore already handled keyboard events. Closing Help
-returns focus to its trigger and preserves the record draft; it must not also
-open the record's discard confirmation.
-
-VariantEditor bounds automatic combination previews and bulk generation to 256
-combinations before allocation. Larger selections show a translated warning and
-retain manual row creation. Potential combinations are not saved SKU records;
-rows become records only after explicit generation/selection and a successful save.
-
-Informational `no_variant` attributes do not define additional SKUs. When they
-are the only selected attributes and the editor has no variant rows, the empty
-state explains that the product retains its own SKU. Hosts may supply
-`noExtraVariants` and `noExtraVariantsHint` labels; older label sets fall back to
-the existing empty-state and informational copy. The Commerce mock projection
-must not remove the base SKU merely because descriptive lines were saved.
-
-Native record submission belongs to its closest `ket-island` host. The record
-runtime defers forms owned by nested islands, so an inline editor's submit cannot
-also run a parent command or replace the record URL/context.
+## Create an application
 
 ```bash
 npx -y faifosuite@latest new my_suite
@@ -64,11 +27,11 @@ insecure; `npm start` does not create it.
 `npm run dev` signs sessions with a temporary key, so a restart signs everyone out. `npm start` and
 `faifosuite serve` without `--dev-admin` refuse to run until `KET_SECRET` holds one stable random value.
 
-FaifoSuite 0.4.0 requires Node.js 24.x (24.24.0 or later) or Node.js 26.15.0 or later.
+`new` creates a `commerce` application. Pass `--deployment hospitality` or `--deployment office` for
+another product. The generated application uses SQLite; to use PostgreSQL, your deployment opens the
+store with [`@faifoapp/ketjs-postgres`](https://github.com/faifoapp/faifosuite/blob/master/docs/src/content/docs/ketjs/deployment.md#postgresql).
 
-Databases: SQLite (the default) or PostgreSQL 17, 18 and 19.
-
-To install the release candidate for use with selected modules:
+## Use modules in your own application
 
 ```bash
 npm install faifosuite@0.4.0 @faifoapp/ketjs@1.2.0-rc.3 @faifoapp/ketjs-view@1.2.0-rc.3
@@ -78,18 +41,25 @@ npm install faifosuite@0.4.0 @faifoapp/ketjs@1.2.0-rc.3 @faifoapp/ketjs-view@1.2
 import { product, sale, stock } from 'faifosuite'
 ```
 
-FaifoSuite is intentionally a normal third-party consumer of `@faifoapp/ketjs`; repository audits prevent it
-from importing framework internals.
+| Entry | Contents |
+| --- | --- |
+| `faifosuite` | Business modules |
+| `faifosuite/deployment` | Ready-made `commerce`, `hospitality` and `office` deployments |
+| `faifosuite/ui` | Backend UI building blocks |
+| `faifosuite/website-client` | Public website client |
+| `faifosuite/flow-ui` | Flow presentation components |
+| `faifosuite/flow-client` | Flow application client |
 
-See the [FaifoSuite quick start](https://github.com/faifoapp/faifosuite/blob/master/docs/src/content/docs/faifosuite/quick-start.md)
-for configuration and secure administrator provisioning.
+FaifoSuite is a normal third-party consumer of `@faifoapp/ketjs`: repository audits prevent it from
+importing framework internals.
 
-Native `FormField` text/number inputs support `readOnly: true`: the input remains in form submission while preventing edits. Use `disabled` for unavailable controls and supply their immutable value explicitly where a native command needs it.
+## Documentation
 
-A routed screen supplies its `HelpDrawer` through `Frame.extras["screen.help"]`. The shell places it inside `backend.content` and the design-system scope on both document and fragment renders. Do not append a guide outside an already rendered shell.
+- [Quick start](https://github.com/faifoapp/faifosuite/blob/master/docs/src/content/docs/faifosuite/quick-start.md): deployments, demo data and secure
+  administrator provisioning
+- [Developer guides](https://github.com/faifoapp/faifosuite/blob/master/docs/src/content/docs/faifosuite/index.md)
+- [Source and issues](https://github.com/faifoapp/faifosuite)
 
-Hospitality collection definitions may declare `columns[].values` as raw enum → message-key mappings. The server translates these into `words["value.<field>.<enum>"]`; the client keeps the raw read DTO and falls back to its raw text for unknown values. Private consumers own their provider enums and messages.
+## License
 
-Hospitality collections can declare disjoint `prioritySort` buckets and grouped public `stateGroups` with `stateAliases` for old URLs. Counts and page offsets use scoped database queries; priority reads fetch only the requested page, sort ties by ID and include unknown states at the tail. Page `sorts` choices use the existing collection navigation/paging store; column labels may be qualified message keys and `searchLabel` is localized by the page owner. Private enrichment is batched over only the selected page and must preserve DTO privacy.
-
-Collection click interception must exclude the declared `recordParam`, as well as native record/create/dialog links; only list query navigation belongs to the paged store. Search placeholder/accessibility text can be specific to a page while the submit label remains the short shared Search action.
+MIT. Third-party notices are included with the components that need them.

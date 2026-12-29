@@ -200,6 +200,14 @@ the input.
 use sections and neutral body containers instead of adding another `main`; optional contextual rails
 use a labelled `aside`. This keeps the primary reading region unambiguous for assistive technology.
 
+Native `FormField` text and number inputs support `readOnly: true`: the input stays in the form
+submission while preventing edits. Use `disabled` for an unavailable control, and supply its immutable
+value explicitly where a native command needs it.
+
+A routed screen supplies its `HelpDrawer` through `Frame.extras["screen.help"]`. The shell places it
+inside `backend.content` and the design-system scope on both document and fragment renders. Do not
+append a guide outside an already rendered shell.
+
 ## Islands
 
 An island declares a validated prop contract, a stable identity key, server view, and client export.

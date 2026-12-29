@@ -1,8 +1,0 @@
-{
-  "extends": "./tsconfig.build.json",
-  "include": [
-    "test/flow-native-team-read.test.ts",
-    "test/flow-native-grant-read.test.ts",
-    "test/flow-native-access-list.test.ts"
-  ]
-}

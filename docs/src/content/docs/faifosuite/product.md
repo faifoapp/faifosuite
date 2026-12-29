@@ -264,6 +264,17 @@ variants opaque ids. A combination that is no longer valid leaves the setup as d
 [Variant lifecycle](#variant-lifecycle). Variants carrying a `manual:`, `archived:` or `pending:` marker
 are left alone.
 
+`VariantEditor` limits automatic combination previews and bulk generation to 256 combinations, checked
+before allocation. A larger selection shows a translated warning and keeps manual row creation.
+Potential combinations are not saved SKU records: a row becomes a record only after explicit
+generation or selection and a successful save.
+
+`no_variant` attributes are informational and define no additional SKUs. When they are the only
+selected attributes and the editor has no variant rows, the empty state says that the product keeps its
+own SKU. Hosts may supply the `noExtraVariants` and `noExtraVariantsHint` labels; older label sets fall
+back to the existing empty-state and informational copy. A mock or projection must not remove the base
+SKU merely because descriptive lines were saved.
+
 A variant has no name of its own. It *is* its combination, so the name is derived from the attribute
 values rather than stored, and `listVariants` and `getVariant` return it alongside `values`. The
 values follow the product's line order (attribute sequence, then attribute name), so every variant of

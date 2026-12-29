@@ -11,10 +11,10 @@ Suite modules use the same public KetJS and KetJS View package boundaries availa
 Clone the repository, switch to the development branch, and install the locked dependencies:
 
 ```bash
-# Run from: /path/to/ketjs
-git clone https://github.com/ketvietlab/ketjs.git
-cd ketjs
-git switch develop
+# Run from: /path/to/projects
+git clone https://github.com/faifoapp/faifosuite.git
+cd faifosuite
+git switch integration
 npm ci
 npm run build
 ```
@@ -22,7 +22,7 @@ npm run build
 Start the composed repository application with file watching:
 
 ```bash
-# Run from: /path/to/ketjs
+# Run from: /path/to/faifosuite
 npm run dev
 ```
 
@@ -33,7 +33,7 @@ packaged SQLite default is `.ket/faifosuite.db`.
 Run a focused test after the first build:
 
 ```bash
-# Run from: /path/to/ketjs
+# Run from: /path/to/faifosuite
 npm run test:one -- test/partner-e2e.test.ts
 ```
 
@@ -99,7 +99,7 @@ with a strong credential, pipe the provisioning payload through standard input s
 not appear in the process list:
 
 ```bash
-# Run from: /path/to/ketjs
+# Run from: /path/to/faifosuite
 npm run provision <<'JSON'
 {
   "companyName": "Example Company",

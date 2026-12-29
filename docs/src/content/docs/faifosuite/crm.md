@@ -456,7 +456,8 @@ Focused verification in the Cosmetic dependency boundary:
 
 ```sh
 # Run from: faifosuite/ (focused checks, not the full repository test suite)
-./node_modules/.bin/tsc -p tsconfig.crm-import.json --pretty false
+npm run check
+npm run build
 node --test .build/test/crm-import-format.test.js .build/test/crm-import-domain.test.js
 KET_CRM_IMPORT_PG=1 node --test .build/test/crm-import-domain.test.js
 node .build/tools/zero-dep-audit.js && node .build/tools/ui-audit.js

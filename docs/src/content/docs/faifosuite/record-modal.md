@@ -291,6 +291,26 @@ the reader has moved elsewhere stays.
 
 Desktop `fixedHeight` is carried by `--faifo-modal-fixed-height`; it never overrides the mobile full-screen height. Avoid inline `height: … !important` on a ModalSheet.
 
+### Closing, submitting and keyboard handling
+
+A record dialog confirms before it discards a changed draft. `RecordDialog.discardPolicy: 'allow'`
+opts a non-persistent preview out of that confirmation. It applies only to that dialog; parent record
+drafts and ordinary editing or planning dialogs keep their guard. `RecordFieldForm.dirty` keeps its
+structural-edit meaning and is not a close-policy switch.
+
+A command's `clearRecordDrafts` consumes only the named fields, and only after all command steps
+succeed. Inline commands preserve other header or section drafts; child dialogs consume the declared
+parent fields. Without the option, a record submission resets the whole record draft. A failed command
+preserves drafts.
+
+A record submission belongs to its closest `ket-island` host. The runtime leaves forms owned by nested
+islands alone, so an inline editor's submit cannot also run a parent command or replace the record URL
+and context.
+
+Record sheets defer Escape and Tab to an open native dialog, including the screen `HelpDrawer`, and
+ignore keyboard events that were already handled. Closing Help returns focus to its trigger and keeps
+the record draft; it does not open the record's discard confirmation.
+
 ## Record pages
 
 Product templates, for example, open on their own page: `/admin/product/templates/{id}`, and

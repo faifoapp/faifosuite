@@ -25,6 +25,22 @@ names and codes. Existing modal actions and decimal money formatting remain serv
 Setup forms, property structure tables, record details, and operational boards keep their
 specialized composition. Their embedded tables are not primary collection tables.
 
+A collection definition may declare `columns[].values` as raw enum to message-key mappings. The server
+translates them into `words["value.<field>.<enum>"]`; the client keeps the raw read DTO and falls back
+to its raw text for unknown values. Private consumers own their provider enums and messages.
+
+A collection can declare disjoint `prioritySort` buckets and grouped public `stateGroups`, with
+`stateAliases` for old URLs. Counts and page offsets use scoped database queries; priority reads fetch
+only the requested page, break ties by ID and put unknown states at the tail. Page `sorts` choices use
+the existing collection navigation and paging store. Column labels may be qualified message keys, and
+the page owner localizes `searchLabel`. Private enrichment is batched over the selected page only and
+must preserve DTO privacy.
+
+Collection click interception excludes the declared `recordParam`, as well as native record, create and
+dialog links: only list query navigation belongs to the paged store. Search placeholder and
+accessibility text can be specific to a page, while the submit label stays the short shared Search
+action.
+
 ## Room catalogue and holds
 
 Room creation and configuration require a floor and its building in the same property and company.

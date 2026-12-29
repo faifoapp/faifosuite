@@ -1,8 +1,0 @@
-{
-  "extends": "./tsconfig.build.json",
-  "include": [
-    "test/sale-print.test.ts",
-    "test/sale-report-sections.test.ts",
-    "test/faifosuite-permission-catalogue.test.ts"
-  ]
-}

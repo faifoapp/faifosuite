@@ -1,22 +1,29 @@
 # FaifoSuite
 
-Public business modules, Faifo Design, and product tools built on
-[KetJS](https://github.com/ketvietlab/ketjs). KetJS is installed from npm;
-framework source and framework releases remain in that repository.
+Composable, open-source business modules (ERP) for Node.js, built on
+[KetJS](https://github.com/ketvietlab/ketjs). Published on npm as
+[`faifosuite`](https://www.npmjs.com/package/faifosuite).
 
-| Package | Purpose |
+> FaifoSuite 0.x is preview software. Business contracts and migrations may change before 1.0.
+
+## What is inside
+
+| Area | Modules |
 | --- | --- |
-| `faifosuite` | Composable business modules and application scaffold |
-| `faifo-design` | Shared components, tokens, catalogue and runtime |
-| `faifosuite/website-client` | Public website client |
-| `faifosuite/flow-ui` | Flow presentation components |
-| `faifosuite/flow-client` | Public Flow application client |
+| Commerce | Products, pricing, sales, purchasing, point of sale, loyalty |
+| Operations | Inventory, manufacturing, quality |
+| Finance | Accounting, expenses |
+| Customers | Partners, CRM, website |
+| Team | HR, attendance, activities, mail, calendar, documents, projects (Flow) |
+| Hospitality | Reservations, stays, housekeeping, folios |
+
+Three ready-made deployments combine them: `commerce`, `hospitality` and `office`.
 
 ## Requirements
 
 - Node.js 24.x (24.24.0 or later) or Node.js 26.15.0 or later.
-- SQLite (built in, the default) or PostgreSQL 17, 18 or 19. Use client tools at
-  least as new as the server for your own dumps and restores.
+- SQLite (built in, the default), or PostgreSQL 17, 18 or 19 through
+  [`@faifoapp/ketjs-postgres`](docs/src/content/docs/ketjs/deployment.md#postgresql).
 
 ## Create an application
 
@@ -28,45 +35,23 @@ npm install
 npm run dev
 ```
 
-See [the FaifoSuite quick start](docs/src/content/docs/faifosuite/quick-start.md)
-for deployment selection and secure provisioning.
+The [quick start](docs/src/content/docs/faifosuite/quick-start.md) covers signing in, choosing a
+deployment and provisioning an administrator securely.
 
-## Development and releases
+## Documentation
 
-FaifoSuite is developed in this repository, which also owns its release gates and
-npm publication. Changes land through pull requests into `integration`.
-`UPSTREAM.json` records where the first import came from.
+- [FaifoSuite developer guides](docs/src/content/docs/faifosuite/index.md)
+- [Package entry points](packages/faifosuite/README.md)
+- [KetJS framework guides](docs/src/content/docs/ketjs/index.md)
 
-The branch flow is `integration` → `develop` → `master`. Integration has no
-full CI; promotion and release pull requests run the broad verification gate.
-[RELEASING.md](RELEASING.md) describes package checks,
-credentials, versioning and retrying a partial publication.
+User interfaces use [Faifo Design](https://github.com/ketvietlab/faifo-design), developed in its own
+repository.
 
-## Build the public workspace
+## Contributing
 
-```sh
-# Run from: /path/to/faifosuite
-npm ci
-npm run build
-```
-
-The build emits public package artifacts into `packages/*/dist`.
-Local tests are scoped to the affected behavior and deployment; see
-[AGENTS.md](AGENTS.md). Building the workspace is not a full-suite test pass.
-
-## Commit checks
-
-`npm ci` installs a pre-commit hook. It runs `tools/precommit.mjs` on the staged
-files: formatting, lint and terminology on every commit, and the design-system
-inventory and governance audits when a change touches what they read. The
-development source in Két Việt runs the same file, so a tree it accepts passes
-this repository's hook too. To check the whole tree the way CI does:
-
-```sh
-# Run from: /path/to/faifosuite
-npm run precommit -- --all
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md) to build the workspace and open a pull request, and report
+problems in [issues](https://github.com/faifoapp/faifosuite/issues).
 
 ## License
 
-MIT. Individual packages retain their third-party notices.
+[MIT](LICENSE). Individual packages keep their third-party notices.
