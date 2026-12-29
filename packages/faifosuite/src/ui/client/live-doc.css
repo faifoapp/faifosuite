@@ -86,7 +86,7 @@
     display: grid;
     align-content: start;
     gap: var(--admin-gap-sm);
-    min-block-size: 10rem;
+    min-block-size: var(--flow-editor-min-block-size, 10rem);
     padding: var(--admin-gap-sm) var(--admin-gap-md);
     outline: none;
     line-height: 1.6;
