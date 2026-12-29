@@ -106,6 +106,25 @@ async function run() {
     'a later read lost unsaved text: ' + editor.textContent)
   check(view.isPending(), 'unsaved edit left the queue')
   view.dispose()
+
+  // A refused first read stops loading: locked, but no longer busy.
+  const host = document.body.appendChild(document.createElement('div'))
+  const denied = host.appendChild(document.createElement('div'))
+  const refused = createLiveDocView({ docId: 'no', base: '/doc' })
+  const attempt = refused.mountEditor(denied)
+  check(denied.getAttribute('aria-busy') === 'true', 'a pending read is not marked busy')
+  reads.shift()(new Response('{}', { status: 403 }))
+  await attempt
+  check(denied.getAttribute('contenteditable') === 'false', 'a refused editor is editable')
+  check(!denied.hasAttribute('aria-busy'), 'a refused editor stayed busy')
+  refused.dispose()
+
+  // Flow UI styles the same hooks itself, so the token has to hold there too.
+  const embedded = document.querySelector('[data-flow="live-doc"] [data-ui="flow-editor-content"]')
+  const embeddedHeight = () => getComputedStyle(embedded).minHeight
+  check(embeddedHeight() === '160px', 'embedded default minimum height is ' + embeddedHeight())
+  embedded.closest('[data-flow-ui]').style.setProperty('--flow-editor-min-block-size', '3rem')
+  check(embeddedHeight() === '48px', 'embedded token minimum height is ' + embeddedHeight())
 }
 
 run()
@@ -131,13 +150,16 @@ test('browser: a collaborative editor keeps typed text across its first and late
       jsxImportSource: '@faifoapp/ketjs-view',
       write: false,
     })
-    const styles = readFileSync('packages/faifosuite/src/ui/client/live-doc.css', 'utf8')
+    const styles = ['packages/faifosuite/src/ui/client/live-doc.css', 'packages/flow-ui/src/styles.css']
+      .map((path) => readFileSync(path, 'utf8'))
+      .join('\n')
+    const embedded = renderToString(liveDocShell({ containerId: 'flow-editor-embedded' }))
     const shell = renderToString(liveDocShell({ containerId: 'flow-editor-d', tables: true }))
     const script = bundle.outputFiles[0]!.text.replaceAll('</script', '<\\/script')
     const file = join(directory, 'fixture.html')
     writeFileSync(
       file,
-      `<!doctype html><meta charset="utf-8"><style>${styles}</style>${shell}<script>${script}</script>`,
+      `<!doctype html><meta charset="utf-8"><style>${styles}</style>${shell}<div data-flow-ui><div data-flow="live-doc">${embedded}</div></div><script>${script}</script>`,
     )
     const result = spawnSync(
       browser,

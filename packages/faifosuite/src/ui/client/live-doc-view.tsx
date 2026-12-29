@@ -1341,6 +1341,8 @@ export function createLiveDocView(props: LiveDocProps) {
             source?.close()
             props.readOnly = true
             container?.setAttribute('contenteditable', 'false')
+            // Nothing more will be read, so the editor is not loading any longer.
+            container?.removeAttribute('aria-busy')
             container?.replaceChildren()
             toolbarElement()?.setAttribute('hidden', '')
             transport.dispose()

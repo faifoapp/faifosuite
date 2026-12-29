@@ -30,7 +30,8 @@ shell carries `contenteditable="false"` and, unless `readOnly`, `aria-busy="true
 An embedded (`local`) editor unlocks at mount; a collaborative one unlocks after
 the first successful content read, so typing can neither be discarded by that
 read nor overwrite stored content. An embedder needs no lock of its own. If the
-editor had focus while locked, the caret lands at the end of the document.
+editor had focus while locked, the caret lands at the end of the document. A read refused with 401 or 403 leaves the
+textbox locked and no longer busy.
 
 A later read, after a reconnect or stream rotation, merges into the Yjs document
 and does not lock the textbox: edits that are not yet acknowledged stay on screen
