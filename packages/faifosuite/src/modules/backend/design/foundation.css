@@ -70,7 +70,7 @@
      a menu search, the apps, the open app's menu and the systray at the foot; the
      navigation takes the overflow inside so the document stays the scroller. */
 
-  [data-ui="app-sidebar"] {
+  .fd-app-sidebar {
     z-index: 20;
     display: flex;
     flex-direction: column;
@@ -79,23 +79,23 @@
     white-space: nowrap;
   }
 
-  [data-ui="app-sidebar"] > [data-ui="app-navigation"] {
+  .fd-app-sidebar > .fd-app-navigation {
     flex: 1 1 auto;
     min-block-size: 0;
   }
 
-  [data-ui="navigation-footer"] {
+  .fd-navigation-footer {
     padding: 0;
   }
 
-  [data-ui="sidebar-empty"] {
+  .ks-sidebar-empty {
     margin: 0.5rem;
     color: var(--admin-ink-muted);
     font-size: 0.8125rem;
     white-space: normal;
   }
 
-  [data-ui="app-monogram"] {
+  .ks-app-monogram {
     display: grid;
     inline-size: 1.125rem;
     block-size: 1.125rem;
@@ -106,32 +106,32 @@
     font-weight: 700;
   }
 
-  [data-ui="icon"] {
+  .fd-icon {
     display: block;
     inline-size: 1em;
     block-size: 1em;
   }
 
-  [data-ui="chrome-search-icon"] > [data-ui="icon"],
-  [data-ui="chrome-search-toggle"] > [data-ui="icon"],
-  [data-ui="indicator-icon"] > [data-ui="icon"],
-  [data-ui="pager-step"] > [data-ui="icon"],
-  [data-ui="view-kind"] > [data-ui="icon"],
-  [data-ui="facet-remove"] > [data-ui="icon"],
-  [data-ui="col-config-open"] > [data-ui="icon"] {
+  .ks-chrome-search-icon > .fd-icon,
+  .ks-chrome-search-toggle > .fd-icon,
+  .ks-indicator-icon > .fd-icon,
+  .ks-pager-step > .fd-icon,
+  .ks-view-kind > .fd-icon,
+  .ks-facet-remove > .fd-icon,
+  .ks-col-config-open > .fd-icon {
     inline-size: 100%;
     block-size: 100%;
   }
 
-  [data-ui="pager-step"] > [data-ui="icon"],
-  [data-ui="view-kind"] > [data-ui="icon"],
-  [data-ui="col-config-open"] > [data-ui="icon"],
-  [data-ui="chrome-search-toggle"] > [data-ui="icon"] {
+  .ks-pager-step > .fd-icon,
+  .ks-view-kind > .fd-icon,
+  .ks-col-config-open > .fd-icon,
+  .ks-chrome-search-toggle > .fd-icon {
     inline-size: 0.875rem;
     block-size: 0.875rem;
   }
 
-  [data-ui="chrome-search-icon"] {
+  .ks-chrome-search-icon {
     display: grid;
     inline-size: 0.8125rem;
     block-size: 0.8125rem;
@@ -140,7 +140,7 @@
     color: var(--admin-ink-muted);
   }
 
-  [data-ui="indicator-icon"] {
+  .ks-indicator-icon {
     display: grid;
     inline-size: 1rem;
     block-size: 1rem;

@@ -54,9 +54,10 @@ export const recordToggle = (options: {
   form?: string | null
   disabled?: boolean
 }): TemplateResult => (
-  <label data-ui="record-toggle" data-disabled={String(options.disabled === true)}>
+  <label data-ui="record-toggle" class="ks-record-toggle" data-disabled={String(options.disabled === true)}>
     <input
       data-ui="record-toggle-input"
+      class="ks-record-toggle-input"
       type="checkbox"
       name={options.name}
       autocomplete="off"
@@ -65,14 +66,20 @@ export const recordToggle = (options: {
       form={options.form ?? undefined}
       disabled={options.disabled === true}
     />
-    <span data-ui="record-toggle-label">{options.label}</span>
+    <span data-ui="record-toggle-label" class="ks-record-toggle-label">
+      {options.label}
+    </span>
   </label>
 )
 
 const summaryContent = (item: RecordSummaryItem): TemplateResult => (
   <>
-    <strong data-ui="record-fact-value">{String(item.value)}</strong>
-    <span data-ui="record-fact-label">{item.label}</span>
+    <strong data-ui="record-fact-value" class="ks-record-fact-value">
+      {String(item.value)}
+    </strong>
+    <span data-ui="record-fact-label" class="ks-record-fact-label">
+      {item.label}
+    </span>
   </>
 )
 
@@ -109,33 +116,45 @@ export type RecordWorkspaceOptions = {
 
 const recordHeader = (options: RecordWorkspaceOptions): TemplateResult => (
   <>
-    <div data-ui="record-identity">
+    <div data-ui="record-identity" class="ks-record-identity">
       <div>
-        <div data-ui="record-heading-row">
-          <h1 data-ui="record-heading">{options.title}</h1>
-          {options.status !== undefined && <span data-ui="record-status">{options.status}</span>}
+        <div data-ui="record-heading-row" class="ks-record-heading-row">
+          <h1 data-ui="record-heading" class="ks-record-heading">
+            {options.title}
+          </h1>
+          {options.status !== undefined && (
+            <span data-ui="record-status" class="ks-record-status">
+              {options.status}
+            </span>
+          )}
         </div>
-        {!!options.subtitle && <p data-ui="record-subtitle">{options.subtitle}</p>}
+        {!!options.subtitle && (
+          <p data-ui="record-subtitle" class="ks-record-subtitle">
+            {options.subtitle}
+          </p>
+        )}
       </div>
     </div>
     {!!options.summary?.length && (
-      <div data-ui="record-facts">
+      <div data-ui="record-facts" class="ks-record-facts">
         {each(
           options.summary,
           (item) => item.id,
           (item) =>
             item.href ? (
-              <a data-ui="record-fact" href={item.href}>
+              <a data-ui="record-fact" class="ks-record-fact" href={item.href}>
                 {summaryContent(item)}
               </a>
             ) : (
-              <div data-ui="record-fact">{summaryContent(item)}</div>
+              <div data-ui="record-fact" class="ks-record-fact">
+                {summaryContent(item)}
+              </div>
             ),
         )}
       </div>
     )}
     {!!options.badges?.length && (
-      <div data-ui="record-badges">
+      <div data-ui="record-badges" class="ks-record-badges">
         {each(
           options.badges,
           (_, index) => index,
@@ -159,23 +178,32 @@ export const recordWorkspace = (options: RecordWorkspaceOptions): TemplateResult
   return (
     <div
       data-ui="record-workspace"
+      class="ks-record-workspace"
       data-page-frame={String(options.pageFrame === true)}
       data-has-aside={String(options.aside !== undefined)}
     >
-      <section data-ui="record-sheet">
-        <div data-ui="record-top">
-          <header data-ui="record-header" data-ket-slot={options.slots?.header}>
+      <section data-ui="record-sheet" class="ks-record-sheet">
+        <div data-ui="record-top" class="ks-record-top">
+          <header data-ui="record-header" class="ks-record-header" data-ket-slot={options.slots?.header}>
             {recordHeader(options)}
           </header>
-          {options.controller !== undefined && <div data-ui="record-controller">{options.controller}</div>}
+          {options.controller !== undefined && (
+            <div data-ui="record-controller" class="ks-record-controller">
+              {options.controller}
+            </div>
+          )}
         </div>
-        {options.navigation !== undefined && <div data-ui="record-navigation">{options.navigation}</div>}
-        <div data-ui="record-body" data-ket-slot={options.slots?.body}>
+        {options.navigation !== undefined && (
+          <div data-ui="record-navigation" class="ks-record-navigation">
+            {options.navigation}
+          </div>
+        )}
+        <div data-ui="record-body" class="ks-record-body" data-ket-slot={options.slots?.body}>
           {options.body}
         </div>
       </section>
       {options.aside !== undefined && (
-        <aside data-ui="record-aside" aria-label={options.asideLabel ?? null}>
+        <aside data-ui="record-aside" class="ks-record-aside" aria-label={options.asideLabel ?? null}>
           {options.aside}
         </aside>
       )}

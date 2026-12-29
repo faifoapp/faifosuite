@@ -35,7 +35,8 @@ test('topbar exposes a compact dialog launcher and a native GET fallback', () =>
   assert.match(output, /name="q" value="&lt;script&gt;"/)
   assert.match(output, /aria-controls="drawer"/)
   assert.match(output, /alt="FaifoSuite"/)
-  const header = output.match(/<header data-ui="app-topbar">([\s\S]*?)<\/header>/)?.[1] ?? ''
+  const header =
+    output.match(/<header data-ui="app-topbar"(?: class="[^"]*")?>([\s\S]*?)<\/header>/)?.[1] ?? ''
   assert.match(
     header,
     /data-ui="global-search-trigger"[^>]*href="\/admin\/search\?lang=vi&amp;q=%3Cscript%3E"/,
@@ -44,7 +45,7 @@ test('topbar exposes a compact dialog launcher and a native GET fallback', () =>
   assert.doesNotMatch(header, /<input|<form/)
   assert.match(
     output,
-    /<dialog data-ui="global-search-dialog" id="app-global-search" aria-labelledby="app-global-search-sheet-title">/,
+    /<dialog data-ui="global-search-dialog"(?: class="[^"]*")? id="app-global-search" aria-labelledby="app-global-search-sheet-title">/,
   )
   assert.match(output, /<noscript>[\s\S]*?<form data-ui="global-search"/)
   assert.doesNotMatch(output, /data-route-modal="true"/)
@@ -65,7 +66,10 @@ test('record assertions exclude only closed shell search markup, preserving reco
 test('media labels preserve alignment only when requested and hide decorative images from speech', () => {
   assert.doesNotMatch(renderToString(<MediaLabel label="No image" />), /data-ui="media-label-image"|<img/)
   const reserved = renderToString(<MediaLabel label="Empty" reserveImage />)
-  assert.match(reserved, /data-ui="media-label-image" data-empty="true" aria-hidden="true"/)
+  assert.match(
+    reserved,
+    /data-ui="media-label-image"(?: class="[^"]*")? data-empty="true" aria-hidden="true"/,
+  )
   assert.doesNotMatch(reserved, /<img/)
   // A reserved slot without a photo draws a placeholder icon, the default or the one asked for.
   assert.match(reserved, /data-ui="media-label-image"[^>]*>(?:<!--[^>]*-->)*<svg data-ui="icon"/)

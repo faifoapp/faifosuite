@@ -71,7 +71,7 @@ test('product catalogue: uses SearchFilter and preserves a four-field group pipe
   // The page is the frame and the list island in its loading state; rows come from the read.
   assert.match(html, /data-island="product\.template-list"/)
   assert.match(html, /data-ui="search-filter"/)
-  assert.doesNotMatch(html, /data-ui="ft-row" data-row="tpl"/)
+  assert.doesNotMatch(html, /data-ui="ft-row"(?: class="[^"]*")? data-row="tpl"/)
   assert.doesNotMatch(html, /data-ui="chrome-search"/)
   // With stock installed and readable, stock answers the list.
   assert.match(html, /stock_backend\.searchProductTemplates/)
@@ -639,7 +639,7 @@ test('product-stock-e2e: inventory, reservation, partial completion and backorde
     headers: { accept: 'text/html' },
   })
   const warehouseCreateHtml = await warehouseCreatePage.text()
-  assert.match(warehouseCreateHtml, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(warehouseCreateHtml, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(warehouseCreateHtml, /id="warehouse-create-form"/)
   assert.match(warehouseCreateHtml, /data-scope="warehouse-create"/)
   assert.match(warehouseCreateHtml, /name="receptionSteps" autocomplete="off" value="one_step"/)
@@ -671,7 +671,7 @@ test('product-stock-e2e: inventory, reservation, partial completion and backorde
     headers: { accept: 'text/html' },
   })
   const locationCreateHtml = await locationCreatePage.text()
-  assert.match(locationCreateHtml, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(locationCreateHtml, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(locationCreateHtml, /id="location-create-form"/)
   assert.match(locationCreateHtml, /data-scope="location-create"/)
   assert.match(locationCreateHtml, /Kho chính \/ Tồn kho/)
@@ -887,7 +887,7 @@ test('product-stock-e2e: inventory, reservation, partial completion and backorde
     headers: { accept: 'text/html' },
   })
   const operationTypeCreateHtml = await operationTypeCreatePage.text()
-  assert.match(operationTypeCreateHtml, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(operationTypeCreateHtml, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(operationTypeCreateHtml, /id="picking-type-create-form"/)
   assert.match(operationTypeCreateHtml, /data-scope="picking-type-create"/)
   assert.match(operationTypeCreateHtml, /Kho cấu hình \/ Tồn kho/)
@@ -923,7 +923,7 @@ test('product-stock-e2e: inventory, reservation, partial completion and backorde
     headers: { accept: 'text/html' },
   })
   const routeCreateHtml = await routeCreatePage.text()
-  assert.match(routeCreateHtml, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(routeCreateHtml, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(routeCreateHtml, /id="stock-route-create-form"/)
   assert.match(routeCreateHtml, /data-scope="stock-route-create"/)
   assert.doesNotMatch(routeCreateHtml, /data-island="mail\.chatter"/)

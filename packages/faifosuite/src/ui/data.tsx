@@ -44,11 +44,12 @@ export const progressBar = (o: {
   /** Shown in the label instead of the percentage, e.g. "3/5". */
   text?: string | null
 }): TemplateResult => {
-  if (o.value == null) return <span data-ui="progress" data-empty="true" />
+  if (o.value == null) return <span data-ui="progress" class="fd-progress" data-empty="true" />
   const value = Math.max(0, Math.min(100, Math.round(o.value)))
   return (
     <span
       data-ui="progress"
+      class="fd-progress"
       role="progressbar"
       aria-valuenow={String(value)}
       aria-valuemin="0"
@@ -56,9 +57,11 @@ export const progressBar = (o: {
       aria-label={o.label ?? undefined}
       data-complete={String(value === 100)}
     >
-      <span data-ui="progress-label">{o.text ?? `${value}%`}</span>
-      <span data-ui="progress-track">
-        <span data-ui="progress-fill" style={`inline-size:${value}%`} />
+      <span data-ui="progress-label" class="fd-progress-label">
+        {o.text ?? `${value}%`}
+      </span>
+      <span data-ui="progress-track" class="fd-progress-track">
+        <span data-ui="progress-fill" class="ks-progress-fill" style={`inline-size:${value}%`} />
       </span>
     </span>
   )
@@ -142,13 +145,27 @@ export const docTree = <T,>(o: {
    * find out that something else went wrong.
    */
   const branch = (parent: string, depth: number, open: readonly string[]): TemplateResult => (
-    <ol data-ui={depth === 0 ? 'doc-tree' : 'doc-branch'}>
+    // faifo-migrate-ignore: computed hook, the class is computed with it
+    <ol
+      data-ui={depth === 0 ? 'doc-tree' : 'doc-branch'}
+      class={depth === 0 ? 'ks-doc-tree' : 'ks-doc-branch'}
+    >
       {each(byParent.get(parent) ?? [], o.id, (row) => (
         <li>
-          <a data-ui="doc-entry" href={o.href(row)}>
-            <span data-ui="doc-title">{o.title(row)}</span>
-            {!!o.summary?.(row) && <span data-ui="doc-summary">{o.summary!(row)}</span>}
-            {!!o.count?.(row) && <span data-ui="doc-count">{o.count!(row)}</span>}
+          <a data-ui="doc-entry" class="ks-doc-entry" href={o.href(row)}>
+            <span data-ui="doc-title" class="ks-doc-title">
+              {o.title(row)}
+            </span>
+            {!!o.summary?.(row) && (
+              <span data-ui="doc-summary" class="ks-doc-summary">
+                {o.summary!(row)}
+              </span>
+            )}
+            {!!o.count?.(row) && (
+              <span data-ui="doc-count" class="ks-doc-count">
+                {o.count!(row)}
+              </span>
+            )}
           </a>
           {depth < limit && !open.includes(o.id(row)) && (byParent.get(o.id(row)) ?? []).length > 0
             ? branch(o.id(row), depth + 1, [...open, o.id(row)])
@@ -168,15 +185,25 @@ export const recordList = <T,>(o: {
   summary?: (row: T) => string | null
   value?: (row: T) => JSXChild
 }): TemplateResult => (
-  <ol data-ui="record-list">
+  <ol data-ui="record-list" class="ks-record-list">
     {each(o.rows, o.id, (row) => (
-      <li data-ui="record-row">
+      <li data-ui="record-row" class="ks-record-row">
         <a href={o.href(row)}>
-          <span data-ui="record-copy">
-            <strong data-ui="record-title">{o.title(row)}</strong>
-            {!!o.summary?.(row) && <span data-ui="record-summary">{o.summary!(row)}</span>}
+          <span data-ui="record-copy" class="ks-record-copy">
+            <strong data-ui="record-title" class="ks-record-title">
+              {o.title(row)}
+            </strong>
+            {!!o.summary?.(row) && (
+              <span data-ui="record-summary" class="fd-record-summary">
+                {o.summary!(row)}
+              </span>
+            )}
           </span>
-          {o.value !== undefined && <span data-ui="record-value">{o.value!(row)}</span>}
+          {o.value !== undefined && (
+            <span data-ui="record-value" class="ks-record-value">
+              {o.value!(row)}
+            </span>
+          )}
         </a>
       </li>
     ))}

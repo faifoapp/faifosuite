@@ -32,11 +32,19 @@ export const readonlyField = (options: {
   value?: string
   future?: boolean
 }): TemplateResult => (
-  <label data-ui="form-field" data-record-field={options.id} for={`record-readonly-${options.id}`}>
-    <span data-ui="form-label">{options.label}</span>
+  <label
+    data-ui="form-field"
+    class="ks-form-field"
+    data-record-field={options.id}
+    for={`record-readonly-${options.id}`}
+  >
+    <span data-ui="form-label" class="ks-form-label">
+      {options.label}
+    </span>
     <input
       id={`record-readonly-${options.id}`}
       data-ui="form-control"
+      class="ks-form-control"
       data-future-field={options.future === true ? 'true' : null}
       type="text"
       value={options.value ?? ''}
@@ -54,6 +62,7 @@ export const readonlyTextarea = (options: {
 }): TemplateResult => (
   <textarea
     data-ui="form-control"
+    class="ks-form-control"
     data-record-field={options.id}
     data-future-field={options.future === true ? 'true' : null}
     aria-label={options.label}
@@ -64,7 +73,7 @@ export const readonlyTextarea = (options: {
 )
 
 export const recordFieldGrid = (options: { fields: readonly JSXChild[] }): TemplateResult => (
-  <div data-ui="record-field-grid">
+  <div data-ui="record-field-grid" class="ks-record-field-grid">
     {each(
       options.fields,
       (_, index) => index,
@@ -108,10 +117,10 @@ export const recordRail = (options: {
   }
   activity: { title: string; items: readonly RecordRailActivity[]; actionLabel: string }
 }): TemplateResult => (
-  <div data-ui="record-rail">
-    <section data-ui="record-rail-card">
+  <div data-ui="record-rail" class="fd-record-rail">
+    <section data-ui="record-rail-card" class="ks-record-rail-card">
       <h2>{options.system.title}</h2>
-      <dl data-ui="record-system-facts">
+      <dl data-ui="record-system-facts" class="ks-record-system-facts">
         {each(
           options.system.facts,
           (fact) => fact.id,
@@ -124,15 +133,15 @@ export const recordRail = (options: {
         )}
       </dl>
     </section>
-    <section data-ui="record-rail-card">
+    <section data-ui="record-rail-card" class="ks-record-rail-card">
       <h2>{options.switches.title}</h2>
       {!!options.switches.description && <p>{options.switches.description}</p>}
-      <div data-ui="record-switches">
+      <div data-ui="record-switches" class="ks-record-switches">
         {each(
           options.switches.items,
           (item) => item.id,
           (item) => (
-            <label data-ui="record-switch" for={`record-switch-${item.id}`}>
+            <label data-ui="record-switch" class="ks-record-switch" for={`record-switch-${item.id}`}>
               <span>
                 {icon(item.icon)}
                 {item.label}
@@ -140,6 +149,7 @@ export const recordRail = (options: {
               <input
                 id={`record-switch-${item.id}`}
                 data-ui="record-switch-input"
+                class="ks-record-switch-input"
                 data-future-field={item.future === true ? 'true' : null}
                 type="checkbox"
                 checked={item.checked === true}
@@ -152,14 +162,14 @@ export const recordRail = (options: {
       </div>
       {button({ label: options.switches.actionLabel, variant: 'secondary' })}
     </section>
-    <section data-ui="record-rail-card">
+    <section data-ui="record-rail-card" class="ks-record-rail-card">
       <h2>{options.activity.title}</h2>
-      <div data-ui="record-activity-list">
+      <div data-ui="record-activity-list" class="ks-record-activity-list">
         {each(
           options.activity.items,
           (item) => item.id,
           (item) => (
-            <div data-ui="record-activity-item">
+            <div data-ui="record-activity-item" class="ks-record-activity-item">
               <span data-tone={item.tone ?? 'primary'}>{icon(item.icon)}</span>
               <p>
                 <strong>{item.label}</strong>
@@ -184,30 +194,39 @@ export const recordHeaderActions = (options: {
   saveLabel: string
   saveOptionsLabel: string
 }): TemplateResult => (
-  <div data-ui="record-header-actions" role="group" aria-label={options.label}>
+  <div
+    data-ui="record-header-actions"
+    class="ks-record-header-actions"
+    role="group"
+    aria-label={options.label}
+  >
     {options.more !== undefined ? (
-      <details data-ui="record-more">
+      <details data-ui="record-more" class="ks-record-more">
         <summary
           data-ui="record-more-open"
+          class="ks-record-more-open"
           data-variant="secondary"
           aria-label={options.moreLabel}
           title={options.moreLabel}
         >
           {icon('more-horizontal')}
         </summary>
-        <div data-ui="record-more-menu">{options.more}</div>
+        <div data-ui="record-more-menu" class="ks-record-more-menu">
+          {options.more}
+        </div>
       </details>
     ) : (
       iconButton({ label: options.moreLabel, icon: 'more-horizontal', variant: 'secondary' })
     )}
     {button({ label: options.noteLabel, icon: 'file-text', variant: 'secondary' })}
-    <div data-ui="record-save-split">
+    <div data-ui="record-save-split" class="ks-record-save-split">
       {options.form
         ? button({ label: options.saveLabel, type: 'submit', form: options.form, variant: 'primary' })
         : linkButton({ label: options.saveLabel, href: options.saveHref ?? '#', variant: 'primary' })}
       {options.form ? (
         <button
           data-ui="action"
+          class="fd-action"
           data-variant="primary"
           data-size="default"
           data-record-save-options="true"
@@ -221,6 +240,7 @@ export const recordHeaderActions = (options: {
       ) : (
         <a
           data-ui="action"
+          class="fd-action"
           data-variant="primary"
           data-size="default"
           data-record-save-options="true"
@@ -237,15 +257,18 @@ export const recordHeaderActions = (options: {
 
 /** Secondary record actions collapse behind one stable control beside Save. */
 export const recordMore = (options: { label: string; body: JSXChild }): TemplateResult => (
-  <details data-ui="record-more">
+  <details data-ui="record-more" class="ks-record-more">
     <summary
       data-ui="record-more-open"
+      class="ks-record-more-open"
       data-variant="secondary"
       aria-label={options.label}
       title={options.label}
     >
       {icon('more-horizontal')}
     </summary>
-    <div data-ui="record-more-menu">{options.body}</div>
+    <div data-ui="record-more-menu" class="ks-record-more-menu">
+      {options.body}
+    </div>
   </details>
 )

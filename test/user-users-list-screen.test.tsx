@@ -132,7 +132,7 @@ test('people list: the server renders the title, the create action, the bulk for
   // The bulk form waits hidden in the toolbar; the rows check into it by its id.
   assert.match(
     html,
-    /<form data-ui="bulk-form" id="user-people-bulk" method="post" action="\/admin\/users\/bulk\?lang=en" hidden(?:="true")?>/,
+    /<form data-ui="bulk-form"(?: class="[^"]*")? id="user-people-bulk" method="post" action="\/admin\/users\/bulk\?lang=en" hidden(?:="true")?>/,
   )
   assert.match(html, /name="returnTo" value="\/admin\/users\?lang=en"/)
   assert.match(

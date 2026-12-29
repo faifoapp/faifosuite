@@ -64,13 +64,13 @@ test('flow all pages route: ListPage preserves cross-project links, search state
   assert.match(firstHtml, /data-ui="list-page"/)
   assert.doesNotMatch(firstHtml, /data-ui="record-workspace"|data-ui="form-page"|livedoc\.editor/)
   assert.match(firstText, /data-ui="list-page-title"[^>]*>All docs/)
-  assert.match(firstText, /data-ui="list-page-footer">All docs: 52/)
+  assert.match(firstText, /data-ui="list-page-footer"(?: class="[^"]*")?>All docs: 52/)
   // The search-filter bar replaced the GET search form; what the URL says is
   // still what the page renders, and the old input is gone.
   assert.match(firstHtml, /data-island="backend\.search-filter"/)
   assert.doesNotMatch(firstHtml, /name="q"[^>]*data-ui="chrome-search-input"/)
   assert.equal(firstHtml.match(/data-ui="ft-row"/g)?.length, 50)
-  assert.match(firstText, /data-ui="pager-range">1-50 \/ 52/)
+  assert.match(firstText, /data-ui="pager-range"(?: class="[^"]*")?>1-50 \/ 52/)
   assert.match(
     firstHtml,
     /href="\/admin\/flow\/pages\?q=Guide&amp;filter=project%3Aplatform&amp;group=project&amp;lang=en&amp;page=2"/,
@@ -84,7 +84,7 @@ test('flow all pages route: ListPage preserves cross-project links, search state
   const secondText = secondHtml.replace(/<!--k\[?-->/g, '')
   assert.equal(second.status, 200)
   assert.equal(secondHtml.match(/data-ui="ft-row"/g)?.length, 2)
-  assert.match(secondText, /data-ui="pager-range">51-52 \/ 52/)
+  assert.match(secondText, /data-ui="pager-range"(?: class="[^"]*")?>51-52 \/ 52/)
   assert.match(
     secondHtml,
     /href="\/admin\/flow\/pages\?q=Guide&amp;filter=project%3Aplatform&amp;group=project&amp;lang=en"/,

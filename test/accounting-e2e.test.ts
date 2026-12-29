@@ -413,7 +413,7 @@ test('e2e accounting: the overview reports posted moves, and never a draft', asy
   const posted = await read()
   assert.match(posted, /data-ui="dashboard-page"[^>]*data-variant="operational"/)
   assert.doesNotMatch(posted, /data-ui="list-page"|data-ui="form-page"/)
-  assert.match(posted, /data-ui="date-picker" method="get" action="\/admin\/accounting"/)
+  assert.match(posted, /data-ui="date-picker"(?: class="[^"]*")? method="get" action="\/admin\/accounting"/)
   assert.match(posted, /name="lang" value="vi"/)
   assert.equal(digits(metricNamed(posted, 'Doanh thu thuần')), 100000)
   // And the same number the trial balance reports over the same window.
@@ -645,7 +645,12 @@ test('e2e accounting: an invoice line picks a product by its name, not by an ID 
   ] as const) {
     const html = await (await e2e.client.get(`/admin/accounting/customer-invoices/new?lang=${lang}`)).text()
     // The label sits right before the product picker of the line.
-    assert.match(html, new RegExp(`data-ui="form-label"><!--k\\[-->${label}<[\\s\\S]{0,400}name="productId"`))
+    assert.match(
+      html,
+      new RegExp(
+        `data-ui="form-label"(?: class="[^"]*")?><!--k\\[-->${label}<[\\s\\S]{0,400}name="productId"`,
+      ),
+    )
     assert.doesNotMatch(html, new RegExp(idLabel))
   }
 })

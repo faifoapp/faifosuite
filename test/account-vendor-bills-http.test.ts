@@ -78,7 +78,10 @@ test('vendor bill HTTP separates filtered ListPage from the stable full FormPage
   const create = await app.client.get(`${path}/new?lang=vi&returnTo=${encodeURIComponent(returnTo)}`)
   const createHtml = await create.text()
   assert.equal(create.status, 200)
-  assert.match(createHtml, /data-ui="form-page" data-scope="account-vendor-bill-form-page"/)
+  assert.match(
+    createHtml,
+    /data-ui="form-page"(?: class="[^"]*")? data-scope="account-vendor-bill-form-page"/,
+  )
   assert.match(createHtml, /id="vendor-bill-create-form"/)
   for (const name of [
     'journalId',
@@ -163,7 +166,7 @@ test('vendor bill POST preserves rejected relations and retries the same record 
   const rejectedHtml = await rejected.text()
   assert.equal(rejected.status, 200)
   assert.match(rejectedHtml, /data-ui="form-page"/)
-  assert.match(rejectedHtml, /data-ui="form-errors" role="alert"/)
+  assert.match(rejectedHtml, /data-ui="form-errors"(?: class="[^"]*")? role="alert"/)
   assert.match(rejectedHtml, /type="hidden" name="id" value="bill-retry-token"/)
   assert.match(rejectedHtml, /name="invoiceDate"[^>]*value="2026-08-27"/)
   assert.match(rejectedHtml, /name="ref"[^>]*value="Chứng từ nhập dở"/)

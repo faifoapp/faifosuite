@@ -5152,7 +5152,7 @@
 
 /* Shared LiveDoc adapter: upstream editor geometry scoped to Flow tokens. */
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor {
   display: grid;
   min-inline-size: 0;
   max-inline-size: none;
@@ -5162,7 +5162,7 @@
   overflow: hidden;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-toolbar"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -5172,17 +5172,17 @@
 }
 
 /* Public LiveDoc presentation contract; Flow supplies its own kit tokens. */
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor"][data-surface="plain"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor[data-surface="plain"] {
   border: 0;
   border-radius: initial;
   background: transparent;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor"][data-toolbar="floating"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor[data-toolbar="floating"] {
   overflow: visible;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-toolbar="floating"] [data-ui="flow-editor-toolbar"] {
+[data-flow-ui] [data-flow="live-doc"] [data-toolbar="floating"] .ks-flow-editor-toolbar {
   position: fixed;
   z-index: var(--faifo-z-dropdown);
   inline-size: max-content;
@@ -5194,39 +5194,39 @@
   box-shadow: var(--flow-shadow);
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-toolbar"][hidden] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-toolbar[hidden] {
   display: none;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-toolbar"] [data-ui="form-control"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-toolbar .ks-form-control {
   inline-size: auto;
   min-inline-size: 9rem;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-divider"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-divider {
   align-self: stretch;
   inline-size: 1px;
   margin-inline: var(--faifo-space-1);
   background: var(--flow-border);
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-mark"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-mark {
   min-inline-size: var(--flow-control);
   font-weight: var(--faifo-weight-semibold);
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-mark"] > [data-ui="icon"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-mark > .fd-icon {
   inline-size: 18px;
   block-size: 18px;
 }
 
 /* A mark button reports the selection it is looking at, not the last thing clicked. */
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-mark"][aria-pressed="true"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-mark[aria-pressed="true"] {
   background: var(--flow-accent-soft, var(--flow-bg-subtle));
   border-color: var(--flow-accent, var(--flow-border));
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-content"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-content {
   display: grid;
   align-content: start;
   gap: var(--faifo-space-2);
@@ -5241,17 +5241,17 @@
   white-space: pre-wrap;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-content"]:focus-visible {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-content:focus-visible {
   box-shadow: none;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-surface="plain"] [data-ui="flow-editor-content"] {
+[data-flow-ui] [data-flow="live-doc"] [data-surface="plain"] .ks-flow-editor-content {
   padding: 0;
 }
 
 /* Blocks carry their own rhythm; the grid gap above supplies the spacing. */
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-content"] > *,
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-list"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-content > *,
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-list {
   margin: 0;
 }
 
@@ -5291,7 +5291,7 @@
   overflow-x: auto;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-code"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-code {
   padding: 0.1em 0.3em;
   border-radius: var(--flow-radius-sm, 3px);
   background: var(--flow-bg-subtle);
@@ -5299,23 +5299,23 @@
   font-size: var(--flow-type-control);
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-link"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-link {
   color: var(--flow-accent, currentColor);
   text-decoration: underline;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-list"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-list {
   display: grid;
   gap: var(--faifo-space-1);
   padding-inline-start: var(--faifo-space-6);
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-list"][data-kind="check"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-list[data-kind="check"] {
   padding-inline-start: 0;
   list-style: none;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-list"][data-kind="ordered"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-list[data-kind="ordered"] {
   /* Numbering comes from the wrapper, which is the whole reason a run of
        items shares one rather than each getting its own. */
   list-style: decimal;
@@ -5327,7 +5327,7 @@
   gap: var(--faifo-space-1);
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-check"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-check {
   flex: none;
   inline-size: 1rem;
   block-size: 1rem;
@@ -5338,34 +5338,34 @@
   cursor: pointer;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-check"][aria-checked="true"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-check[aria-checked="true"] {
   border-color: var(--flow-accent, var(--flow-border));
   background: var(--flow-accent, var(--flow-border));
 }
 
 /* The editor writes the same check symbol into every box; only the checked
    state shows it, so an unchecked box stays empty and a checked one has one tick. */
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-check"] > [data-ui="icon"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-check > .fd-icon {
   display: none;
   inline-size: 100%;
   block-size: 100%;
   color: var(--flow-bg);
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-check"][aria-checked="true"] > [data-ui="icon"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-check[aria-checked="true"] > .fd-icon {
   display: block;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-block="check"][data-checked="true"] [data-ui="flow-editor-line"] {
+[data-flow-ui] [data-flow="live-doc"] [data-block="check"][data-checked="true"] .ks-flow-editor-line {
   color: var(--flow-muted);
   text-decoration: line-through;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-line"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-line {
   min-inline-size: 0;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-presence"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-presence {
   display: flex;
   align-items: center;
   gap: var(--faifo-space-1);
@@ -5375,23 +5375,23 @@
 }
 
 /* Nothing at all when nobody else is here, rather than an empty strip. */
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-presence"]:empty {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-presence:empty {
   display: none;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-presence"] + [data-ui="flow-editor-content"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-presence + .ks-flow-editor-content {
   padding-block-start: var(--faifo-space-1);
 }
 
 [data-flow-ui]
   [data-flow="live-doc"]
   [data-surface="plain"]
-  [data-ui="flow-editor-presence"]:empty
-  + [data-ui="flow-editor-content"] {
+  .ks-flow-editor-presence:empty
+  + .ks-flow-editor-content {
   padding: 0;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-viewer"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-viewer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5409,13 +5409,13 @@
 }
 
 /* Inside a block it marks whose paragraph this is, and stays out of the text. */
-[data-flow-ui] [data-flow="live-doc"] [data-block] > [data-ui="flow-editor-viewer"] {
+[data-flow-ui] [data-flow="live-doc"] [data-block] > .ks-flow-editor-viewer {
   margin-inline-start: var(--faifo-space-1);
   vertical-align: text-bottom;
   opacity: 0.85;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-link-dialog"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-link-dialog {
   border: 1px solid var(--flow-border);
   border-radius: var(--flow-radius);
   background: var(--flow-bg);
@@ -5423,19 +5423,19 @@
   padding: 0;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-link-body"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-link-body {
   display: grid;
   gap: var(--faifo-space-2);
   padding: var(--faifo-space-4);
   min-inline-size: 20rem;
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-link-label"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-link-label {
   display: grid;
   gap: var(--faifo-space-1);
 }
 
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-link-actions"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-link-actions {
   display: flex;
   justify-content: flex-end;
   gap: var(--faifo-space-1);
@@ -5446,7 +5446,7 @@
   gap: var(--faifo-space-2);
   min-width: 0;
 }
-[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor"] {
+[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor {
   max-inline-size: none;
 }
 [data-flow-ui] [data-flow="live-doc"] [hidden] {

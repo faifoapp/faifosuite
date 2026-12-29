@@ -73,7 +73,7 @@ test('flow issue detail route: FormPage preserves live collaboration, localized 
   const html = await page.text()
   const textContent = html.replace(/<!--k\[?-->/g, '')
   assert.equal(page.status, 200)
-  assert.match(html, /data-ui="form-page" data-scope="flow-issue-detail-form-page"/)
+  assert.match(html, /data-ui="form-page"(?: class="[^"]*")? data-scope="flow-issue-detail-form-page"/)
   assert.doesNotMatch(html, /data-ui="record-workspace"/)
   assert.match(textContent, /data-ui="form-page-title"[^>]*>Finish login/)
   assert.match(textContent, /data-ui="form-page-meta"[\s\S]*?Internal platform/)
@@ -94,12 +94,15 @@ test('flow issue detail route: FormPage preserves live collaboration, localized 
   const moveHtml = await movePage.text()
   assert.equal(movePage.status, 200)
   assert.match(moveHtml, /data-ui="form-page"/)
-  assert.match(moveHtml, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(moveHtml, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(moveHtml, /id="flow-issue-move-form"/)
   assert.match(moveHtml, /action="\/admin\/flow\/issues\/issue-login\?lang=en&amp;dialog=move"/)
   assert.match(moveHtml, /name="action" value="move"/)
   assert.match(moveHtml, /name="expectedVersion" value="1"/)
-  assert.match(moveHtml, /data-ui="modal-close" href="\/admin\/flow\/issues\/issue-login\?lang=en"/)
+  assert.match(
+    moveHtml,
+    /data-ui="modal-close"(?: class="[^"]*")? href="\/admin\/flow\/issues\/issue-login\?lang=en"/,
+  )
 
   const invalidMove = await app.client.post(
     `${detail}&dialog=move`,
@@ -113,7 +116,7 @@ test('flow issue detail route: FormPage preserves live collaboration, localized 
   )
   const invalidMoveHtml = await invalidMove.text()
   assert.equal(invalidMove.status, 200)
-  assert.match(invalidMoveHtml, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(invalidMoveHtml, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(invalidMoveHtml, /<option value="missing" selected="true">/)
   assert.match(invalidMoveHtml, /name="idempotencyKey" value="move-invalid"/)
   assert.match(invalidMoveHtml, /That status does not belong to this project/)

@@ -190,6 +190,7 @@ export const quoteLines = (forms: FormHost) => {
           if (!event.target.matches('[data-ui="fg-editor"]') || !shown.host.contains(event.target)) return
           const layer = document.createElement('div')
           layer.dataset.ui = 'popover'
+          layer.classList.add('fd-popover')
           layer.dataset.open = 'true'
           layer.hidden = true
           shown.host.append(layer)

@@ -58,11 +58,11 @@ test('manufacturing execution: RecordPage keeps order/workflow actions and speci
 
   assert.match(
     html,
-    /data-ui="record-page" data-scope="manufacturing-order-execution-form-page" data-has-aside="false"/,
+    /data-ui="record-page"(?: class="[^"]*")? data-scope="manufacturing-order-execution-form-page" data-has-aside="false"/,
   )
   assert.match(html, /data-ui="record-page-title"[\s\S]*?MO\/0001/)
   assert.match(html, /Chi tiết lệnh sản xuất/)
-  assert.match(html, /data-ui="badge" data-tone="warning"[\s\S]*?in_progress/)
+  assert.match(html, /data-ui="badge"(?: class="[^"]*")? data-tone="warning"[\s\S]*?in_progress/)
   assert.match(html, /Số lượng[\s\S]*?20 cái/)
   // The mounted page has no such line under its title, so the server must not draw one that then goes.
   assert.doesNotMatch(html, /Số lượng: 20/)
@@ -94,7 +94,7 @@ test('manufacturing execution: terminal order keeps identity and status without 
 
   assert.match(html, /data-ui="record-page"/)
   assert.match(html, /MO\/DONE/)
-  assert.match(html, /data-ui="badge" data-tone="positive"[\s\S]*?done/)
+  assert.match(html, /data-ui="badge"(?: class="[^"]*")? data-tone="positive"[\s\S]*?done/)
   assert.match(html, /Số lượng[\s\S]*?8 cái/)
   assert.doesNotMatch(html, /data-ui="record-page-actions"|data-ui="record-actions"|name="action"/)
   assert.doesNotMatch(html, /record-page-aside|mail\.chatter/)

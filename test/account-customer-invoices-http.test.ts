@@ -82,7 +82,10 @@ test('customer invoice HTTP separates filtered ListPage from the stable full For
   const create = await app.client.get(createHref)
   const createHtml = await create.text()
   assert.equal(create.status, 200)
-  assert.match(createHtml, /data-ui="form-page" data-scope="account-customer-invoice-form-page"/)
+  assert.match(
+    createHtml,
+    /data-ui="form-page"(?: class="[^"]*")? data-scope="account-customer-invoice-form-page"/,
+  )
   assert.match(createHtml, /id="customer-invoice-create-form"/)
   for (const name of [
     'journalId',
@@ -171,7 +174,7 @@ test('customer invoice POST preserves the full rejected document and retries ide
   const rejectedHtml = await rejected.text()
   assert.equal(rejected.status, 200)
   assert.match(rejectedHtml, /data-ui="form-page"/)
-  assert.match(rejectedHtml, /data-ui="form-errors" role="alert"/)
+  assert.match(rejectedHtml, /data-ui="form-errors"(?: class="[^"]*")? role="alert"/)
   assert.match(rejectedHtml, /type="hidden" name="id" value="invoice-retry-token"/)
   assert.match(rejectedHtml, /name="invoiceDate"[^>]*value="2026-08-27"/)
   assert.match(rejectedHtml, /name="ref"[^>]*value="Giá trị nhập dở"/)

@@ -314,56 +314,60 @@ export function createChatterView(runtime, props, seed = {}) {
 
   const view = () => {
     const data = page()
-    return html`<section data-faifo-design data-ui="chatter" data-state=${status()} aria-label=${labels.title}>
-      <div data-ui="chatter-kinds" role="toolbar" aria-label=${labels.title}>
-        <button data-ui="chatter-kind" data-kind="comment" data-active=${composerKind() === 'comment'} data-control="action" data-variant="secondary" data-size="compact" type="button" aria-pressed=${composerKind() === 'comment'} on:click=${() => composerKind.set(composerKind() === 'comment' ? null : 'comment')} disabled=${busy() || data.canFollow === false}>${labels.comment}</button>
-        <button data-ui="chatter-kind" data-kind="note" data-active=${composerKind() === 'note'} data-control="action" data-variant="secondary" data-size="compact" type="button" aria-pressed=${composerKind() === 'note'} on:click=${() => composerKind.set(composerKind() === 'note' ? null : 'note')} disabled=${busy() || data.canFollow === false}>${labels.note}</button>
+    return html`<section data-faifo-design data-ui="chatter" class="ks-chatter" data-state=${status()} aria-label=${labels.title}>
+      <div data-ui="chatter-kinds" class="ks-chatter-kinds" role="toolbar" aria-label=${labels.title}>
+        <button data-ui="chatter-kind" class="ks-chatter-kind" data-kind="comment" data-active=${composerKind() === 'comment'} data-control="action" data-variant="secondary" data-size="compact" type="button" aria-pressed=${composerKind() === 'comment'} on:click=${() => composerKind.set(composerKind() === 'comment' ? null : 'comment')} disabled=${busy() || data.canFollow === false}>${labels.comment}</button>
+        <button data-ui="chatter-kind" class="ks-chatter-kind" data-kind="note" data-active=${composerKind() === 'note'} data-control="action" data-variant="secondary" data-size="compact" type="button" aria-pressed=${composerKind() === 'note'} on:click=${() => composerKind.set(composerKind() === 'note' ? null : 'note')} disabled=${busy() || data.canFollow === false}>${labels.note}</button>
       </div>
-      <header data-ui="chatter-head">
-        <div data-ui="chatter-heading">
-          <h2 data-ui="chatter-title">${labels.title}</h2>
-          <span data-ui="chatter-followers">${data.followers.length} ${labels.followers}</span>
+      <header data-ui="chatter-head" class="ks-chatter-head">
+        <div data-ui="chatter-heading" class="ks-chatter-heading">
+          <h2 data-ui="chatter-title" class="ks-chatter-title">${labels.title}</h2>
+          <span data-ui="chatter-followers" class="ks-chatter-followers">${data.followers.length} ${labels.followers}</span>
         </div>
-        <button data-ui="chatter-follow" data-control="action" data-variant="secondary" data-size="compact" type="button" on:click=${toggleFollow} disabled=${busy() || data.canFollow === false}>
+        <button data-ui="chatter-follow" class="ks-chatter-follow" data-control="action" data-variant="secondary" data-size="compact" type="button" on:click=${toggleFollow} disabled=${busy() || data.canFollow === false}>
           ${data.following ? labels.unfollow : labels.follow}
         </button>
       </header>
       ${
         composerKind()
-          ? html`<form data-ui="chatter-composer" on:submit=${post}>
+          ? html`<form data-ui="chatter-composer" class="ks-chatter-composer" on:submit=${post}>
         <input type="hidden" name="kind" value=${composerKind()} autocomplete="off">
         ${TextArea({ id: `chatter-${props.resId}-body`, name: 'body', label: labels.comment, placeholder: labels.placeholder, required: true, disabled: busy(), rows: 4 })}
         ${mentions.view()}
         ${composerKind() === 'note' ? Checkbox({ id: `chatter-${props.resId}-external`, name: 'confirmExternalMentions', label: labels.externalConfirm, value: 'true', submitValue: 'true' }) : ''}
-        <div data-ui="chatter-compose-actions">
-          <label data-ui="chatter-attachment">${labels.attachment}<input data-ui="form-control" type="file" name="attachment" autocomplete="off" disabled=${busy()}></label>
+        <div data-ui="chatter-compose-actions" class="ks-chatter-compose-actions">
+          <label data-ui="chatter-attachment" class="ks-chatter-attachment">${labels.attachment}<input data-ui="form-control" class="ks-form-control" type="file" name="attachment" autocomplete="off" disabled=${busy()}></label>
           <div>
-            <button data-ui="chatter-compose-close" data-control="action" data-variant="tertiary" data-size="compact" type="button" on:click=${() => composerKind.set(null)} disabled=${busy()}>${labels.close}</button>
-            <button data-ui="chatter-send" data-control="action" data-variant="primary" data-size="compact" type="submit" disabled=${busy()}>${busy() ? labels.sending : labels.send}</button>
+            <button data-ui="chatter-compose-close" class="ks-chatter-compose-close" data-control="action" data-variant="tertiary" data-size="compact" type="button" on:click=${() => composerKind.set(null)} disabled=${busy()}>${labels.close}</button>
+            <button data-ui="chatter-send" class="ks-chatter-send" data-control="action" data-variant="primary" data-size="compact" type="submit" disabled=${busy()}>${busy() ? labels.sending : labels.send}</button>
           </div>
         </div>
       </form>`
           : ''
       }
-      ${error() ? html`<div data-ui="chatter-error" role="alert">${error()} <button data-ui="action" data-variant="secondary" data-size="compact" type="button" on:click=${() => load()}>${labels.retry}</button></div>` : ''}
-      <div data-ui="chatter-timeline" aria-live="polite">
-        ${status() === 'loading' ? html`<p data-ui="chatter-loading">${labels.loading}</p>` : ''}
-        ${status() === 'ready' && data.messages.length === 0 ? html`<p data-ui="chatter-empty">${labels.empty}</p>` : ''}
+      ${error() ? html`<div data-ui="chatter-error" class="ks-chatter-error" role="alert">${error()} <button data-ui="action" class="fd-action" data-variant="secondary" data-size="compact" type="button" on:click=${() => load()}>${labels.retry}</button></div>` : ''}
+      <div data-ui="chatter-timeline" class="ks-chatter-timeline" aria-live="polite">
+        ${status() === 'loading' ? html`<p data-ui="chatter-loading" class="ks-chatter-loading">${labels.loading}</p>` : ''}
+        ${status() === 'ready' && data.messages.length === 0 ? html`<p data-ui="chatter-empty" class="ks-chatter-empty">${labels.empty}</p>` : ''}
         ${each(
           data.messages,
           (message) => message.id,
-          (message) => html`<article data-ui="chatter-message" data-kind=${message.kind}>
-            <header data-ui="chatter-message-head">
-              <strong data-ui="chatter-author">${message.authorName || labels.system}</strong>
-              <time data-ui="chatter-time" datetime=${message.createdAt}>${messageDateFormatter.format(new Date(message.createdAt))}</time>
+          (
+            message,
+          ) => html`<article data-ui="chatter-message" class="ks-chatter-message" data-kind=${message.kind}>
+            <header data-ui="chatter-message-head" class="ks-chatter-message-head">
+              <strong data-ui="chatter-author" class="ks-chatter-author">${message.authorName || labels.system}</strong>
+              <time data-ui="chatter-time" class="ks-chatter-time" datetime=${message.createdAt}>${messageDateFormatter.format(new Date(message.createdAt))}</time>
             </header>
-            <p data-ui="chatter-message-body">${message.body}</p>
+            <p data-ui="chatter-message-body" class="ks-chatter-message-body">${message.body}</p>
             ${
               message.deliveries?.length
-                ? html`<ul data-ui="chatter-deliveries">${each(
+                ? html`<ul data-ui="chatter-deliveries" class="ks-chatter-deliveries">${each(
                     message.deliveries,
                     (delivery) => delivery.id,
-                    (delivery) => html`<li data-ui="chatter-delivery" data-state=${delivery.state}>
+                    (
+                      delivery,
+                    ) => html`<li data-ui="chatter-delivery" class="ks-chatter-delivery" data-state=${delivery.state}>
                       ${labels.email}: ${labels.deliveryStates[delivery.state] ?? delivery.state}
                       ${delivery.state === 'failed' && delivery.lastError ? html`<span>${delivery.lastError}</span>` : ''}
                     </li>`,
@@ -372,7 +376,7 @@ export function createChatterView(runtime, props, seed = {}) {
             }
             ${
               message.attachments?.length
-                ? html`<ul data-ui="chatter-attachments">${each(
+                ? html`<ul data-ui="chatter-attachments" class="ks-chatter-attachments">${each(
                     message.attachments,
                     (attachment) => attachment.id,
                     (attachment) => html`<li><a href=${attachment.href}>${attachment.name}</a></li>`,
@@ -384,7 +388,7 @@ export function createChatterView(runtime, props, seed = {}) {
       </div>
       ${
         data.messages.length < data.total
-          ? html`<button data-ui="chatter-more" data-control="action" data-variant="secondary" data-size="compact" type="button" on:click=${() => load({ append: true })} disabled=${busy()}>${labels.loadMore}</button>`
+          ? html`<button data-ui="chatter-more" class="ks-chatter-more" data-control="action" data-variant="secondary" data-size="compact" type="button" on:click=${() => load({ append: true })} disabled=${busy()}>${labels.loadMore}</button>`
           : ''
       }
     </section>`
@@ -432,9 +436,9 @@ export function createInboxIndicatorView(runtime, props, initialCount = null) {
     }, 15_000)
   }
   return {
-    view: () => html`<a data-ui="mail-indicator" data-state=${failed() ? 'error' : count() === null ? 'loading' : 'ready'} href=${String(props.lang).startsWith('en') ? '/admin/inbox?lang=en' : '/admin/inbox'} title=${failed() ? labels.unavailable : labels.inbox} aria-label=${failed() ? labels.unavailable : labels.inbox}>
-      <span data-ui="mail-indicator-icon" aria-hidden="true">${Icon({ icon: iconMessageCircle, size: 'small' })}</span>
-      ${failed() ? html`<span data-ui="mail-indicator-count">!</span>` : count() > 0 ? html`<span data-ui="mail-indicator-count">${count()}</span>` : ''}
+    view: () => html`<a data-ui="mail-indicator" class="ks-mail-indicator" data-state=${failed() ? 'error' : count() === null ? 'loading' : 'ready'} href=${String(props.lang).startsWith('en') ? '/admin/inbox?lang=en' : '/admin/inbox'} title=${failed() ? labels.unavailable : labels.inbox} aria-label=${failed() ? labels.unavailable : labels.inbox}>
+      <span data-ui="mail-indicator-icon" class="ks-mail-indicator-icon" aria-hidden="true">${Icon({ icon: iconMessageCircle, size: 'small' })}</span>
+      ${failed() ? html`<span data-ui="mail-indicator-count" class="ks-mail-indicator-count">!</span>` : count() > 0 ? html`<span data-ui="mail-indicator-count" class="ks-mail-indicator-count">${count()}</span>` : ''}
     </a>`,
     mount: () => {
       refresh()

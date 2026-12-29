@@ -68,7 +68,7 @@ test('shared accounting detail aliases render RecordPage with collaboration and 
     assert.equal(response.status, 200, path)
     assert.match(
       html,
-      /data-ui="record-page" data-scope="account-document-record-page" data-has-aside="true"/,
+      /data-ui="record-page"(?: class="[^"]*")? data-scope="account-document-record-page" data-has-aside="true"/,
     )
     assert.match(html, /data-ui="record-page-layout"[\s\S]*?data-ui="record-page-aside"/)
     assert.match(html, /data-island="mail\.chatter"/)

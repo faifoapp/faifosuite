@@ -60,6 +60,7 @@ export const RecordFieldForm = (props: {
 }): TemplateResult => (
   <form
     data-ui="record-form"
+    class="fd-record-form"
     method="post"
     action=""
     data-record-kind={props.kind}
@@ -93,7 +94,13 @@ export const RecordFieldForm = (props: {
       />
     ) : null}
     {props.body}
-    {props.actions?.length ? <div data-ui="form-actions">{ActionGroup({ actions: props.actions })}</div> : ''}
+    {props.actions?.length ? (
+      <div data-ui="form-actions" class="fd-form-actions">
+        {ActionGroup({ actions: props.actions })}
+      </div>
+    ) : (
+      ''
+    )}
   </form>
 )
 
@@ -116,6 +123,7 @@ export const recordStateSelectControl = (props: {
 }): TemplateResult => (
   <select
     data-ui="field-control"
+    class="fd-field-control"
     data-record-state={props.state}
     id={props.id}
     name={props.name}
@@ -206,7 +214,14 @@ export const RecordActionForm = (props: {
   hidden?: Record<string, string>
   children: JSXChild
 }): TemplateResult => (
-  <form data-ui="record-form" data-layout="actions" method="post" action="" data-record-kind={props.kind}>
+  <form
+    data-ui="record-form"
+    class="fd-record-form"
+    data-layout="actions"
+    method="post"
+    action=""
+    data-record-kind={props.kind}
+  >
     <input type="hidden" name={RECORD_COMMAND_FIELD} value={props.command} autocomplete="off" />
     {Object.entries(props.hidden ?? {}).map(([name, value]) => (
       <input type="hidden" name={name} value={value} autocomplete="off" />
@@ -270,6 +285,7 @@ export const RecordImageField = (props: {
   return (
     <form
       data-ui="record-image"
+      class="ks-record-image"
       id={props.id}
       method="post"
       action=""
@@ -294,7 +310,7 @@ export const RecordImageField = (props: {
         busy={props.busy}
         picker={
           editable ? (
-            <label data-ui="image-drop-picker" title={props.labels.drop}>
+            <label data-ui="image-drop-picker" class="fd-image-drop-picker" title={props.labels.drop}>
               <input
                 type="file"
                 autocomplete="off"
@@ -313,6 +329,7 @@ export const RecordImageField = (props: {
             <button
               type="submit"
               data-ui="action"
+              class="fd-action"
               data-variant="tertiary"
               data-size="compact"
               name={RECORD_COMMAND_FIELD}
@@ -331,7 +348,7 @@ export const RecordImageField = (props: {
 
 /** A form with an independent image column; narrow surfaces stack the image above it. */
 export const RecordFormWithImage = (props: { form: JSXChild; image: JSXChild }): TemplateResult => (
-  <div data-ui="record-form-with-image">
+  <div data-ui="record-form-with-image" class="ks-record-form-with-image">
     {props.form}
     {props.image}
   </div>

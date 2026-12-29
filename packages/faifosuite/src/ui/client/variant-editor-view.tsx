@@ -759,7 +759,7 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
             : t('priceExtrasNone'),
           open: invalid || openExtras().includes(line.attributeId),
           body: (
-            <div data-ui="variant-editor-extra-fields">
+            <div data-ui="variant-editor-extra-fields" class="ks-variant-editor-extra-fields">
               {each(
                 line.values,
                 (value) => value.valueId,
@@ -788,8 +788,12 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
     const selected = new Set(line.values.map((value) => value.valueId))
     const noVariant = line.createVariant === 'no_variant'
     return (
-      <li data-ui="variant-editor-line" data-empty={String(!line.values.length)}>
-        <div data-ui="variant-editor-line-main">
+      <li
+        data-ui="variant-editor-line"
+        class="ks-variant-editor-line"
+        data-empty={String(!line.values.length)}
+      >
+        <div data-ui="variant-editor-line-main" class="ks-variant-editor-line-main">
           {CheckboxGroup({
             id: `${props.id}-values-${line.attributeId}`,
             name: `values|${line.attributeId}`,
@@ -807,7 +811,7 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
                 ? t('valuesSelected', { count: line.values.length, total: options.length })
                 : t('valuesNone'),
           })}
-          <div data-ui="variant-editor-line-actions">
+          <div data-ui="variant-editor-line-actions" class="ks-variant-editor-line-actions">
             {noVariant ? Badge({ label: t('noVariant'), tone: 'neutral' }) : null}
             {editable && selected.size < options.length
               ? Button({
@@ -842,12 +846,16 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
       title: t('attributesTitle'),
       description: t('attributesHint'),
       actions: editable ? (
-        <div data-ui="variant-editor-picker" id={`${props.id}-attribute-picker`}>
+        <div
+          data-ui="variant-editor-picker"
+          class="ks-variant-editor-picker"
+          id={`${props.id}-attribute-picker`}
+        >
           {attributePicker.view()}
         </div>
       ) : undefined,
       body: (
-        <div data-ui="variant-editor-body">
+        <div data-ui="variant-editor-body" class="ks-variant-editor-body">
           {editable && variantCombinationPreview(variantLines()).overflow
             ? Notice({
                 tone: 'warning',
@@ -856,7 +864,7 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
               })
             : null}
           {lines().length ? (
-            <ul data-ui="variant-editor-lines">
+            <ul data-ui="variant-editor-lines" class="ks-variant-editor-lines">
               {each(
                 lines(),
                 (line) => line.attributeId,
@@ -888,7 +896,7 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
         onOpen: (trigger) => openImages(row, trigger),
       })
     ) : (
-      <span data-ui="lightbox-empty" data-size={size}>
+      <span data-ui="lightbox-empty" class="fd-lightbox-empty" data-size={size}>
         {size === 'small' ? '' : t('image')}
       </span>
     )
@@ -903,6 +911,7 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
         role="group"
         aria-label={t('image')}
         data-ui="variant-editor-image"
+        class="ks-variant-editor-image"
         data-drag={String(dragOver() === row.key)}
         data-busy={String(busy)}
         onDragOver={(event: DragEvent) => {
@@ -931,7 +940,7 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
           help={canUpload && !row.id ? t('imageSaveFirst') : null}
           picker={
             canUpload && row.id ? (
-              <label data-ui="image-drop-picker" title={t('dropImage')}>
+              <label data-ui="image-drop-picker" class="fd-image-drop-picker" title={t('dropImage')}>
                 <input
                   id={`${bodyId}-image`}
                   type="file"
@@ -1005,25 +1014,31 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
     return (
       <article
         data-ui="variant-editor-row"
+        class="ks-variant-editor-row"
         role="listitem"
         data-active={String(row.active)}
         data-open={String(row.open)}
         data-invalid={String(clash.has(row.key) || Boolean(issue) || rowInvalid(row))}
       >
-        <div data-ui="variant-editor-row-head">
-          <span data-ui="variant-editor-row-number">{`#${index + 1}`}</span>
+        <div data-ui="variant-editor-row-head" class="ks-variant-editor-row-head">
+          <span
+            data-ui="variant-editor-row-number"
+            class="ks-variant-editor-row-number"
+          >{`#${index + 1}`}</span>
           {rowThumb(row, 'small')}
-          <div data-ui="variant-editor-row-title">
+          <div data-ui="variant-editor-row-title" class="ks-variant-editor-row-title">
             <strong id={titleId} data-incomplete={String(open.has(row.key))}>
               {combinationLabel(row.valueIds)}
             </strong>
             {row.defaultCode ? <small>{row.defaultCode}</small> : null}
           </div>
-          <div data-ui="variant-editor-row-meta">
+          <div data-ui="variant-editor-row-meta" class="ks-variant-editor-row-meta">
             {rowStatus(row, clash, open)}
-            <span data-ui="variant-editor-row-price">{money(priceOf(row))}</span>
+            <span data-ui="variant-editor-row-price" class="ks-variant-editor-row-price">
+              {money(priceOf(row))}
+            </span>
           </div>
-          <div data-ui="variant-editor-row-actions">
+          <div data-ui="variant-editor-row-actions" class="ks-variant-editor-row-actions">
             {Button({
               name: ACTION,
               value: `toggleRow|${row.key}`,
@@ -1047,11 +1062,15 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
               : null}
           </div>
         </div>
-        {issue ? <p data-ui="variant-editor-row-issue">{issue}</p> : null}
+        {issue ? (
+          <p data-ui="variant-editor-row-issue" class="ks-variant-editor-row-issue">
+            {issue}
+          </p>
+        ) : null}
         {row.open ? (
-          <div data-ui="variant-editor-row-body" id={bodyId}>
+          <div data-ui="variant-editor-row-body" class="ks-variant-editor-row-body" id={bodyId}>
             {imageBlock(row, bodyId)}
-            <div data-ui="variant-editor-fields">
+            <div data-ui="variant-editor-fields" class="ks-variant-editor-fields">
               {each(
                 variantLines(),
                 (line) => line.attributeId,
@@ -1073,7 +1092,7 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
               {rowField(row, bodyId, 'weight')}
               {rowField(row, bodyId, 'volume')}
             </div>
-            <p data-ui="variant-editor-breakdown">
+            <p data-ui="variant-editor-breakdown" class="ks-variant-editor-breakdown">
               {[
                 `${t('listPrice')} ${money(decimal(listPrice()))}`,
                 ...breakdown.map(
@@ -1118,7 +1137,7 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
       title: t('variantsTitle'),
       description: rows().length ? t('variantsCount', { active: activeCount, total: rows().length }) : null,
       actions: toolbar ? (
-        <div data-ui="variant-editor-toolbar">
+        <div data-ui="variant-editor-toolbar" class="ks-variant-editor-toolbar">
           {Button({
             name: ACTION,
             value: 'addRow',
@@ -1151,10 +1170,10 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
         </div>
       ) : undefined,
       body: (
-        <div data-ui="variant-editor-body">
+        <div data-ui="variant-editor-body" class="ks-variant-editor-body">
           {missing.length ? missingView(missing) : null}
           {rows().length ? (
-            <div data-ui="variant-editor-rows" role="list">
+            <div data-ui="variant-editor-rows" class="ks-variant-editor-rows" role="list">
               {each(
                 rows(),
                 (row) => row.key,
@@ -1192,9 +1211,10 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
     ].filter(Boolean)
     const invalid = invalidExtras() || invalidRows()
     return (
-      <footer data-ui="variant-editor-footer">
+      <footer data-ui="variant-editor-footer" class="ks-variant-editor-footer">
         <p
           data-ui="variant-editor-summary"
+          class="ks-variant-editor-summary"
           data-tone={clash || invalid ? 'danger' : 'neutral'}
           aria-live="polite"
         >
@@ -1232,6 +1252,7 @@ export function createVariantEditorView(props: VariantEditorProps): IslandContro
       // biome-ignore lint/a11y/useKeyWithClickEvents: every click it routes comes from a native button, which already handles Enter and Space.
       <div
         data-ui="variant-editor"
+        class="ks-variant-editor"
         id={props.id}
         aria-busy={saving() ? 'true' : null}
         onClick={onClick}

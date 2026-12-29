@@ -98,7 +98,7 @@ test('timeframe filter: every hook it renders has a stylesheet rule', () => {
     'every listed hook is actually rendered',
   )
   assert.deepEqual(
-    hooks.filter((hook) => !css.includes(`[data-ui="${hook}"]`)),
+    hooks.filter((hook) => !css.includes(`.fd-${hook}`)),
     [],
     'every rendered hook is styled',
   )

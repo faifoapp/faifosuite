@@ -29,7 +29,10 @@ test('stacked FaifoTable exposes native sortable headers without making plain he
   )
   assert.match(html, /data-responsive="stack" data-has-sort="true"/)
   assert.match(html, /<th[^>]*data-col="title"[^>]*data-sortable="true"[^>]*aria-sort="ascending"/)
-  assert.match(html, /<a data-ui="ft-sort-button" href="\?sort=title" aria-label="Sort item"/)
+  assert.match(
+    html,
+    /<a data-ui="ft-sort-button"(?: class="[^"]*")? href="\?sort=title" aria-label="Sort item"/,
+  )
   const priceHeader = html.match(/<th[^>]*data-col="price"[^>]*>/)?.[0]
   assert.ok(priceHeader)
   assert.doesNotMatch(priceHeader, /data-sortable|aria-sort/)

@@ -16,8 +16,8 @@ const rule = (selector: string) => {
   return at < 0 ? null : forms.slice(at, forms.indexOf('}', at))
 }
 
-const SIZED = '[data-ui="modal-layer"][data-presentation="dialog"] [data-ui="modal-sheet"][data-size="large"]'
-const DIALOG = '[data-ui="modal-layer"][data-presentation="dialog"] [data-ui="modal-sheet"]'
+const SIZED = '.fd-modal-layer[data-presentation="dialog"] .fd-modal-sheet[data-size="large"]'
+const DIALOG = '.fd-modal-layer[data-presentation="dialog"] .fd-modal-sheet'
 
 test('large dialog: the size the screen asks for reaches the stylesheet', () => {
   // `size` and `presentation` are two attributes on the same element, and the
@@ -36,7 +36,7 @@ test('large dialog: the size the screen asks for reaches the stylesheet', () => 
     }),
   )
   assert.match(html, /data-ui="modal-layer"[^>]*data-presentation="dialog"/u)
-  assert.match(html, /data-ui="modal-sheet" data-size="large"/u)
+  assert.match(html, /data-ui="modal-sheet"(?: class="[^"]*")? data-size="large"/u)
   assert.ok(rule(SIZED), 'the stylesheet has a rule for a dialog that is large')
 })
 
@@ -55,8 +55,8 @@ test('large dialog: width does not force a nearly full-screen height', () => {
 test('large dialog: the viewport cap scrolls rather than clips', () => {
   // Once content reaches the viewport cap, the body row must be able to shrink
   // and scroll instead of letting the sheet run past the screen.
-  assert.match(rule('[data-ui="modal-sheet"]') ?? '', /grid-template-rows: auto minmax\(0, 1fr\) auto;/u)
-  assert.match(rule('[data-ui="modal-body"]') ?? '', /overflow: auto;/u)
+  assert.match(rule('.fd-modal-sheet') ?? '', /grid-template-rows: auto minmax\(0, 1fr\) auto;/u)
+  assert.match(rule('.fd-modal-body') ?? '', /overflow: auto;/u)
 })
 
 test('large dialog: the sized rule comes after the one it corrects', () => {
@@ -76,7 +76,7 @@ test('an ordinary dialog is untouched', () => {
 
 test('mobile: all modal sizes and presentations cover the viewport without elevation', () => {
   const selector =
-    '[data-ui="modal-layer"][data-presentation="dialog"]:not([data-mode="embedded"]) [data-ui="modal-sheet"][data-size]'
+    '.fd-modal-layer[data-presentation="dialog"]:not([data-mode="embedded"]) .fd-modal-sheet[data-size]'
   const start = forms.indexOf(selector)
   assert.ok(start > forms.indexOf('@media (max-width: 47.9375rem)'))
   const mobile = forms.slice(start, forms.indexOf('}', start))
@@ -99,8 +99,7 @@ test('small dialog: single-column forms keep the 34rem width with a responsive c
   )
   assert.match(html, /data-size="small"/u)
   assert.match(
-    rule('[data-ui="modal-layer"][data-presentation="dialog"] [data-ui="modal-sheet"][data-size="small"]') ??
-      '',
+    rule('.fd-modal-layer[data-presentation="dialog"] .fd-modal-sheet[data-size="small"]') ?? '',
     /width: min\(34rem, 100%\);/u,
   )
 })

@@ -170,33 +170,33 @@ export function createFlowMapView(runtime, props) {
         }`
 
   return () => html`<section data-ui="flow-map">
-    <header data-ui="flow-map-header">
+    <header data-ui="flow-map-header" class="ks-flow-map-header">
       <div>
-        <p data-ui="flow-map-eyebrow">${labels.eyebrow}</p>
+        <p data-ui="flow-map-eyebrow" class="ks-flow-map-eyebrow">${labels.eyebrow}</p>
         <h2>${labels.title}</h2>
-        <p data-ui="flow-map-hint">${labels.hint}</p>
+        <p data-ui="flow-map-hint" class="ks-flow-map-hint">${labels.hint}</p>
       </div>
-      <div data-ui="flow-map-summary">
+      <div data-ui="flow-map-summary" class="ks-flow-map-summary">
         <span data-tone="done"><strong>${summary.done}</strong>${labels.done}</span>
         <span data-tone="active"><strong>${summary.active}</strong>${labels.active}</span>
         <span data-tone="blocked"><strong>${summary.blocked}</strong>${labels.blocked}</span>
         <span data-tone="ready"><strong>${summary.ready}</strong>${labels.ready}</span>
       </div>
     </header>
-    <div data-ui="flow-map-legend">
+    <div data-ui="flow-map-legend" class="ks-flow-map-legend">
       ${each(
         ['done', 'active', 'ready', 'blocked'],
         (tone) => tone,
         (tone) => html`<span data-tone=${tone}><i></i>${toneLabel(tone)}</span>`,
       )}
-      <span data-ui="flow-map-epic-name">${data.epicTitle}</span>
+      <span data-ui="flow-map-epic-name" class="ks-flow-map-epic-name">${data.epicTitle}</span>
     </div>
     ${
       model.nodes.length === 0
-        ? html`<p data-ui="flow-map-empty">${labels.empty}</p>`
-        : html`<div data-ui="flow-map-scroll" style=${`height:${model.viewportHeight}px`}>
-          <div data-ui="flow-map-canvas" style=${`width:${model.width}px;height:${model.height}px`}>
-            <svg data-ui="flow-map-edges" viewBox=${`0 0 ${model.width} ${model.height}`} aria-hidden="true">
+        ? html`<p data-ui="flow-map-empty" class="ks-flow-map-empty">${labels.empty}</p>`
+        : html`<div data-ui="flow-map-scroll" class="ks-flow-map-scroll" style=${`height:${model.viewportHeight}px`}>
+          <div data-ui="flow-map-canvas" class="ks-flow-map-canvas" style=${`width:${model.width}px;height:${model.height}px`}>
+            <svg data-ui="flow-map-edges" class="ks-flow-map-edges" viewBox=${`0 0 ${model.width} ${model.height}`} aria-hidden="true">
               <defs>
                 <marker id="flow-map-arrow-default" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 z"></path></marker>
                 <marker id="flow-map-arrow-done" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 z"></path></marker>
@@ -206,23 +206,25 @@ export function createFlowMapView(runtime, props) {
                 model.edges,
                 (edge, index) => `${edge.source.id}->${edge.target.id}:${index}`,
                 (edge) =>
-                  html`<path data-ui="flow-map-edge" data-tone=${edge.source.tone} d=${edgePath(edge)} marker-end=${`url(#flow-map-arrow-${edge.source.tone === 'done' ? 'done' : edge.source.tone === 'blocked' ? 'blocked' : 'default'})`}></path>`,
+                  html`<path data-ui="flow-map-edge" class="ks-flow-map-edge" data-tone=${edge.source.tone} d=${edgePath(edge)} marker-end=${`url(#flow-map-arrow-${edge.source.tone === 'done' ? 'done' : edge.source.tone === 'blocked' ? 'blocked' : 'default'})`}></path>`,
               )}
             </svg>
             ${each(
               model.nodes,
               (node) => node.id,
-              (node) => html`<a data-ui="flow-map-node" data-tone=${node.tone} href=${issueHref(node)}
+              (
+                node,
+              ) => html`<a data-ui="flow-map-node" class="ks-flow-map-node" data-tone=${node.tone} href=${issueHref(node)}
                 style=${`left:${node.x}px;top:${node.y}px;width:${LAYOUT.nodeWidth}px;height:${LAYOUT.nodeHeight}px`}>
-                <span data-ui="flow-map-node-top">
-                  <span data-ui="flow-map-node-column">${node.columnName ?? ''}</span>
-                  <span data-ui="flow-map-node-state"><i></i>${toneLabel(node.tone)}</span>
+                <span data-ui="flow-map-node-top" class="ks-flow-map-node-top">
+                  <span data-ui="flow-map-node-column" class="ks-flow-map-node-column">${node.columnName ?? ''}</span>
+                  <span data-ui="flow-map-node-state" class="ks-flow-map-node-state"><i></i>${toneLabel(node.tone)}</span>
                 </span>
-                <strong data-ui="flow-map-node-title">${node.title}</strong>
-                <span data-ui="flow-map-node-foot">
+                <strong data-ui="flow-map-node-title" class="ks-flow-map-node-title">${node.title}</strong>
+                <span data-ui="flow-map-node-foot" class="ks-flow-map-node-foot">
                   ${
                     node.waitingFor.length
-                      ? html`<span data-ui="flow-map-node-waiting">${labels.waitingFor} ${node.waitingFor.join(', ')}</span>`
+                      ? html`<span data-ui="flow-map-node-waiting" class="ks-flow-map-node-waiting">${labels.waitingFor} ${node.waitingFor.join(', ')}</span>`
                       : html`<span>${node.assigneeName ?? labels.unassigned}</span>`
                   }
                 </span>

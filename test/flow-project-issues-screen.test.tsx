@@ -91,7 +91,7 @@ test('flow project issues: ListPage is collection-only and preserves list state,
     html,
     /href="\/admin\/flow\/projects\/platform\/issues\?filter=priority%3Ahigh&amp;lang=vi&amp;create=1"/,
   )
-  assert.match(textContent, /data-ui="list-page-footer">Nền tảng nội bộ: 1/)
+  assert.match(textContent, /data-ui="list-page-footer"(?: class="[^"]*")?>Nền tảng nội bộ: 1/)
   assert.match(html, /name="q"[^>]*value="login"/)
   assert.match(html, /name="lang" value="vi"/)
   assert.match(html, /href="\/admin\/flow\/issues\/issue-login\?lang=vi"/)
@@ -143,12 +143,12 @@ test('flow project issue create: URL-owned modal retains rejected values, return
   )
 
   assert.match(html, /data-ui="list-page"/)
-  assert.match(html, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(html, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(html, /id="flow-issue-create-form"/)
   assert.match(html, /action="\/admin\/flow\/projects\/platform\/issues\?lang=vi&amp;create=1"/)
   assert.match(
     html,
-    /data-ui="modal-close" href="\/admin\/flow\/projects\/platform\/issues\?q=login&amp;lang=vi"/,
+    /data-ui="modal-close"(?: class="[^"]*")? href="\/admin\/flow\/projects\/platform\/issues\?q=login&amp;lang=vi"/,
   )
   assert.match(html, /name="returnTo" value="\/admin\/flow\/projects\/platform\/issues\?q=login&amp;lang=vi"/)
   assert.match(html, /name="idempotencyKey" value="issue-create-once"/)

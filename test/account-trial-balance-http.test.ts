@@ -143,7 +143,7 @@ test('trial balance HTTP explains an inverted range and remains GET-only', async
   )
   const html = await inverted.text()
   assert.equal(inverted.status, 200)
-  assert.match(html, /data-ui="form-errors" role="alert"/)
+  assert.match(html, /data-ui="form-errors"(?: class="[^"]*")? role="alert"/)
   assert.match(html, /The end date must be on or after the start date/)
   assert.equal((html.match(/data-ui="form-error"/g) ?? []).length, 2)
   assert.match(html, /name="dateFrom"[^>]*value="2026-07-01"/)

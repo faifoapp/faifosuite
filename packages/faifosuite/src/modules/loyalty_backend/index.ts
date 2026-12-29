@@ -909,8 +909,8 @@ export default defineModule({
   },
   routes,
   fills: {
-    'sale_backend:order.loyalty': `<a data-ui="action" data-variant="secondary" href="/admin/loyalty/orders/sale/{{ orderId }}{{ locale }}"><span data-ui="action-label">{{ 'loyalty_backend.action.openOrderLoyalty' | _ }}</span></a>`,
-    'pos_backend:order.loyalty': `<a data-ui="action" data-variant="secondary" href="/admin/loyalty/orders/pos/{{ orderId }}{{ locale }}"><span data-ui="action-label">{{ 'loyalty_backend.action.openOrderLoyalty' | _ }}</span></a>`,
+    'sale_backend:order.loyalty': `<a data-ui="action" class="fd-action" data-variant="secondary" href="/admin/loyalty/orders/sale/{{ orderId }}{{ locale }}"><span data-ui="action-label" class="fd-action-label">{{ 'loyalty_backend.action.openOrderLoyalty' | _ }}</span></a>`,
+    'pos_backend:order.loyalty': `<a data-ui="action" class="fd-action" data-variant="secondary" href="/admin/loyalty/orders/pos/{{ orderId }}{{ locale }}"><span data-ui="action-label" class="fd-action-label">{{ 'loyalty_backend.action.openOrderLoyalty' | _ }}</span></a>`,
   },
   messages,
 })

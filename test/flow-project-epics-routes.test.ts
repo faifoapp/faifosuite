@@ -81,7 +81,7 @@ test('flow project epics route: specialized cards and URL modal preserve project
     /data-ui="list-page"|data-ui="form-page"|data-ui="modal-layer"/,
   )
   assert.match(textContent, /data-ui="board-page-title"[^>]*>Internal platform/)
-  assert.match(html, /data-ui="kanban-card" data-interactive="true"/)
+  assert.match(html, /data-ui="kanban-card"(?: class="[^"]*")? data-interactive="true"/)
   assert.match(html, /href="\/admin\/flow\/epics\/release-one\?lang=en"/)
   assert.match(html, /href="\/admin\/flow\/projects\/platform\/epics\/release-one\/map\?lang=en"/)
   assert.match(html, /href="\/admin\/flow\/projects\/platform\/issues\?[^"]*lang=en/)
@@ -92,12 +92,15 @@ test('flow project epics route: specialized cards and URL modal preserve project
   const create = await app.client.get(`${collection}&create=1`)
   const createHtml = await create.text()
   assert.equal(create.status, 200)
-  assert.match(createHtml, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(createHtml, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(createHtml, /id="flow-project-epic-create-form"/)
   assert.match(createHtml, /action="\/admin\/flow\/projects\/platform\/epics\?lang=en&amp;create=1"/)
   assert.match(createHtml, /name="id" value="[^"]+"/)
   assert.match(createHtml, /name="idempotencyKey" value="[^"]+"/)
-  assert.match(createHtml, /data-ui="modal-close" href="\/admin\/flow\/projects\/platform\/epics\?lang=en"/)
+  assert.match(
+    createHtml,
+    /data-ui="modal-close"(?: class="[^"]*")? href="\/admin\/flow\/projects\/platform\/epics\?lang=en"/,
+  )
 
   const retryState = {
     action: 'save',
@@ -118,7 +121,7 @@ test('flow project epics route: specialized cards and URL modal preserve project
   assert.equal(invalidUrl.searchParams.get('title'), null)
   assert.equal(invalidUrl.searchParams.get('color'), '#123456')
   const invalidHtml = await (await app.client.get(invalidLocation)).text()
-  assert.match(invalidHtml, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(invalidHtml, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(invalidHtml, /name="id" value="release-two"/)
   assert.match(invalidHtml, /name="idempotencyKey" value="epic-release-two"/)
   assert.match(invalidHtml, /name="title"[^>]*value=""/)

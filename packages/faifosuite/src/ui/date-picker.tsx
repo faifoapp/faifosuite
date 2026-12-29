@@ -52,6 +52,7 @@ export type DatePickerOptions = {
 export const datePicker = (options: DatePickerOptions): TemplateResult => (
   <form
     data-ui="date-picker"
+    class="fd-date-picker"
     method={options.method ?? 'get'}
     action={options.action}
     data-range={String(options.fields.length === 2)}
@@ -64,8 +65,10 @@ export const datePicker = (options: DatePickerOptions): TemplateResult => (
       ),
     )}
     <fieldset>
-      <legend data-ui="date-picker-label">{options.label}</legend>
-      <div data-ui="date-picker-fields">
+      <legend data-ui="date-picker-label" class="ks-date-picker-label">
+        {options.label}
+      </legend>
+      <div data-ui="date-picker-fields" class="ks-date-picker-fields">
         {each(
           options.fields,
           (field) => field.name,
@@ -75,21 +78,27 @@ export const datePicker = (options: DatePickerOptions): TemplateResult => (
             const errorId = field.error ? `${id}-error` : null
             const describedBy = [helpId, errorId].filter(Boolean).join(' ') || null
             return (
-              <label data-ui="date-picker-field" data-invalid={String(!!field.error)} for={id}>
-                <span data-ui="date-picker-field-label">
+              <label
+                data-ui="date-picker-field"
+                class="ks-date-picker-field"
+                data-invalid={String(!!field.error)}
+                for={id}
+              >
+                <span data-ui="date-picker-field-label" class="ks-date-picker-field-label">
                   {field.label}
                   {field.required && (
-                    <span data-ui="date-picker-required" aria-hidden="true">
+                    <span data-ui="date-picker-required" class="ks-date-picker-required" aria-hidden="true">
                       {' *'}
                     </span>
                   )}
                 </span>
-                <span data-ui="date-picker-control-wrap">
-                  <span data-ui="date-picker-icon" aria-hidden="true">
+                <span data-ui="date-picker-control-wrap" class="ks-date-picker-control-wrap">
+                  <span data-ui="date-picker-icon" class="ks-date-picker-icon" aria-hidden="true">
                     {icon('calendar')}
                   </span>
                   <input
                     data-ui="date-picker-control"
+                    class="ks-date-picker-control"
                     id={id}
                     type="date"
                     name={field.name}
@@ -104,12 +113,12 @@ export const datePicker = (options: DatePickerOptions): TemplateResult => (
                   />
                 </span>
                 {!!field.help && (
-                  <small data-ui="date-picker-help" id={helpId ?? undefined}>
+                  <small data-ui="date-picker-help" class="ks-date-picker-help" id={helpId ?? undefined}>
                     {field.help}
                   </small>
                 )}
                 {!!field.error && (
-                  <small data-ui="date-picker-error" id={errorId ?? undefined}>
+                  <small data-ui="date-picker-error" class="ks-date-picker-error" id={errorId ?? undefined}>
                     {field.error}
                   </small>
                 )}
@@ -119,7 +128,7 @@ export const datePicker = (options: DatePickerOptions): TemplateResult => (
         )}
       </div>
     </fieldset>
-    <div data-ui="date-picker-actions">
+    <div data-ui="date-picker-actions" class="ks-date-picker-actions">
       {actionGroup({
         actions: [
           button({ label: options.submit, type: 'submit', variant: 'secondary' }),

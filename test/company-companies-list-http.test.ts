@@ -51,7 +51,7 @@ test('company list HTTP keeps stable order, exact archived inclusion, paging and
   const e2e = await bootCompanies(t)
   const first = await (await e2e.client.get('/admin/companies?lang=en')).text()
   assert.match(first, /data-ui="list-page"/)
-  assert.match(first, /data-ui="list-chrome" data-layout="command"/)
+  assert.match(first, /data-ui="list-chrome"(?: class="[^"]*")? data-layout="command"/)
   assert.match(first, /1-30 \/ 31/)
   assert.match(
     first,

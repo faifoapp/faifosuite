@@ -40,7 +40,7 @@ test('FaifoTable server collection preserves semantic cells, exact values, nativ
       ],
     }),
   )
-  assert.match(html, /data-ui="faifo-table" data-server="true" data-responsive="stack"/)
+  assert.match(html, /data-ui="faifo-table"(?: class="[^"]*")? data-server="true" data-responsive="stack"/)
   assert.match(html, /data-ui="ft-caption"[^>]*>[\s\S]*?Accounts/)
   assert.match(html, /data-ui="ft-row-link"[^>]*href="\/admin\/accounts\/a%2Fb\?lang=vi"/)
   assert.match(html, /<strong>[\s\S]*?A &amp; B[\s\S]*?<\/strong>/)
@@ -97,7 +97,7 @@ test('FaifoTable server groups retain URL expansion, leaf paging and closed rows
     ],
   }
   const html = renderToString(<FaifoTable {...props} />)
-  assert.match(html, /data-ui="ft-group-toggle" href="\?closed=open" aria-expanded="true"/)
+  assert.match(html, /data-ui="ft-group-toggle"(?: class="[^"]*")? href="\?closed=open" aria-expanded="true"/)
   assert.match(html, /data-direction="next" href="\?groupPage=2&amp;lang=vi"/)
   assert.match(html, /A &amp; B/)
   assert.doesNotMatch(html, /Hidden child|data-ui="empty"/)
@@ -214,10 +214,13 @@ test('a stacked FaifoTable row leaves tertiary columns to its record but keeps t
   // Every cell says its priority; the first carries the row link, so it stays in a stacked row.
   assert.match(
     html,
-    /<td data-ui="ft-cell" data-col="code"[^>]*data-priority="tertiary"[^>]*>(?:<!--[^>]*-->)*<a data-ui="ft-row-link"/,
+    /<td data-ui="ft-cell"(?: class="[^"]*")? data-col="code"[^>]*data-priority="tertiary"[^>]*>(?:<!--[^>]*-->)*<a data-ui="ft-row-link"/,
   )
-  assert.match(html, /<td data-ui="ft-cell" data-col="amount"[^>]*data-priority="tertiary"/)
-  assert.match(html, /<th data-ui="ft-col" data-col="amount"[^>]*data-priority="tertiary"/)
+  assert.match(
+    html,
+    /<td data-ui="ft-cell"(?: class="[^"]*")? data-col="amount"[^>]*data-priority="tertiary"/,
+  )
+  assert.match(html, /<th data-ui="ft-col"(?: class="[^"]*")? data-col="amount"[^>]*data-priority="tertiary"/)
 
   const css = readFileSync(
     'node_modules/faifo-design/dist/interactions/faifo-table/styles.css',
@@ -227,7 +230,7 @@ test('a stacked FaifoTable row leaves tertiary columns to its record but keeps t
   const tight = css.replace(/\( /g, '(').replace(/ \)/g, ')')
   const stacked = tight.slice(tight.indexOf('@media (max-width: 47.9375rem)'))
   const rule =
-    ':where([data-faifo-design]) [data-ui="faifo-table"][data-responsive="stack"] :is([data-ui="ft-col"], [data-ui="ft-cell"])[data-priority="tertiary"]:not(:has([data-ui="ft-row-link"])) { display: none; }'
+    ':where([data-faifo-design]) .fd-faifo-table[data-responsive="stack"] :is(.fd-ft-col, .fd-ft-cell)[data-priority="tertiary"]:not(:has(.fd-ft-row-link)) { display: none; }'
   assert.ok(
     stacked.slice(0, stacked.indexOf('@layer')).includes(rule),
     'tertiary columns hide only in the stacked phone layout',
@@ -241,9 +244,9 @@ test('a stacked FaifoTable cell label breaks between words even when its cell wr
     'utf8',
   ).replace(/\s+/g, ' ')
   const stacked = css.slice(css.indexOf('@media (max-width: 47.9375rem)'))
-  assert.match(css, /\[data-ui="ft-cell"\]\[data-wrap="true"\] \{[^}]*overflow-wrap: anywhere;/)
+  assert.match(css, /\.fd-ft-cell\[data-wrap="true"\] \{[^}]*overflow-wrap: anywhere;/)
   assert.match(
     stacked,
-    /\[data-ui="faifo-table"\]\[data-responsive="stack"\] \[data-ui="ft-cell"\]::before \{ content: attr\(data-label\);[^}]*overflow-wrap: normal; \}/,
+    /\.fd-faifo-table\[data-responsive="stack"\] \.fd-ft-cell::before \{ content: attr\(data-label\);[^}]*overflow-wrap: normal; \}/,
   )
 })

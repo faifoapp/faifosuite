@@ -110,7 +110,7 @@ export const readRecordModalTarget = (url: URL | string): RecordModalTarget | nu
 
 /** The closed host. Identical on the server and in the first client render. */
 export const recordModalHost = (kind: string): TemplateResult => (
-  <span data-ui="record-modal-host" data-record-kind={kind} hidden />
+  <span data-ui="record-modal-host" class="ks-record-modal-host" data-record-kind={kind} hidden />
 )
 
 /**
@@ -221,8 +221,8 @@ export const recordPageTrail = (
   trail?.length === 1 && trail[0]!.href ? (
     LinkButton({ label: trail[0]!.label, href: trail[0]!.href, icon: iconChevronLeft })
   ) : trail?.length ? (
-    <div data-ui="page-context">
-      <div data-ui="page-context-trail">
+    <div data-ui="page-context" class="fd-page-context">
+      <div data-ui="page-context-trail" class="ks-page-context-trail">
         {Breadcrumbs({
           label,
           items: trail.map((item, index) => ({

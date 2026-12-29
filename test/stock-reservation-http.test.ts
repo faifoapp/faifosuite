@@ -232,7 +232,7 @@ test('K60 reserving together serves priority first, unreserving gives back only 
   const page = await (await r.app.client.get('/admin/stock/transfers?lang=vi')).text()
   assert.match(
     page,
-    /<form data-ui="bulk-form" id="stock-transfer-bulk"[^>]*action="\/admin\/stock\/transfers\/bulk\?lang=vi"/,
+    /<form data-ui="bulk-form"(?: class="[^"]*")? id="stock-transfer-bulk"[^>]*action="\/admin\/stock\/transfers\/bulk\?lang=vi"/,
   )
   assert.equal((await r.app.client.request(BULK)).status, 405)
   const crossSite = await form(

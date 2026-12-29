@@ -29,18 +29,24 @@ export const attachmentPanel = (o: {
   chooseLabel: string
   uploadLabel: string
 }): TemplateResult => (
-  <section data-ui="attachments">
+  <section data-ui="attachments" class="fd-attachments">
     {o.items.length ? (
-      <ul data-ui="attachment-list">
+      <ul data-ui="attachment-list" class="ks-attachment-list">
         {each(
           o.items,
           (item) => item.id,
           (item) => (
-            <li data-ui="attachment-item">
-              <a data-ui="attachment-link" href={item.href} target="_blank" rel="noopener">
+            <li data-ui="attachment-item" class="ks-attachment-item">
+              <a
+                data-ui="attachment-link"
+                class="ks-attachment-link"
+                href={item.href}
+                target="_blank"
+                rel="noopener"
+              >
                 {item.name}
               </a>
-              <span data-ui="attachment-meta">
+              <span data-ui="attachment-meta" class="ks-attachment-meta">
                 {[item.mimetype, item.size == null ? null : `${item.size} B`].filter(Boolean).join(' · ')}
               </span>
             </li>
@@ -51,10 +57,23 @@ export const attachmentPanel = (o: {
       emptyState(o.emptyTitle, o.emptyHint)
     )}
     {!!o.uploadAction && (
-      <form data-ui="attachment-upload" method="post" action={o.uploadAction} enctype="multipart/form-data">
+      <form
+        data-ui="attachment-upload"
+        class="ks-attachment-upload"
+        method="post"
+        action={o.uploadAction}
+        enctype="multipart/form-data"
+      >
         <label>
           <span>{o.chooseLabel}</span>
-          <input data-ui="attachment-input" type="file" name="file" autocomplete="off" required />
+          <input
+            data-ui="attachment-input"
+            class="ks-attachment-input"
+            type="file"
+            name="file"
+            autocomplete="off"
+            required
+          />
         </label>
         {button({ label: o.uploadLabel, type: 'submit', variant: 'secondary' })}
       </form>

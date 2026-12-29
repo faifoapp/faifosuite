@@ -109,7 +109,10 @@ test('draft move RecordPage keeps record facts, versioned actions, grid save rev
     }),
   )
 
-  assert.match(html, /data-ui="record-page" data-scope="account-document-record-page" data-has-aside="true"/)
+  assert.match(
+    html,
+    /data-ui="record-page"(?: class="[^"]*")? data-scope="account-document-record-page" data-has-aside="true"/,
+  )
   assert.match(html, /data-ui="record-page-aside"[\s\S]*?mail\.chatter[\s\S]*?activity\.record/)
   assert.match(html, /Điều chỉnh cuối kỳ/)
   assert.match(html, /Tổng tiền:[\s\S]*?5\.000\.000/)
@@ -122,7 +125,7 @@ test('draft move RecordPage keeps record facts, versioned actions, grid save rev
   assert.match(html, /id="account-document-lines"/)
   assert.match(html, /name="action" value="save-lines"/)
   assert.match(html, /data-ui="faifo-grid-island"/)
-  assert.match(html, /data-ui="form-errors" role="alert"/)
+  assert.match(html, /data-ui="form-errors"(?: class="[^"]*")? role="alert"/)
   assert.doesNotMatch(html, /account_backend\.paymentState|data-ui="record-workspace"|data-ui="record-aside"/)
 })
 

@@ -287,7 +287,7 @@ const rowMarkup = (markup: string, id: string) =>
 
 const settled = () => new Promise<void>((resolve) => setImmediate(resolve))
 const shownRows = (markup: string) =>
-  [...markup.matchAll(/data-ui="ft-row" data-row="([^"]+)"/g)].map((match) => match[1])
+  [...markup.matchAll(/data-ui="ft-row"(?: class="[^"]*")? data-row="([^"]+)"/g)].map((match) => match[1])
 
 test('variants list: the screen’s words survive the module’s messages', () => {
   const merged = productBackend.messages as Record<'vi' | 'en', Record<string, string>>

@@ -117,19 +117,34 @@ export const gantt = (o: {
   empty?: TemplateResult
 }): TemplateResult => {
   const { rows, from, to, todayAt } = ganttSpan(o.items, o.today)
-  if (!rows.length) return o.empty ?? <p data-ui="gantt-empty">{o.labels.empty}</p>
+  if (!rows.length)
+    return (
+      o.empty ?? (
+        <p data-ui="gantt-empty" class="ks-gantt-empty">
+          {o.labels.empty}
+        </p>
+      )
+    )
   const width = (to - from + 1) * LAYOUT.dayWidth
   const at = (day: number) => (day - from) * LAYOUT.dayWidth
   return (
-    <div data-ui="gantt" style={`--gantt-label:${LAYOUT.labelWidth}px;--gantt-width:${width}px`}>
-      <div data-ui="gantt-scroll">
-        <div data-ui="gantt-canvas">
-          <div data-ui="gantt-head">
+    <div
+      data-ui="gantt"
+      class="ks-gantt"
+      style={`--gantt-label:${LAYOUT.labelWidth}px;--gantt-width:${width}px`}
+    >
+      <div data-ui="gantt-scroll" class="ks-gantt-scroll">
+        <div data-ui="gantt-canvas" class="ks-gantt-canvas">
+          <div data-ui="gantt-head" class="ks-gantt-head">
             {each(
               months(from, to, o.locale ?? 'en-GB'),
               (band) => band.key,
               (band) => (
-                <span data-ui="gantt-month" style={`--gantt-x:${band.x}px;--gantt-w:${band.width}px`}>
+                <span
+                  data-ui="gantt-month"
+                  class="ks-gantt-month"
+                  style={`--gantt-x:${band.x}px;--gantt-w:${band.width}px`}
+                >
                   {band.label}
                 </span>
               ),
@@ -137,29 +152,34 @@ export const gantt = (o: {
             {todayAt != null && (
               <span
                 data-ui="gantt-today"
+                class="ks-gantt-today"
                 style={`--gantt-x:${at(todayAt) + LAYOUT.dayWidth / 2}px`}
                 title={o.labels.today}
                 aria-hidden="true"
               />
             )}
           </div>
-          <div data-ui="gantt-body">
+          <div data-ui="gantt-body" class="ks-gantt-body">
             {each(
               rows,
               (row) => row.id,
               (row) => (
-                <a data-ui="gantt-row" href={row.href} title={row.detail ?? row.title}>
-                  <span data-ui="gantt-label">{row.title}</span>
-                  <span data-ui="gantt-track">
+                <a data-ui="gantt-row" class="ks-gantt-row" href={row.href} title={row.detail ?? row.title}>
+                  <span data-ui="gantt-label" class="ks-gantt-label">
+                    {row.title}
+                  </span>
+                  <span data-ui="gantt-track" class="ks-gantt-track">
                     {row.end == null ? (
                       <span
                         data-ui="gantt-point"
+                        class="ks-gantt-point"
                         style={`--gantt-x:${at(row.start)}px`}
                         data-inferred={String(row.inferredStart === true)}
                       />
                     ) : (
                       <span
                         data-ui="gantt-bar"
+                        class="ks-gantt-bar"
                         style={`--gantt-x:${at(row.start)}px;--gantt-w:${(row.end - row.start + 1) * LAYOUT.dayWidth}px`}
                         data-done={String(row.done === true)}
                         data-inferred={String(row.inferredStart === true)}
@@ -167,6 +187,7 @@ export const gantt = (o: {
                         {row.progress != null && (
                           <span
                             data-ui="gantt-fill"
+                            class="ks-gantt-fill"
                             style={`--gantt-p:${Math.max(0, Math.min(100, Math.round(row.progress)))}%`}
                           />
                         )}

@@ -58,7 +58,7 @@ test('pricelist create is a URL-addressable modal with stable identity', () => {
       errors: ['name: invalid'],
     }),
   )
-  assert.match(html, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(html, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.match(html, /name="id" value="draft-id"/)
   assert.match(html, /name="action" value="create"/)
   assert.match(html, /name="name"[^>]*value="Retail"/)
@@ -85,7 +85,7 @@ test('pricelist detail uses FormPage and preserves rejected rule values', () => 
       },
     ),
   )
-  assert.match(html, /data-ui="form-page" data-scope="pricelist-detail-page"/)
+  assert.match(html, /data-ui="form-page"(?: class="[^"]*")? data-scope="pricelist-detail-page"/)
   assert.match(html, /form="pricelist-settings-form"/)
   assert.match(html, /name="action" value="save-pricelist"/)
   assert.match(html, /name="action" value="add-item"/)

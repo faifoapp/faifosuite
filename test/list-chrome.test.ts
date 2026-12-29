@@ -80,7 +80,7 @@ test('chrome: a single view is not a choice, so no switcher appears', () => {
 
 test('chrome: the title is the title — no breadcrumb repeating the sidebar', () => {
   const html = render(base)
-  assert.match(html, /<h1 data-ui="title">[\s\S]*Trang/)
+  assert.match(html, /<h1 data-ui="title"(?: class="[^"]*")?>[\s\S]*Trang/)
   assert.ok(!html.includes('data-ui="crumb"'), 'the sidebar already says which app and which entry')
 })
 
@@ -92,11 +92,11 @@ test('chrome: catalogue layout keeps context and actions left while tools stay i
     search: { name: 'q', placeholder: 'Tìm sản phẩm…' },
     pager: { from: 1, to: 30, total: 84, prev: null, next: '/p?page=2' },
   })
-  assert.match(html, /data-ui="list-chrome" data-layout="catalogue"/)
-  assert.match(html, /data-ui="list-context">[\s\S]*Sản phẩm/)
+  assert.match(html, /data-ui="list-chrome"(?: class="[^"]*")? data-layout="catalogue"/)
+  assert.match(html, /data-ui="list-context"(?: class="[^"]*")?>[\s\S]*Sản phẩm/)
   assert.match(
     html,
-    /data-ui="list-chrome-row">[\s\S]*data-ui="chrome-lead"[\s\S]*data-ui="chrome-tools"[\s\S]*data-ui="chrome-search"[\s\S]*data-ui="chrome-tail"/,
+    /data-ui="list-chrome-row"(?: class="[^"]*")?>[\s\S]*data-ui="chrome-lead"[\s\S]*data-ui="chrome-tools"[\s\S]*data-ui="chrome-search"[\s\S]*data-ui="chrome-tail"/,
   )
 })
 
@@ -110,16 +110,16 @@ test('chrome: a facet shows what was filtered and where the × undoes it', () =>
       facets: [{ label: 'Tìm: xoai', without: '/admin/product/templates' }],
     },
   })
-  assert.match(html, /data-ui="facet-label">[\s\S]*Tìm: xoai/)
-  assert.match(html, /<a data-ui="facet-remove" href="\/admin\/product\/templates"/)
+  assert.match(html, /data-ui="facet-label"(?: class="[^"]*")?>[\s\S]*Tìm: xoai/)
+  assert.match(html, /<a data-ui="facet-remove"(?: class="[^"]*")? href="\/admin\/product\/templates"/)
   assert.match(html, /value="xoai"/, 'the box still holds what was typed')
 })
 
 test('chrome: an exhausted arrow stays in place, disabled, so the toolbar does not resize', () => {
   const html = render({ ...base, pager: { from: 1, to: 30, total: 84, prev: null, next: '/p?page=2' } })
-  assert.match(html, /<span data-ui="pager-step" data-dir="prev" aria-disabled="true">/)
-  assert.match(html, /<a data-ui="pager-step" data-dir="next" href="\/p\?page=2"/)
-  assert.match(html, /data-ui="pager-range">[\s\S]*1-30 \/ 84/)
+  assert.match(html, /<span data-ui="pager-step"(?: class="[^"]*")? data-dir="prev" aria-disabled="true">/)
+  assert.match(html, /<a data-ui="pager-step"(?: class="[^"]*")? data-dir="next" href="\/p\?page=2"/)
+  assert.match(html, /data-ui="pager-range"(?: class="[^"]*")?>[\s\S]*1-30 \/ 84/)
 })
 
 test('chrome: an empty list drops the pager rather than printing "1-0 / 0"', () => {
@@ -145,11 +145,11 @@ test('chrome: navigation stays URL-driven while compact search uses an accessibl
   assert.equal((html.match(/type="search"[^>]*autocomplete="off"/g) ?? []).length, 2)
   assert.match(
     html,
-    /<button data-ui="chrome-search-toggle" type="button"[^>]*aria-controls="backend-global-filter"/,
+    /<button data-ui="chrome-search-toggle"(?: class="[^"]*")? type="button"[^>]*aria-controls="backend-global-filter"/,
   )
-  assert.match(html, /<dialog data-ui="chrome-search-modal" id="backend-global-filter"/)
+  assert.match(html, /<dialog data-ui="chrome-search-modal"(?: class="[^"]*")? id="backend-global-filter"/)
   assert.ok(!html.includes('data-ui="chrome-search-close"'))
-  assert.match(html, /<button data-ui="chrome-search-apply" type="submit">[\s\S]*Áp dụng/)
+  assert.match(html, /<button data-ui="chrome-search-apply"(?: class="[^"]*")? type="submit">[\s\S]*Áp dụng/)
 })
 
 test('chrome: searching keeps the rest of the URL, because a GET form replaces all of it', () => {
@@ -210,7 +210,10 @@ test('chrome: capped totals retain the standard pager and navigation beyond the 
     },
   })
   assert.match(html, /10001-10050 \/ 10\.000\+/u)
-  assert.match(html, /data-ui="pager-step" data-dir="next" href="\/admin\/tasks\?cursor=10050"/u)
+  assert.match(
+    html,
+    /data-ui="pager-step"(?: class="[^"]*")? data-dir="next" href="\/admin\/tasks\?cursor=10050"/u,
+  )
   assert.equal((html.match(/data-ui="pager"/gu) ?? []).length, 1)
   const escaped = render({ pager: { from: 1, to: 1, total: 1, totalLabel: '<b>1+</b>' } })
   assert.doesNotMatch(escaped, /<b>/u)
@@ -221,7 +224,7 @@ test('command toolbar constrains its wrapping tail to the available width', () =
   const css = readFileSync('packages/faifosuite/src/modules/backend/design/lists.css', 'utf8')
   assert.match(
     css,
-    /\[data-ui="list-chrome"\]\[data-layout="command"\] \[data-ui="chrome-tail"\] \{[^}]*max-inline-size: 100%;[^}]*justify-content: flex-end;/u,
+    /\.fd-list-chrome\[data-layout="command"\] \.ks-chrome-tail \{[^}]*max-inline-size: 100%;[^}]*justify-content: flex-end;/u,
   )
 })
 

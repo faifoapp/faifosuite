@@ -84,11 +84,11 @@ test('checklist boxes show the host-rendered check symbol only when checked', as
   const css = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8')
   // The editor writes one SVG into every box; a drawn ::after tick on top of it
   // would paint a second mark, and an unhidden SVG would tick unchecked boxes.
-  assert.doesNotMatch(css, /\[data-ui="flow-editor-check"\][^{]*::(?:after|before)/)
+  assert.doesNotMatch(css, /\.ks-flow-editor-check[^{]*::(?:after|before)/)
   const rule = (selector) =>
-    css.match(new RegExp(`${selector.replace(/[[\]"=>-]/g, '\\$&')}\\s*\\{([^}]+)\\}`))?.[1] ?? ''
-  const base = '[data-flow-ui] [data-flow="live-doc"] [data-ui="flow-editor-check"]'
-  assert.match(rule(`${base} > [data-ui="icon"]`), /display: none/)
-  assert.match(rule(`${base}[aria-checked="true"] > [data-ui="icon"]`), /display: block/)
-  assert.doesNotMatch(css, /flow-editor-check"\]\[aria-checked="false"\][^{]*\{[^}]*display: block/)
+    css.match(new RegExp(`${selector.replace(/[[\]"=>.-]/g, '\\$&')}\\s*\\{([^}]+)\\}`))?.[1] ?? ''
+  const base = '[data-flow-ui] [data-flow="live-doc"] .ks-flow-editor-check'
+  assert.match(rule(`${base} > .fd-icon`), /display: none/)
+  assert.match(rule(`${base}[aria-checked="true"] > .fd-icon`), /display: block/)
+  assert.doesNotMatch(css, /ks-flow-editor-check\[aria-checked="false"\][^{]*\{[^}]*display: block/)
 })

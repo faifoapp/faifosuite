@@ -99,7 +99,12 @@ const destination = (node: MenuNode): string => {
 
 const navigationLeading = (node: MenuNode, root: boolean): JSXChild | undefined => {
   if (node.icon && hasIcon(node.icon)) return icon(node.icon)
-  if (root) return <span data-ui="app-monogram">{node.label.slice(0, 1)}</span>
+  if (root)
+    return (
+      <span data-ui="app-monogram" class="ks-app-monogram">
+        {node.label.slice(0, 1)}
+      </span>
+    )
   return undefined
 }
 
@@ -181,7 +186,11 @@ const navigationModel = (
   const supplementary =
     menu.length === 0 || options.navItems !== undefined ? (
       <>
-        {menu.length === 0 && <p data-ui="sidebar-empty">{_('backend.nav.noMatch')}</p>}
+        {menu.length === 0 && (
+          <p data-ui="sidebar-empty" class="ks-sidebar-empty">
+            {_('backend.nav.noMatch')}
+          </p>
+        )}
         {options.navItems ?? ''}
       </>
     ) : undefined
@@ -205,7 +214,9 @@ export const sidebarNavigationContent = (_: Translator, options: SidebarOptions)
         ),
       )}
       {model.supplementary !== undefined && (
-        <div data-ui="navigation-supplementary">{model.supplementary}</div>
+        <div data-ui="navigation-supplementary" class="fd-navigation-supplementary">
+          {model.supplementary}
+        </div>
       )}
     </>
   )
@@ -251,7 +262,9 @@ export const sidebarNavigation = (_: Translator, navigation: SidebarNavigation):
 )
 
 export const sidebarNavigationSlot = (navigation: SidebarNavigation): TemplateResult => (
-  <div data-ui="navigation-supplementary">{navigation.content}</div>
+  <div data-ui="navigation-supplementary" class="fd-navigation-supplementary">
+    {navigation.content}
+  </div>
 )
 
 export const sidebarFoot = (
@@ -261,23 +274,30 @@ export const sidebarFoot = (
 ): TemplateResult => {
   const { viewer = null, indicators = [], footItems } = options
   return (
-    <div data-ui="sidebar-foot" data-placement={placement}>
-      <div data-ui="sidebar-tools">
+    <div data-ui="sidebar-foot" class="ks-sidebar-foot" data-placement={placement}>
+      <div data-ui="sidebar-tools" class="ks-sidebar-tools">
         {(indicators.length > 0 || !!footItems) && (
-          <div data-ui="indicators">
+          <div data-ui="indicators" class="ks-indicators">
             {each(
               indicators,
               (indicator) => indicator.id,
               (indicator) => (
                 <a
                   data-ui="indicator"
+                  class="ks-indicator"
                   data-kind={indicator.id}
                   href={indicator.path}
                   title={indicator.label}
                   aria-label={indicator.label}
                 >
-                  <span data-ui="indicator-icon">{icon(indicator.icon)}</span>
-                  {indicator.count > 0 && <span data-ui="indicator-count">{String(indicator.count)}</span>}
+                  <span data-ui="indicator-icon" class="ks-indicator-icon">
+                    {icon(indicator.icon)}
+                  </span>
+                  {indicator.count > 0 && (
+                    <span data-ui="indicator-count" class="ks-indicator-count">
+                      {String(indicator.count)}
+                    </span>
+                  )}
                 </a>
               ),
             )}
@@ -299,31 +319,44 @@ export const sidebarFoot = (
         />
 
         {!!viewer && (
-          <details data-ui="viewer">
-            <summary data-ui="viewer-trigger" title={viewer.name} aria-label={viewer.name}>
-              <span data-ui="avatar" aria-hidden="true">
+          <details data-ui="viewer" class="ks-viewer">
+            <summary
+              data-ui="viewer-trigger"
+              class="ks-viewer-trigger"
+              title={viewer.name}
+              aria-label={viewer.name}
+            >
+              <span data-ui="avatar" class="fd-avatar" aria-hidden="true">
                 {initials(viewer.name)}
               </span>
-              <span data-ui="viewer-presence" aria-hidden="true" />
+              <span data-ui="viewer-presence" class="ks-viewer-presence" aria-hidden="true" />
             </summary>
-            <div data-ui="viewer-menu">
-              <span data-ui="viewer-who">
-                <span data-ui="viewer-name">
+            <div data-ui="viewer-menu" class="ks-viewer-menu">
+              <span data-ui="viewer-who" class="ks-viewer-who">
+                <span data-ui="viewer-name" class="ks-viewer-name">
                   {viewer.profilePath ? <a href={viewer.profilePath}>{viewer.name}</a> : viewer.name}
                 </span>
                 {(viewer.companies.length > 1 || !!viewer.branchName) && (
-                  <span data-ui="viewer-company">
+                  <span data-ui="viewer-company" class="ks-viewer-company">
                     {viewer.companyName ?? viewer.company}
                     {viewer.branchName ? ` · ${viewer.branchName}` : ''}
                   </span>
                 )}
               </span>
               {!!viewer.contextPath && (
-                <a data-ui="viewer-context-switcher" href={viewer.contextPath}>
-                  <span data-ui="viewer-context-icon">{icon('building-2')}</span>
-                  <span data-ui="viewer-context-copy">
-                    <span data-ui="viewer-context-label">{_('backend.switchCompany')}</span>
-                    <span data-ui="viewer-company">
+                <a
+                  data-ui="viewer-context-switcher"
+                  class="ks-viewer-context-switcher"
+                  href={viewer.contextPath}
+                >
+                  <span data-ui="viewer-context-icon" class="ks-viewer-context-icon">
+                    {icon('building-2')}
+                  </span>
+                  <span data-ui="viewer-context-copy" class="ks-viewer-context-copy">
+                    <span data-ui="viewer-context-label" class="ks-viewer-context-label">
+                      {_('backend.switchCompany')}
+                    </span>
+                    <span data-ui="viewer-company" class="ks-viewer-company">
                       {viewer.companyName ?? viewer.company}
                       {viewer.branchName ? ` · ${viewer.branchName}` : ''}
                     </span>
@@ -331,10 +364,17 @@ export const sidebarFoot = (
                 </a>
               )}
               {viewer.signOut !== null && (
-                <form data-ui="signout" method="post" action={viewer.signOut?.action ?? '/logout'}>
-                  <button data-ui="signout-button" type="submit">
+                <form
+                  data-ui="signout"
+                  class="ks-signout"
+                  method="post"
+                  action={viewer.signOut?.action ?? '/logout'}
+                >
+                  <button data-ui="signout-button" class="ks-signout-button" type="submit">
                     {icon('log-out')}
-                    <span data-ui="signout-label">{_('backend.signOut')}</span>
+                    <span data-ui="signout-label" class="ks-signout-label">
+                      {_('backend.signOut')}
+                    </span>
                   </button>
                 </form>
               )}

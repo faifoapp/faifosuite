@@ -152,8 +152,8 @@ test('Chatter backend E2E: Product bridge renders, follows, posts attachments an
       .view({ resModel: 'product.Template', resId: 'tpl-collab', lang: 'en' })
       .view(),
   )
-  assert.match(chatter, /data-ui="chatter" data-state="loading"/)
-  assert.match(chatter, /data-ui="chatter-kind" data-kind="comment"/)
+  assert.match(chatter, /data-ui="chatter"(?: class="[^"]*")? data-state="loading"/)
+  assert.match(chatter, /data-ui="chatter-kind"(?: class="[^"]*")? data-kind="comment"/)
   assert.doesNotMatch(chatter, /data-ui="chatter-composer"/)
 
   const navigation = await e2e.client.get('/admin/product/templates/tpl-collab?lang=en', {
@@ -168,7 +168,7 @@ test('Chatter backend E2E: Product bridge renders, follows, posts attachments an
   assert.match(navigationHtml, /data-ket-slot="backend\.content"/)
   assert.doesNotMatch(navigationHtml, /<!doctype/)
   assert.match(navigationHtml, /data-ket-slot="backend\.global-topbar"/)
-  assert.match(navigationHtml, /data-ui="sidebar-foot" data-placement="header"/)
+  assert.match(navigationHtml, /data-ui="sidebar-foot"(?: class="[^"]*")? data-placement="header"/)
   assert.match(navigationHtml, /mail\.inbox-indicator/)
 
   const bootstrap = await e2e.client.get('/_ket/islands.js')
@@ -468,7 +468,7 @@ test('Activity backend E2E: Product scheduling, due state, atomic completion and
       .view({ resModel: 'product.Template', resId: 'tpl-collab', lang: 'en' })
       .view(),
   )
-  assert.match(productHtml, /data-ui="activity-record" data-state="loading"/)
+  assert.match(productHtml, /data-ui="activity-record"(?: class="[^"]*")? data-state="loading"/)
   assert.match(productHtml, /data-ui="activity-schedule-trigger"/)
   assert.doesNotMatch(productHtml, /data-ui="activity-schedule"/)
   const bootstrap = await e2e.client.get('/_ket/islands.js')

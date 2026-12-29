@@ -49,5 +49,5 @@ test('sprint collection remains specialized and opens short creation in a modal'
   assert.match(open, /name="id" value="draft-id"/)
   assert.match(open, /name="idempotencyKey" value="draft-key"/)
   assert.match(open, /name="name"[^>]*value="Draft sprint"/)
-  assert.match(open, /data-ui="form-errors" role="alert"/)
+  assert.match(open, /data-ui="form-errors"(?: class="[^"]*")? role="alert"/)
 })

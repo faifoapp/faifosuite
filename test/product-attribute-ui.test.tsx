@@ -205,8 +205,8 @@ test('ReorderList exports its semantic and CSS contract, including native order 
       ]}
     />,
   )
-  assert.match(html, /<ol data-ui="reorder-list-rows" aria-label="Values"/)
-  assert.match(html, /data-ui="reorder-list-value" type="hidden" name="order"/)
+  assert.match(html, /<ol data-ui="reorder-list-rows"(?: class="[^"]*")? aria-label="Values"/)
+  assert.match(html, /data-ui="reorder-list-value"(?: class="[^"]*")? type="hidden" name="order"/)
   assert.match(html, /data-reorder-action="up"/)
   assert.match(html, /data-reorder-action="down"/)
   assert.match(html, /draggable/)
@@ -221,7 +221,7 @@ test('ReorderList exports its semantic and CSS contract, including native order 
     assert.ok(HOOKS.includes(hook))
     assert.ok(
       readFileSync('node_modules/faifo-design/dist/interactions/reorder-list/styles.css', 'utf8').includes(
-        `[data-ui="${hook}"]`,
+        `.fd-${hook}`,
       ),
     )
   }

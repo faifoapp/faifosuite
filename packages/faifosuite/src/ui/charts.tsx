@@ -80,24 +80,34 @@ export const chart = (o: {
 }): TemplateResult => {
   if (!o.keys.length)
     return (
-      <div data-ui="chart" data-kind={o.kind}>
-        <p data-ui="chart-empty">{o.empty ?? ''}</p>
+      <div data-ui="chart" class="ks-chart" data-kind={o.kind}>
+        <p data-ui="chart-empty" class="ks-chart-empty">
+          {o.empty ?? ''}
+        </p>
       </div>
     )
   return (
-    <div data-ui="chart" data-kind={o.kind}>
-      {o.plot !== null && <div data-ui="chart-plot">{o.plot}</div>}
-      <ul data-ui="chart-legend">
+    <div data-ui="chart" class="ks-chart" data-kind={o.kind}>
+      {o.plot !== null && (
+        <div data-ui="chart-plot" class="ks-chart-plot">
+          {o.plot}
+        </div>
+      )}
+      <ul data-ui="chart-legend" class="ks-chart-legend">
         {each(
           o.keys,
           (key) => key.id,
           (key) => (
-            <li data-ui="chart-legend-item" data-series={slotOf(key.series)}>
-              <span data-ui="chart-legend-swatch" />
-              <span data-ui="chart-legend-label">
+            <li data-ui="chart-legend-item" class="ks-chart-legend-item" data-series={slotOf(key.series)}>
+              <span data-ui="chart-legend-swatch" class="ks-chart-legend-swatch" />
+              <span data-ui="chart-legend-label" class="ks-chart-legend-label">
                 {key.href ? <a href={key.href}>{key.label}</a> : key.label}
               </span>
-              {!!key.value && <span data-ui="chart-legend-value">{key.value}</span>}
+              {!!key.value && (
+                <span data-ui="chart-legend-value" class="ks-chart-legend-value">
+                  {key.value}
+                </span>
+              )}
             </li>
           ),
         )}
@@ -145,7 +155,7 @@ export const delta = (o: {
   direction: 'up' | 'down' | 'flat'
   sentiment: 'good' | 'bad' | 'neutral'
 }): TemplateResult => (
-  <span data-ui="delta" data-direction={o.direction} data-sentiment={o.sentiment}>
+  <span data-ui="delta" class="ks-delta" data-direction={o.direction} data-sentiment={o.sentiment}>
     {o.label}
   </span>
 )

@@ -114,6 +114,6 @@ test('D2 an order shows its deliveries and opens them in Stock; it does not deli
   assert.equal(picking.status, 200)
   assert.doesNotMatch(
     await picking.text(),
-    /data-ui="navigation-item" data-active="true"[^>]*href="\/admin\/sales/,
+    /data-ui="navigation-item"(?: class="[^"]*")? data-active="true"[^>]*href="\/admin\/sales/,
   )
 })

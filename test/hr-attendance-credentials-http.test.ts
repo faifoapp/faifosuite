@@ -57,7 +57,7 @@ const kioskRequestKey = '014d0a65-f11e-44f5-a19f-15f4556525bb'
 const qrRequestKey = '68dfd489-6ff7-4fb9-af59-8567bdb89ad9'
 const digest = (value: string) => createHash('sha256').update(value).digest('hex')
 const secretFrom = (html: string): string => {
-  const found = html.match(/data-ui="notice-message">(?:<[^>]*>)*([A-Za-z0-9_-]{16,})/)
+  const found = html.match(/data-ui="notice-message"(?: class="[^"]*")?>(?:<[^>]*>)*([A-Za-z0-9_-]{16,})/)
   assert.ok(found?.[1], html)
   return found[1]
 }

@@ -4,30 +4,30 @@
 
   /* A workspace with a media panel or attribute lines is a product record. It says so on itself, and
      its parts read that with a style query: a :has() above them restyled the whole page. */
-  [data-ui="record-workspace"]:has([data-ui="media"]),
-  [data-ui="record-workspace"]:has(form[action*="attribute-lines"]) {
+  .ks-record-workspace:has(.ks-media),
+  .ks-record-workspace:has(form[action*="attribute-lines"]) {
     --ks-product-record: true;
   }
-  [data-ui="record-workspace"]:has(form[action*="attribute-lines"]) {
+  .ks-record-workspace:has(form[action*="attribute-lines"]) {
     --ks-product-attributes: true;
   }
   @container style(--ks-product-record: true) {
-    [data-ui="record-workspace"][data-ui] [data-ui="record-top"] {
+    .ks-record-workspace.ks-record-workspace .ks-record-top {
       gap: var(--space-4, 16px);
       padding: var(--space-4, 16px) var(--space-5, 20px) var(--space-3, 12px);
       border-block-end: 0;
     }
 
-    [data-ui="record-workspace"][data-ui] [data-ui="record-navigation"] {
+    .ks-record-workspace.ks-record-workspace .ks-record-navigation {
       padding-inline: var(--space-5, 20px);
       border-block-end: 1px solid var(--admin-divider-subtle);
     }
 
-    [data-ui="record-workspace"][data-ui] [data-ui="record-body"] {
+    .ks-record-workspace.ks-record-workspace .ks-record-body {
       padding: var(--space-4, 16px) var(--space-5, 20px) var(--space-8, 32px);
       border-block-start: 0;
     }
-    [data-ui="record-workspace"][data-ui] [data-ui="section"] {
+    .ks-record-workspace.ks-record-workspace .fd-section {
       gap: var(--space-3, 12px);
       padding: var(--space-4, 16px);
       border: 1px solid var(--admin-divider-subtle);
@@ -35,10 +35,7 @@
       background: var(--admin-card);
     }
 
-    [data-ui="record-workspace"][data-ui]
-      [data-ui="section"]
-      > [data-ui="section-body"]
-      > [data-ui="surface"] {
+    .ks-record-workspace.ks-record-workspace .fd-section > .fd-section-body > .fd-surface {
       padding: 0;
       border: 0;
       background: transparent;
@@ -48,22 +45,22 @@
   /* The attribute-lines selectors this replaced named a form, one type selector heavier than the media
      ones. :not(form) matches every workspace and adds just that weight. */
   @container style(--ks-product-attributes: true) {
-    [data-ui="record-workspace"][data-ui]:not(form) [data-ui="record-top"] {
+    .ks-record-workspace.ks-record-workspace:not(form) .ks-record-top {
       gap: var(--space-4, 16px);
       padding: var(--space-4, 16px) var(--space-5, 20px) var(--space-3, 12px);
       border-block-end: 0;
     }
 
-    [data-ui="record-workspace"][data-ui]:not(form) [data-ui="record-navigation"] {
+    .ks-record-workspace.ks-record-workspace:not(form) .ks-record-navigation {
       padding-inline: var(--space-5, 20px);
       border-block-end: 1px solid var(--admin-divider-subtle);
     }
 
-    [data-ui="record-workspace"][data-ui]:not(form) [data-ui="record-body"] {
+    .ks-record-workspace.ks-record-workspace:not(form) .ks-record-body {
       padding: var(--space-4, 16px) var(--space-5, 20px) var(--space-8, 32px);
       border-block-start: 0;
     }
-    [data-ui="record-workspace"][data-ui]:not(form) [data-ui="section"] {
+    .ks-record-workspace.ks-record-workspace:not(form) .fd-section {
       gap: var(--space-3, 12px);
       padding: var(--space-4, 16px);
       border: 1px solid var(--admin-divider-subtle);
@@ -71,68 +68,65 @@
       background: var(--admin-card);
     }
 
-    [data-ui="record-workspace"][data-ui]:not(form)
-      [data-ui="section"]
-      > [data-ui="section-body"]
-      > [data-ui="surface"] {
+    .ks-record-workspace.ks-record-workspace:not(form) .fd-section > .fd-section-body > .fd-surface {
       padding: 0;
       border: 0;
       background: transparent;
       box-shadow: none;
     }
-    [data-ui="record-workspace"][data-ui]:not(form) [data-ui="record-body"] > [data-ui="stack"] {
+    .ks-record-workspace.ks-record-workspace:not(form) .ks-record-body > .fd-stack {
       gap: var(--space-3, 12px);
     }
   }
 
-  [data-ui="record-field-grid"] {
+  .ks-record-field-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3, 12px) var(--space-4, 16px);
   }
-  [data-ui="record-field-grid"] [data-ui="form-field"] {
+  .ks-record-field-grid .ks-form-field {
     min-inline-size: 0;
   }
 
-  [data-ui="record-header-actions"] {
+  .ks-record-header-actions {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
     gap: var(--space-2, 8px);
   }
-  [data-ui="record-header-actions"] [data-ui="action"] {
+  .ks-record-header-actions .fd-action {
     min-block-size: var(--control-height-lg, 40px);
     padding-inline: var(--space-4, 16px);
     font-size: var(--font-size-sm, 12px);
   }
-  [data-ui="record-header-actions"] [data-ui="action"][data-icon-only="true"] {
+  .ks-record-header-actions .fd-action[data-icon-only="true"] {
     inline-size: var(--control-height-lg, 40px);
     padding: 0;
   }
-  [data-ui="record-save-split"] {
+  .ks-record-save-split {
     display: inline-flex;
   }
-  [data-ui="record-save-split"] > [data-ui="action"]:first-child {
+  .ks-record-save-split > .fd-action:first-child {
     min-inline-size: 9rem;
     border-start-end-radius: 0;
     border-end-end-radius: 0;
   }
-  [data-ui="record-save-split"] > [data-ui="action"]:last-child {
+  .ks-record-save-split > .fd-action:last-child {
     inline-size: var(--control-height-lg, 40px);
     padding: 0;
     border-inline-start-color: color-mix(in srgb, var(--admin-ink) 18%, transparent);
     border-start-start-radius: 0;
     border-end-start-radius: 0;
   }
-  [data-ui="record-save-split"] [data-ui="icon"] {
+  .ks-record-save-split .fd-icon {
     inline-size: 1rem;
   }
 
-  [data-ui="record-rail"] {
+  .fd-record-rail {
     display: grid;
     gap: var(--space-3, 12px);
   }
-  [data-ui="record-rail-card"] {
+  .ks-record-rail-card {
     display: grid;
     gap: var(--space-3, 12px);
     padding: var(--space-4, 16px);
@@ -140,54 +134,54 @@
     border-radius: var(--radius-md, 7px);
     background: var(--admin-card);
   }
-  [data-ui="record-rail-card"] > h2,
-  [data-ui="record-rail-card"] > p {
+  .ks-record-rail-card > h2,
+  .ks-record-rail-card > p {
     margin: 0;
   }
-  [data-ui="record-rail-card"] > h2 {
+  .ks-record-rail-card > h2 {
     font-size: var(--font-size-base, 14px);
   }
-  [data-ui="record-rail-card"] > p {
+  .ks-record-rail-card > p {
     margin-block-start: calc(-1 * var(--space-2, 8px));
     color: var(--admin-ink-muted);
     font-size: var(--font-size-xs, 11px);
   }
-  [data-ui="record-system-facts"] {
+  .ks-record-system-facts {
     display: grid;
     gap: var(--space-2, 8px);
     margin: 0;
   }
-  [data-ui="record-system-facts"] > div {
+  .ks-record-system-facts > div {
     display: grid;
     grid-template-columns: minmax(5rem, 0.8fr) minmax(0, 1.2fr);
     align-items: start;
     gap: var(--space-3, 12px);
   }
-  [data-ui="record-system-facts"] > div[data-record-divider="true"] {
+  .ks-record-system-facts > div[data-record-divider="true"] {
     margin-block-start: var(--space-2, 8px);
     padding-block-start: var(--space-3, 12px);
     border-block-start: 1px solid var(--admin-divider-subtle);
   }
-  [data-ui="record-system-facts"] dt,
-  [data-ui="record-system-facts"] dd {
+  .ks-record-system-facts dt,
+  .ks-record-system-facts dd {
     margin: 0;
     font-size: var(--font-size-xs, 11px);
   }
-  [data-ui="record-system-facts"] dt {
+  .ks-record-system-facts dt {
     color: var(--admin-ink-muted);
   }
-  [data-ui="record-system-facts"] dd {
+  .ks-record-system-facts dd {
     overflow: hidden;
     color: var(--admin-ink-secondary);
     text-align: end;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  [data-ui="record-switches"] {
+  .ks-record-switches {
     display: grid;
     gap: var(--space-2, 8px);
   }
-  [data-ui="record-switch"] {
+  .ks-record-switch {
     display: flex;
     min-block-size: 1.5rem;
     align-items: center;
@@ -196,17 +190,17 @@
     color: var(--admin-ink-secondary);
     font-size: var(--font-size-xs, 11px);
   }
-  [data-ui="record-switch"] > span {
+  .ks-record-switch > span {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2, 8px);
   }
-  [data-ui="record-switch"] [data-ui="icon"] {
+  .ks-record-switch .fd-icon {
     inline-size: 0.875rem;
     block-size: 0.875rem;
     color: var(--admin-ink-muted);
   }
-  [data-ui="record-switch-input"] {
+  .ks-record-switch-input {
     inline-size: 1.75rem;
     block-size: 1rem;
     margin: 0;
@@ -216,7 +210,7 @@
     background: var(--admin-control);
     opacity: 1;
   }
-  [data-ui="record-switch-input"]::after {
+  .ks-record-switch-input::after {
     display: block;
     inline-size: 0.75rem;
     block-size: 0.75rem;
@@ -225,17 +219,17 @@
     background: var(--admin-ink-muted);
     content: "";
   }
-  [data-ui="record-activity-list"] {
+  .ks-record-activity-list {
     display: grid;
     gap: var(--space-3, 12px);
   }
-  [data-ui="record-activity-item"] {
+  .ks-record-activity-item {
     display: grid;
     grid-template-columns: 1.75rem minmax(0, 1fr);
     align-items: start;
     gap: var(--space-2, 8px);
   }
-  [data-ui="record-activity-item"] > span {
+  .ks-record-activity-item > span {
     display: grid;
     inline-size: 1.75rem;
     block-size: 1.75rem;
@@ -244,30 +238,30 @@
     background: var(--color-primary-subtle);
     color: var(--admin-accent-text);
   }
-  [data-ui="record-activity-item"] > span[data-tone="success"] {
+  .ks-record-activity-item > span[data-tone="success"] {
     background: var(--color-success-bg);
     color: var(--color-success);
   }
-  [data-ui="record-activity-item"] [data-ui="icon"] {
+  .ks-record-activity-item .fd-icon {
     inline-size: 0.875rem;
     block-size: 0.875rem;
   }
-  [data-ui="record-activity-item"] p,
-  [data-ui="record-activity-item"] strong,
-  [data-ui="record-activity-item"] small {
+  .ks-record-activity-item p,
+  .ks-record-activity-item strong,
+  .ks-record-activity-item small {
     display: block;
     margin: 0;
   }
-  [data-ui="record-activity-item"] strong {
+  .ks-record-activity-item strong {
     color: var(--admin-ink-secondary);
     font-size: var(--font-size-xs, 11px);
   }
-  [data-ui="record-activity-item"] small {
+  .ks-record-activity-item small {
     margin-block-start: var(--space-1, 4px);
     color: var(--admin-ink-muted);
     font-size: var(--font-size-2xs, 10px);
   }
-  [data-ui="record-rail-card"] > [data-ui="action"] {
+  .ks-record-rail-card > .fd-action {
     inline-size: 100%;
   }
   /* Attribute and variant management is deliberately denser than the general
@@ -279,34 +273,34 @@
     min-inline-size: 0;
     gap: var(--space-4, 16px);
   }
-  [data-scope="product-variants"] [data-ui="section"] {
+  [data-scope="product-variants"] .fd-section {
     min-inline-size: 0;
     gap: var(--space-3, 12px);
     padding: var(--space-3, 12px);
   }
-  [data-scope="product-variants"] [data-ui="section-head"] {
+  [data-scope="product-variants"] .fd-section-head {
     min-inline-size: 0;
     align-items: center;
   }
-  [data-scope="product-variants"] [data-ui="section-body"] {
+  [data-scope="product-variants"] .fd-section-body {
     min-inline-size: 0;
   }
-  [data-scope="product-variants"] [data-ui="section-title"] {
+  [data-scope="product-variants"] .fd-section-title {
     font-size: var(--font-size-base, 14px);
   }
-  [data-scope="product-variants"] [data-ui="section-description"] {
+  [data-scope="product-variants"] .fd-section-description {
     margin-block-start: var(--space-1, 4px);
     font-size: var(--font-size-xs, 11px);
   }
-  [data-scope="product-variants"] [data-ui="section-actions"] {
+  [data-scope="product-variants"] .fd-section-actions {
     display: flex;
     align-items: center;
     gap: var(--space-2, 8px);
   }
-  [data-scope="product-variants"] [data-ui="section-actions"] [data-ui="action"] {
+  [data-scope="product-variants"] .fd-section-actions .fd-action {
     min-block-size: var(--control-height-sm, 30px);
   }
-  [data-scope="product-variants"] [data-ui="table-scroll"] {
+  [data-scope="product-variants"] .fd-table-scroll {
     max-inline-size: 100%;
     min-inline-size: 0;
     overflow: auto;
@@ -314,11 +308,11 @@
     border-radius: var(--radius-sm, 5px);
     background: color-mix(in srgb, var(--admin-card) 78%, var(--admin-canvas));
   }
-  [data-scope="product-variants"] [data-ui="table"] {
+  [data-scope="product-variants"] .fd-table {
     min-inline-size: 52rem;
     background: transparent;
   }
-  [data-scope="product-variants"] [data-ui="table"] thead th {
+  [data-scope="product-variants"] .fd-table thead th {
     block-size: 2.25rem;
     padding: 0 var(--space-3, 12px);
     border-block-end-color: var(--admin-divider-subtle);
@@ -328,20 +322,20 @@
     letter-spacing: 0.035em;
     text-transform: uppercase;
   }
-  [data-scope="product-variants"] [data-ui="table"] tbody td {
+  [data-scope="product-variants"] .fd-table tbody td {
     block-size: 2.75rem;
     padding: var(--space-2, 8px) var(--space-3, 12px);
     border-block-end-color: var(--table-border);
     color: var(--admin-ink-secondary);
     font-size: var(--font-size-xs, 11px);
   }
-  [data-scope="product-variants"] [data-ui="table"] tbody tr:last-child td {
+  [data-scope="product-variants"] .fd-table tbody tr:last-child td {
     border-block-end: 0;
   }
-  [data-scope="product-variants"] [data-ui="table"] tbody tr:hover td {
+  [data-scope="product-variants"] .fd-table tbody tr:hover td {
     background: var(--table-row-hover);
   }
-  [data-scope="product-variants"] [data-ui="cell"] strong {
+  [data-scope="product-variants"] .fd-cell strong {
     color: var(--admin-ink);
     font-weight: var(--font-weight-medium, 500);
   }
@@ -351,21 +345,21 @@
     color: var(--admin-ink-muted);
     text-align: center;
   }
-  [data-scope="product-variants"] [data-product-grip="true"] [data-ui="icon"] {
+  [data-scope="product-variants"] [data-product-grip="true"] .fd-icon {
     inline-size: 0.875rem;
   }
-  [data-scope="product-variants"] [data-product-values="true"] [data-ui="inline"] {
+  [data-scope="product-variants"] [data-product-values="true"] .fd-inline {
     flex-wrap: nowrap;
     gap: var(--space-1, 4px);
   }
-  [data-scope="product-variants"] [data-product-values="true"] [data-ui="badge"] {
+  [data-scope="product-variants"] [data-product-values="true"] .fd-badge {
     min-block-size: 1.375rem;
     white-space: nowrap;
   }
   [data-scope="product-variants"]
     [data-product-table="attributes"]
     [data-product-values="true"]
-    [data-ui="badge"]::before {
+    .fd-badge::before {
     inline-size: 0.4375rem;
     block-size: 0.4375rem;
     flex: 0 0 auto;
@@ -376,35 +370,35 @@
   [data-scope="product-variants"]
     [data-product-table="attributes"]
     [data-product-values="true"]
-    [data-ui="badge"]:nth-child(3n + 1)::before {
+    .fd-badge:nth-child(3n + 1)::before {
     background: #111318;
   }
   [data-scope="product-variants"]
     [data-product-table="attributes"]
     [data-product-values="true"]
-    [data-ui="badge"]:nth-child(3n + 2)::before {
+    .fd-badge:nth-child(3n + 2)::before {
     background: #d8dde6;
   }
   [data-scope="product-variants"]
     [data-product-table="attributes"]
     [data-product-values="true"]
-    [data-ui="badge"]:nth-child(3n)::before {
+    .fd-badge:nth-child(3n)::before {
     background: var(--color-warning);
   }
-  [data-scope="product-variants"] [data-product-values="true"] [data-ui="count-badge"] {
+  [data-scope="product-variants"] [data-product-values="true"] .fd-count-badge {
     flex: 0 0 auto;
   }
-  [data-scope="product-variants"] [data-ui="cell"] > [data-ui="action-group"] {
+  [data-scope="product-variants"] .fd-cell > .fd-action-group {
     justify-content: flex-end;
     gap: var(--space-1, 4px);
   }
-  [data-scope="product-variants"] [data-ui="cell"] [data-ui="action"][data-icon-only="true"] {
+  [data-scope="product-variants"] .fd-cell .fd-action[data-icon-only="true"] {
     inline-size: var(--control-height-xs, 26px);
     min-block-size: var(--control-height-xs, 26px);
     block-size: var(--control-height-xs, 26px);
     padding: 0;
   }
-  [data-scope="product-variants"] [data-ui="cell"] [data-ui="action-icon"] [data-ui="icon"] {
+  [data-scope="product-variants"] .fd-cell .ks-action-icon .fd-icon {
     inline-size: 0.8125rem;
   }
   [data-scope="product-variants"] [data-product-attribute-add="true"] {
@@ -435,7 +429,7 @@
     background: var(--admin-control-hover);
     color: var(--admin-ink);
   }
-  [data-scope="product-variants"] [data-product-attribute-add="true"] > summary [data-ui="icon"] {
+  [data-scope="product-variants"] [data-product-attribute-add="true"] > summary .fd-icon {
     inline-size: 0.875rem;
   }
   [data-scope="product-variants"] [data-product-attribute-form="true"] {
@@ -457,13 +451,13 @@
     align-items: center;
     gap: var(--space-2, 8px);
   }
-  [data-scope="product-variants"] [data-product-pagination="true"] [data-ui="form-control"] {
+  [data-scope="product-variants"] [data-product-pagination="true"] .ks-form-control {
     inline-size: 4rem;
     min-block-size: var(--admin-field-height, 32px);
     block-size: var(--admin-field-height, 32px);
     opacity: 1;
   }
-  [data-scope="product-variants"] [data-product-pagination="true"] [data-ui="action"] {
+  [data-scope="product-variants"] [data-product-pagination="true"] .fd-action {
     min-block-size: var(--control-height-sm, 30px);
     block-size: var(--control-height-sm, 30px);
   }
@@ -472,14 +466,14 @@
     padding-block: var(--space-4, 16px);
     text-align: center;
   }
-  [data-ui="record-workspace"] [data-ui="media"][data-ui] {
+  .ks-record-workspace .ks-media.ks-media {
     display: grid;
     grid-template-columns: minmax(14rem, 0.75fr) minmax(0, 1.5fr);
     align-items: stretch;
     gap: var(--space-3, 12px);
   }
-  [data-ui="record-workspace"] [data-ui="media"] [data-ui="media-primary"],
-  [data-ui="record-workspace"] [data-ui="media"] [data-ui="media-placeholder"] {
+  .ks-record-workspace .ks-media .ks-media-primary,
+  .ks-record-workspace .ks-media .ks-media-placeholder {
     inline-size: 100%;
     block-size: 100%;
     min-block-size: 19rem;
@@ -488,18 +482,18 @@
     background: var(--admin-surface-subtle);
     object-fit: cover;
   }
-  [data-ui="record-workspace"] [data-ui="media"] [data-ui="media-gallery"] {
+  .ks-record-workspace .ks-media .fd-media-gallery {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-2, 8px);
   }
-  [data-ui="record-workspace"] [data-ui="media"] [data-ui="media-item"] {
+  .ks-record-workspace .ks-media .fd-media-item {
     min-inline-size: 0;
     aspect-ratio: 4 / 3;
     border-radius: var(--radius-sm, 5px);
   }
-  [data-ui="record-workspace"] [data-ui="media"] [data-ui="media-actions"],
-  [data-ui="record-workspace"] [data-ui="media"] [data-ui="media-extension"] {
+  .ks-record-workspace .ks-media .ks-media-actions,
+  .ks-record-workspace .ks-media .ks-media-extension {
     grid-column: 1 / -1;
   }
 
@@ -508,54 +502,54 @@
 
   @media (max-width: 47.9375rem) {
     @container style(--ks-product-record: true) {
-      [data-ui="record-workspace"][data-ui] [data-ui="record-top"],
-      [data-ui="record-workspace"][data-ui] [data-ui="record-body"] {
+      .ks-record-workspace.ks-record-workspace .ks-record-top,
+      .ks-record-workspace.ks-record-workspace .ks-record-body {
         padding-inline: var(--space-3, 12px);
       }
     }
     @container style(--ks-product-attributes: true) {
-      [data-ui="record-workspace"][data-ui]:not(form) [data-ui="record-top"],
-      [data-ui="record-workspace"][data-ui]:not(form) [data-ui="record-body"] {
+      .ks-record-workspace.ks-record-workspace:not(form) .ks-record-top,
+      .ks-record-workspace.ks-record-workspace:not(form) .ks-record-body {
         padding-inline: var(--space-3, 12px);
       }
     }
 
-    [data-ui="record-field-grid"],
-    [data-ui="record-workspace"] [data-ui="media"][data-ui] {
+    .ks-record-field-grid,
+    .ks-record-workspace .ks-media.ks-media {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: none;
     }
 
-    [data-ui="record-header-actions"] {
+    .ks-record-header-actions {
       inline-size: 100%;
       flex-wrap: wrap;
     }
-    [data-ui="record-save-split"] {
+    .ks-record-save-split {
       flex: 1 1 10rem;
     }
-    [data-ui="record-save-split"] > [data-ui="action"]:first-child {
+    .ks-record-save-split > .fd-action:first-child {
       min-inline-size: 0;
       flex: 1 1 auto;
     }
 
-    [data-ui="record-workspace"] [data-ui="media"] [data-ui="media-primary"],
-    [data-ui="record-workspace"] [data-ui="media"] [data-ui="media-placeholder"] {
+    .ks-record-workspace .ks-media .ks-media-primary,
+    .ks-record-workspace .ks-media .ks-media-placeholder {
       min-block-size: 14rem;
     }
-    [data-ui="record-workspace"] [data-ui="media"] [data-ui="media-gallery"] {
+    .ks-record-workspace .ks-media .fd-media-gallery {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    [data-scope="product-variants"] [data-ui="section"] {
+    [data-scope="product-variants"] .fd-section {
       padding: var(--space-3, 12px);
     }
-    [data-scope="product-variants"] [data-ui="section-head"] {
+    [data-scope="product-variants"] .fd-section-head {
       align-items: flex-start;
     }
-    [data-scope="product-variants"] [data-ui="section-actions"] {
+    [data-scope="product-variants"] .fd-section-actions {
       flex: 0 0 auto;
     }
-    [data-scope="product-variants"] [data-ui="section-description"] {
+    [data-scope="product-variants"] .fd-section-description {
       max-inline-size: 18rem;
     }
     [data-scope="product-variants"] [data-product-pagination="true"] {
@@ -572,12 +566,12 @@
   /* The template modal's attributes-and-variants editor (ui/client/variant-editor-view.tsx):
      step 1 ticks attribute values, step 2 lists one compact row per variant. Only the
      editor's own wrappers are laid out here; the controls inside are design-system ones. */
-  [data-ui="variant-editor"] {
+  .ks-variant-editor {
     display: grid;
     gap: var(--space-6, 24px);
     min-inline-size: 0;
   }
-  [data-ui="variant-editor-body"] {
+  .ks-variant-editor-body {
     display: grid;
     gap: var(--space-3, 12px);
     min-inline-size: 0;
@@ -585,17 +579,17 @@
   /* As wide as the relation menu (22rem), so the menu opens flush under the
      trigger instead of spilling past the modal's right edge. The section's
      actions slot sizes to its content, so a percentage here would collapse. */
-  [data-ui="variant-editor-picker"] {
+  .ks-variant-editor-picker {
     inline-size: 22rem;
     max-inline-size: 100%;
   }
-  [data-ui="variant-editor-hint"] {
+  .ks-variant-editor-hint {
     color: var(--admin-ink-muted);
     font-size: var(--font-size-xs, 0.8125rem);
   }
 
   /* Step 1: one line per attribute — its values, its actions, then its price extras. */
-  [data-ui="variant-editor-lines"] {
+  .ks-variant-editor-lines {
     display: grid;
     margin: 0;
     padding: 0;
@@ -604,118 +598,118 @@
     border-radius: var(--radius-md, 7px);
     background: var(--admin-card);
   }
-  [data-ui="variant-editor-line"] {
+  .ks-variant-editor-line {
     display: grid;
     gap: var(--space-2, 8px);
     min-inline-size: 0;
     padding: var(--space-3, 12px);
   }
-  [data-ui="variant-editor-line"] + [data-ui="variant-editor-line"] {
+  .ks-variant-editor-line + .ks-variant-editor-line {
     border-block-start: 1px solid var(--admin-divider-subtle);
   }
-  [data-ui="variant-editor-line"][data-empty="true"] {
+  .ks-variant-editor-line[data-empty="true"] {
     box-shadow: inset 3px 0 0 var(--admin-warning-icon);
   }
-  [data-ui="variant-editor-line-main"] {
+  .ks-variant-editor-line-main {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
     gap: var(--space-3, 12px);
   }
-  [data-ui="variant-editor-line-actions"],
-  [data-ui="variant-editor-toolbar"],
-  [data-ui="variant-editor-row-actions"],
-  [data-ui="variant-editor-row-meta"] {
+  .ks-variant-editor-line-actions,
+  .ks-variant-editor-toolbar,
+  .ks-variant-editor-row-actions,
+  .ks-variant-editor-row-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2, 8px);
   }
-  [data-ui="variant-editor-line-actions"] {
+  .ks-variant-editor-line-actions {
     justify-content: flex-end;
     min-block-size: var(--control-height, 36px);
   }
-  [data-ui="variant-editor-extra-fields"] {
+  .ks-variant-editor-extra-fields {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
     gap: var(--space-3, 12px) var(--space-4, 16px);
   }
 
   /* Step 2: variant rows. The head reads at a glance; the body opens to edit one row. */
-  [data-ui="variant-editor-rows"] {
+  .ks-variant-editor-rows {
     display: grid;
     border: 1px solid var(--admin-divider-subtle);
     border-radius: var(--radius-md, 7px);
     background: var(--admin-card);
     overflow: clip;
   }
-  [data-ui="variant-editor-row"] + [data-ui="variant-editor-row"] {
+  .ks-variant-editor-row + .ks-variant-editor-row {
     border-block-start: 1px solid var(--admin-divider-subtle);
   }
-  [data-ui="variant-editor-row"][data-invalid="true"] {
+  .ks-variant-editor-row[data-invalid="true"] {
     box-shadow: inset 3px 0 0 var(--admin-danger);
   }
-  [data-ui="variant-editor-row-head"] {
+  .ks-variant-editor-row-head {
     display: grid;
     grid-template-columns: 2.25rem auto minmax(0, 1fr) auto auto;
     align-items: center;
     gap: var(--space-2, 8px) var(--space-3, 12px);
     padding: var(--space-2, 8px) var(--space-3, 12px);
   }
-  [data-ui="variant-editor-row"][data-open="true"] > [data-ui="variant-editor-row-head"] {
+  .ks-variant-editor-row[data-open="true"] > .ks-variant-editor-row-head {
     background: var(--admin-surface-subtle);
   }
-  [data-ui="variant-editor-row-number"] {
+  .ks-variant-editor-row-number {
     color: var(--admin-ink-muted);
     font-size: var(--font-size-xs, 0.8125rem);
     font-variant-numeric: tabular-nums;
   }
-  [data-ui="variant-editor-row-title"] {
+  .ks-variant-editor-row-title {
     display: grid;
     min-inline-size: 0;
   }
-  [data-ui="variant-editor-row-title"] strong {
+  .ks-variant-editor-row-title strong {
     overflow: hidden;
     color: var(--admin-ink);
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  [data-ui="variant-editor-row-title"] strong[data-incomplete="true"] {
+  .ks-variant-editor-row-title strong[data-incomplete="true"] {
     color: var(--admin-ink-muted);
     font-style: italic;
   }
-  [data-ui="variant-editor-row-title"] small {
+  .ks-variant-editor-row-title small {
     overflow: hidden;
     color: var(--admin-ink-muted);
     font-size: var(--font-size-xs, 0.8125rem);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  [data-ui="variant-editor-row"][data-active="false"] :is(strong, [data-ui="variant-editor-row-price"]) {
+  .ks-variant-editor-row[data-active="false"] :is(strong, .ks-variant-editor-row-price) {
     color: var(--admin-ink-muted);
   }
-  [data-ui="variant-editor-row-meta"] {
+  .ks-variant-editor-row-meta {
     justify-content: flex-end;
     flex-wrap: nowrap;
   }
-  [data-ui="variant-editor-row-price"] {
+  .ks-variant-editor-row-price {
     min-inline-size: 6.5rem;
     color: var(--admin-ink);
     text-align: end;
     font-variant-numeric: tabular-nums;
   }
-  [data-ui="variant-editor-row-actions"] {
+  .ks-variant-editor-row-actions {
     justify-content: flex-end;
     flex-wrap: nowrap;
   }
-  [data-ui="variant-editor-row-issue"] {
+  .ks-variant-editor-row-issue {
     margin: 0;
     padding: 0 var(--space-3, 12px) var(--space-2, 8px);
     color: var(--admin-danger);
     font-size: var(--font-size-xs, 0.8125rem);
   }
-  [data-ui="variant-editor-row-body"] {
+  .ks-variant-editor-row-body {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
@@ -723,16 +717,16 @@
     padding: var(--space-3, 12px);
     border-block-start: 1px solid var(--admin-divider-subtle);
   }
-  [data-ui="variant-editor-row-body"] > [data-ui="variant-editor-breakdown"] {
+  .ks-variant-editor-row-body > .ks-variant-editor-breakdown {
     grid-column: 1 / -1;
   }
-  [data-ui="variant-editor-fields"] {
+  .ks-variant-editor-fields {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
     gap: var(--space-3, 12px) var(--space-4, 16px);
     min-inline-size: 0;
   }
-  [data-ui="variant-editor-breakdown"] {
+  .ks-variant-editor-breakdown {
     margin: 0;
     color: var(--admin-ink-secondary);
     font-size: var(--font-size-xs, 0.8125rem);
@@ -740,13 +734,13 @@
   }
 
   /* The row owns the image column; ImageDropZone owns its frame and actions. */
-  [data-ui="variant-editor-image"] {
+  .ks-variant-editor-image {
     inline-size: 11rem;
     max-inline-size: 100%;
   }
 
   /* Footer: what Save will do, and the way back. */
-  [data-ui="variant-editor-footer"] {
+  .ks-variant-editor-footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -755,46 +749,46 @@
     padding-block-start: var(--space-3, 12px);
     border-block-start: 1px solid var(--admin-divider-subtle);
   }
-  [data-ui="variant-editor-summary"] {
+  .ks-variant-editor-summary {
     margin: 0;
     color: var(--admin-ink-secondary);
   }
-  [data-ui="variant-editor-summary"][data-tone="danger"] {
+  .ks-variant-editor-summary[data-tone="danger"] {
     color: var(--admin-danger);
   }
 
   @media (max-width: 47.9375rem) {
-    [data-ui="variant-editor-picker"] {
+    .ks-variant-editor-picker {
       inline-size: 100%;
     }
     /* The remove button stays beside its values; stacked, it floated alone under them. */
-    [data-ui="variant-editor-line-actions"] {
+    .ks-variant-editor-line-actions {
       flex-direction: column;
       align-items: flex-end;
     }
-    [data-ui="variant-editor-extra-fields"],
-    [data-ui="variant-editor-fields"] {
+    .ks-variant-editor-extra-fields,
+    .ks-variant-editor-fields {
       grid-template-columns: minmax(0, 1fr);
     }
-    [data-ui="variant-editor-row-head"] {
+    .ks-variant-editor-row-head {
       grid-template-columns: 1.75rem auto minmax(0, 1fr) auto;
     }
-    [data-ui="variant-editor-row-meta"] {
+    .ks-variant-editor-row-meta {
       flex-direction: column;
       align-items: flex-end;
       gap: var(--space-1, 4px);
     }
-    [data-ui="variant-editor-row-price"] {
+    .ks-variant-editor-row-price {
       min-inline-size: 0;
     }
-    [data-ui="variant-editor-row-actions"] {
+    .ks-variant-editor-row-actions {
       grid-column: 3 / -1;
     }
-    [data-ui="variant-editor-row-body"] {
+    .ks-variant-editor-row-body {
       grid-template-columns: minmax(0, 1fr);
     }
     /* Keep a bounded thumbnail when the row stacks above its fields. */
-    [data-ui="variant-editor-image"] {
+    .ks-variant-editor-image {
       inline-size: 11rem;
     }
   }

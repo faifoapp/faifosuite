@@ -59,9 +59,11 @@ test('payment FormPage preserves all fields, rejected relation bundles and stabl
     }),
   )
 
-  assert.match(html, /data-ui="form-page" data-scope="account-payment-form-page"/)
+  assert.match(html, /data-ui="form-page"(?: class="[^"]*")? data-scope="account-payment-form-page"/)
   assert.deepEqual(
-    [...html.matchAll(/data-ui="section-title">(?:<!--.*?-->)?([^<]*)</g)].map((match) => match[1]),
+    [...html.matchAll(/data-ui="section-title"(?: class="[^"]*")?>(?:<!--.*?-->)?([^<]*)</g)].map(
+      (match) => match[1],
+    ),
     ['Khoản thu chi', 'Công nợ được cấn trừ'],
   )
   assert.match(html, /id="payment-register-form"/)

@@ -276,49 +276,51 @@ export function createRecordActivityView(runtime, props, seed = {}) {
   }
 
   return {
-    view: () => html`<section data-faifo-design data-ui="activity-record" data-state=${status()} aria-label=${labels.title}>
-    <header data-ui="activity-head">
-      <h2 data-ui="activity-title">${labels.title}</h2>
-      <button data-ui="activity-schedule-trigger" data-active=${scheduleOpen()} data-control="action" data-variant="secondary" data-size="compact" type="button" aria-pressed=${scheduleOpen()} on:click=${() => scheduleOpen.set(!scheduleOpen())} disabled=${busy()}>${labels.newActivity}</button>
+    view: () => html`<section data-faifo-design data-ui="activity-record" class="ks-activity-record" data-state=${status()} aria-label=${labels.title}>
+    <header data-ui="activity-head" class="ks-activity-head">
+      <h2 data-ui="activity-title" class="ks-activity-title">${labels.title}</h2>
+      <button data-ui="activity-schedule-trigger" class="ks-activity-schedule-trigger" data-active=${scheduleOpen()} data-control="action" data-variant="secondary" data-size="compact" type="button" aria-pressed=${scheduleOpen()} on:click=${() => scheduleOpen.set(!scheduleOpen())} disabled=${busy()}>${labels.newActivity}</button>
     </header>
     ${
       scheduleOpen()
-        ? html`<form data-ui="activity-schedule" on:submit=${schedule}>
-      <label data-ui="activity-field">${labels.type}<select data-ui="form-control" name="typeId" required disabled=${busy()}>${each(
+        ? html`<form data-ui="activity-schedule" class="ks-activity-schedule" on:submit=${schedule}>
+      <label data-ui="activity-field" class="ks-activity-field">${labels.type}<select data-ui="form-control" class="ks-form-control" name="typeId" required disabled=${busy()}>${each(
         types(),
         (type) => type.id,
         (type) => html`<option value=${type.id}>${type.name}</option>`,
       )}</select></label>
-      <label data-ui="activity-field">${labels.summary}<input data-ui="form-control" name="summary" autocomplete="off" required maxlength="500" disabled=${busy()}></label>
-      <label data-ui="activity-field">${labels.note}<textarea data-ui="form-control" name="note" disabled=${busy()}></textarea></label>
+      <label data-ui="activity-field" class="ks-activity-field">${labels.summary}<input data-ui="form-control" class="ks-form-control" name="summary" autocomplete="off" required maxlength="500" disabled=${busy()}></label>
+      <label data-ui="activity-field" class="ks-activity-field">${labels.note}<textarea data-ui="form-control" class="ks-form-control" name="note" disabled=${busy()}></textarea></label>
       ${DatePicker({ id: `activity-${props.resId}-due`, name: 'dueDate', label: labels.due, value: today(), today: today(), locale: String(props.lang).startsWith('en') ? 'en' : 'vi', disabled: busy() })}
-      <div data-ui="activity-schedule-actions">
-        <label data-ui="activity-attachment">${labels.attachment}<input data-ui="form-control" type="file" name="attachment" autocomplete="off" disabled=${busy()}></label>
+      <div data-ui="activity-schedule-actions" class="ks-activity-schedule-actions">
+        <label data-ui="activity-attachment" class="ks-activity-attachment">${labels.attachment}<input data-ui="form-control" class="ks-form-control" type="file" name="attachment" autocomplete="off" disabled=${busy()}></label>
         <div>
-          <button data-ui="activity-schedule-close" data-control="action" data-variant="tertiary" data-size="compact" type="button" on:click=${() => scheduleOpen.set(false)} disabled=${busy()}>${labels.close}</button>
-          <button data-ui="activity-submit" data-control="action" data-variant="primary" data-size="compact" type="submit" disabled=${busy() || types().length === 0}>${busy() ? labels.scheduling : labels.schedule}</button>
+          <button data-ui="activity-schedule-close" class="ks-activity-schedule-close" data-control="action" data-variant="tertiary" data-size="compact" type="button" on:click=${() => scheduleOpen.set(false)} disabled=${busy()}>${labels.close}</button>
+          <button data-ui="activity-submit" class="ks-activity-submit" data-control="action" data-variant="primary" data-size="compact" type="submit" disabled=${busy() || types().length === 0}>${busy() ? labels.scheduling : labels.schedule}</button>
         </div>
       </div>
     </form>`
         : ''
     }
-    ${error() ? html`<div data-ui="activity-error" role="alert">${error()} <button data-ui="action" data-variant="secondary" data-size="compact" type="button" on:click=${() => load()}>${labels.retry}</button></div>` : ''}
-    <div data-ui="activity-list" aria-live="polite">
-      ${status() === 'loading' ? html`<p data-ui="activity-loading">${labels.loading}</p>` : ''}
-      ${status() === 'ready' && activities().length === 0 ? html`<p data-ui="activity-empty">${labels.empty}</p>` : ''}
+    ${error() ? html`<div data-ui="activity-error" class="ks-activity-error" role="alert">${error()} <button data-ui="action" class="fd-action" data-variant="secondary" data-size="compact" type="button" on:click=${() => load()}>${labels.retry}</button></div>` : ''}
+    <div data-ui="activity-list" class="ks-activity-list" aria-live="polite">
+      ${status() === 'loading' ? html`<p data-ui="activity-loading" class="ks-activity-loading">${labels.loading}</p>` : ''}
+      ${status() === 'ready' && activities().length === 0 ? html`<p data-ui="activity-empty" class="ks-activity-empty">${labels.empty}</p>` : ''}
       ${each(
         activities(),
         (activity) => activity.id,
-        (activity) => html`<article data-ui="activity-item" data-state=${activity.state}>
-          <header data-ui="activity-item-head">
-            <div><strong data-ui="activity-item-title">${activity.summary}</strong><span data-ui="activity-type-name">${activity.typeName}</span></div>
-            <span data-ui="activity-state">${labels[activity.state] ?? activity.state}</span>
+        (
+          activity,
+        ) => html`<article data-ui="activity-item" class="fd-activity-item" data-state=${activity.state}>
+          <header data-ui="activity-item-head" class="ks-activity-item-head">
+            <div><strong data-ui="activity-item-title" class="ks-activity-item-title">${activity.summary}</strong><span data-ui="activity-type-name" class="ks-activity-type-name">${activity.typeName}</span></div>
+            <span data-ui="activity-state" class="ks-activity-state">${labels[activity.state] ?? activity.state}</span>
           </header>
-          ${activity.note ? html`<p data-ui="activity-item-note">${activity.note}</p>` : ''}
-          <p data-ui="activity-meta">${labels.due}: <time datetime=${activity.dueDate}>${activity.dueDate}</time> · ${labels.assignee}: ${activity.assigneeName}</p>
+          ${activity.note ? html`<p data-ui="activity-item-note" class="ks-activity-item-note">${activity.note}</p>` : ''}
+          <p data-ui="activity-meta" class="ks-activity-meta">${labels.due}: <time datetime=${activity.dueDate}>${activity.dueDate}</time> · ${labels.assignee}: ${activity.assigneeName}</p>
           ${
             activity.attachments?.length
-              ? html`<ul data-ui="activity-attachments">${each(
+              ? html`<ul data-ui="activity-attachments" class="ks-activity-attachments">${each(
                   activity.attachments,
                   (attachment) => attachment.id,
                   (attachment) => html`<li><a href=${attachment.href}>${attachment.name}</a></li>`,
@@ -327,24 +329,24 @@ export function createRecordActivityView(runtime, props, seed = {}) {
           }
           ${
             activity.active
-              ? html`<div data-ui="activity-actions">
-                <button data-ui="activity-action-trigger" data-action="complete" data-active=${itemAction() === `complete:${activity.id}`} data-control="action" data-variant="primary" data-size="compact" type="button" on:click=${() => itemAction.set(itemAction() === `complete:${activity.id}` ? null : `complete:${activity.id}`)} disabled=${busy()}>${labels.complete}</button>
-                <button data-ui="activity-action-trigger" data-action="reschedule" data-active=${itemAction() === `reschedule:${activity.id}`} data-control="action" data-variant="secondary" data-size="compact" type="button" on:click=${() => itemAction.set(itemAction() === `reschedule:${activity.id}` ? null : `reschedule:${activity.id}`)} disabled=${busy()}>${labels.reschedule}</button>
-                <button data-ui="activity-cancel" data-control="action" data-variant="destructive" data-size="compact" type="button" on:click=${() => cancel(activity.id)} disabled=${busy()}>${labels.cancel}</button>
+              ? html`<div data-ui="activity-actions" class="ks-activity-actions">
+                <button data-ui="activity-action-trigger" class="ks-activity-action-trigger" data-action="complete" data-active=${itemAction() === `complete:${activity.id}`} data-control="action" data-variant="primary" data-size="compact" type="button" on:click=${() => itemAction.set(itemAction() === `complete:${activity.id}` ? null : `complete:${activity.id}`)} disabled=${busy()}>${labels.complete}</button>
+                <button data-ui="activity-action-trigger" class="ks-activity-action-trigger" data-action="reschedule" data-active=${itemAction() === `reschedule:${activity.id}`} data-control="action" data-variant="secondary" data-size="compact" type="button" on:click=${() => itemAction.set(itemAction() === `reschedule:${activity.id}` ? null : `reschedule:${activity.id}`)} disabled=${busy()}>${labels.reschedule}</button>
+                <button data-ui="activity-cancel" class="ks-activity-cancel" data-control="action" data-variant="destructive" data-size="compact" type="button" on:click=${() => cancel(activity.id)} disabled=${busy()}>${labels.cancel}</button>
               </div>
               ${
                 itemAction() === `complete:${activity.id}`
-                  ? html`<form data-ui="activity-complete" data-id=${activity.id} on:submit=${complete}>
-                  <label data-ui="activity-action-field"><span data-ui="activity-action-label">${labels.feedback}</span><input data-ui="form-control" name="feedback" autocomplete="off" disabled=${busy()}></label>
-                  <button data-ui="action" data-variant="primary" data-size="compact" type="submit" disabled=${busy()}>${busy() ? labels.completing : labels.complete}</button>
+                  ? html`<form data-ui="activity-complete" class="ks-activity-complete" data-id=${activity.id} on:submit=${complete}>
+                  <label data-ui="activity-action-field" class="ks-activity-action-field"><span data-ui="activity-action-label" class="ks-activity-action-label">${labels.feedback}</span><input data-ui="form-control" class="ks-form-control" name="feedback" autocomplete="off" disabled=${busy()}></label>
+                  <button data-ui="action" class="fd-action" data-variant="primary" data-size="compact" type="submit" disabled=${busy()}>${busy() ? labels.completing : labels.complete}</button>
                 </form>`
                   : ''
               }
               ${
                 itemAction() === `reschedule:${activity.id}`
-                  ? html`<form data-ui="activity-reschedule" data-id=${activity.id} on:submit=${reschedule}>
-                  <label data-ui="activity-action-field"><span data-ui="activity-action-label">${labels.newDue}</span><input data-ui="form-control" type="date" name="dueDate" value=${activity.dueDate} autocomplete="off" required disabled=${busy()}></label>
-                  <button data-ui="action" data-variant="secondary" data-size="compact" type="submit" disabled=${busy()}>${labels.reschedule}</button>
+                  ? html`<form data-ui="activity-reschedule" class="ks-activity-reschedule" data-id=${activity.id} on:submit=${reschedule}>
+                  <label data-ui="activity-action-field" class="ks-activity-action-field"><span data-ui="activity-action-label" class="ks-activity-action-label">${labels.newDue}</span><input data-ui="form-control" class="ks-form-control" type="date" name="dueDate" value=${activity.dueDate} autocomplete="off" required disabled=${busy()}></label>
+                  <button data-ui="action" class="fd-action" data-variant="secondary" data-size="compact" type="submit" disabled=${busy()}>${labels.reschedule}</button>
                 </form>`
                   : ''
               }`
@@ -393,9 +395,9 @@ export function createActivityIndicatorView(runtime, props, initial = { count: 0
     }, 15_000)
   }
   return {
-    view: () => html`<a data-ui="activity-indicator" data-overdue=${overdue() > 0} href="/admin/activities" title=${failed() ? labels.unavailable : labels.myActivities} aria-label=${failed() ? labels.unavailable : labels.myActivities}>
-    <span data-ui="activity-indicator-icon" aria-hidden="true">${Icon({ icon: iconClock, size: 'small' })}</span>
-    ${failed() ? html`<span data-ui="activity-indicator-count">!</span>` : count() > 0 ? html`<span data-ui="activity-indicator-count">${count()}</span>` : ''}
+    view: () => html`<a data-ui="activity-indicator" class="ks-activity-indicator" data-overdue=${overdue() > 0} href="/admin/activities" title=${failed() ? labels.unavailable : labels.myActivities} aria-label=${failed() ? labels.unavailable : labels.myActivities}>
+    <span data-ui="activity-indicator-icon" class="ks-activity-indicator-icon" aria-hidden="true">${Icon({ icon: iconClock, size: 'small' })}</span>
+    ${failed() ? html`<span data-ui="activity-indicator-count" class="ks-activity-indicator-count">!</span>` : count() > 0 ? html`<span data-ui="activity-indicator-count" class="ks-activity-indicator-count">${count()}</span>` : ''}
   </a>`,
     mount: () => {
       refresh()

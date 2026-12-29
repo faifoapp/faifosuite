@@ -412,8 +412,11 @@ test('variant editor: ticking values, generating the missing combinations and fi
     // A saved row takes its image through the design-system drop zone, with the drop hint inside it.
     press('toggleRow|black-l')
     assert.match(html(), /data-ui="image-drop-zone"/)
-    assert.match(html(), /data-ui="image-drop-picker" title="dropImage"/)
-    assert.doesNotMatch(html(), /data-ui="file-upload"|data-ui="lightbox-empty" data-size="large"/)
+    assert.match(html(), /data-ui="image-drop-picker"(?: class="[^"]*")? title="dropImage"/)
+    assert.doesNotMatch(
+      html(),
+      /data-ui="file-upload"|data-ui="lightbox-empty"(?: class="[^"]*")? data-size="large"/,
+    )
     assert.match(html(), /id="editor-row-black-l-image" type="file"[^>]*name="image\|black-l"/)
     const descendants = (node: HostNode): HostNode[] => [node, ...(node.children ?? []).flatMap(descendants)]
     const target = () => descendants(root).find((node) => node.attrs?.['data-ui'] === 'variant-editor-image')!

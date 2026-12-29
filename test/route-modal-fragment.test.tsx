@@ -32,7 +32,7 @@ test('route modal: fragment navigation carries the modal inside the content slot
 
   const content = contentSlot(html, /<template data-ket-slot="backend\.content"/, '</template>')
   assert.match(content, /tier list/)
-  assert.match(content, /data-ui="modal-layer" data-route-modal="true"/)
+  assert.match(content, /data-ui="modal-layer"(?: class="[^"]*")? data-route-modal="true"/)
   assert.equal(html.match(/data-route-modal="true"/g)?.length, 1)
 })
 

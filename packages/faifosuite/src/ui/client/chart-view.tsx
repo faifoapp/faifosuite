@@ -227,7 +227,14 @@ export function createChartView(props: ChartIslandProps): {
   return {
     canvasId,
     view: () => (
-      <canvas data-ui="chart-canvas" data-kind={spec.kind} id={canvasId} role="img" aria-label={spec.label} />
+      <canvas
+        data-ui="chart-canvas"
+        class="ks-chart-canvas"
+        data-kind={spec.kind}
+        id={canvasId}
+        role="img"
+        aria-label={spec.label}
+      />
     ),
     mount(canvas) {
       chart = new Chart(canvas, {

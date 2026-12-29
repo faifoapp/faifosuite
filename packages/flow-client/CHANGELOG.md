@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Breaking changes
+
+- Components are styled by class, not by `data-ui`. Requires Faifo Design 0.9.0, whose stylesheets select `.fd-<hook>`; KetSuite's own stylesheets select `.ks-<hook>`. The rendered look is meant to stay the same. `data-ui` stays in the markup as the hook for scripts and tests.
+- Markup an application writes itself with these components' `data-ui` must also carry the matching class, and its own selectors should target the class.
+
 ## 0.2.0-rc.2
 
 - `@faifoapp/ketjs` and `@faifoapp/ketjs-view` are pinned to `1.2.0-rc.2` and `faifo-design` to `0.8.2`. An application that depends on KetJS or Faifo Design itself must move to the same versions.

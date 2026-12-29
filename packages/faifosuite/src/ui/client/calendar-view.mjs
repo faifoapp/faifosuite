@@ -190,62 +190,65 @@ export function createCalendarView(runtime, props, seed = {}) {
       busy.set(false)
     }
   }
-  const eventCard = (entry) => html`<article data-ui="calendar-event" data-all-day=${entry.allDay}>
-    <strong data-ui="calendar-event-title">${entry.name}</strong>
-    <span data-ui="calendar-event-time">${entry.allDay ? labels.allDay : `${eventTimeFormatter.format(new Date(entry.startAt))}–${eventTimeFormatter.format(new Date(entry.stopAt))}`}</span>
-    ${entry.location ? html`<span data-ui="calendar-event-location">${entry.location}</span>` : ''}
-    <span data-ui="calendar-event-organizer">${labels.organizer}: ${entry.organizerName}</span>
+  const eventCard = (
+    entry,
+  ) => html`<article data-ui="calendar-event" class="ks-calendar-event" data-all-day=${entry.allDay}>
+    <strong data-ui="calendar-event-title" class="ks-calendar-event-title">${entry.name}</strong>
+    <span data-ui="calendar-event-time" class="ks-calendar-event-time">${entry.allDay ? labels.allDay : `${eventTimeFormatter.format(new Date(entry.startAt))}–${eventTimeFormatter.format(new Date(entry.stopAt))}`}</span>
+    ${entry.location ? html`<span data-ui="calendar-event-location" class="ks-calendar-event-location">${entry.location}</span>` : ''}
+    <span data-ui="calendar-event-organizer" class="ks-calendar-event-organizer">${labels.organizer}: ${entry.organizerName}</span>
   </article>`
 
   const render = () => {
     const range = rangeOf(view(), cursor())
-    return html`<section data-ui="calendar-board" data-state=${status()} data-view=${view()} aria-label=${labels.title}>
-      <header data-ui="calendar-head">
-        <div data-ui="calendar-heading"><h2 data-ui="calendar-title">${labels.title}</h2><time data-ui="calendar-range">${range.start} — ${addDays(range.stop, -1)}</time></div>
-        <div data-ui="calendar-navigation">
-          <button data-ui="action" data-variant="secondary" data-size="compact" type="button" on:click=${() => move(-1)}>${labels.previous}</button>
-          <button data-ui="action" data-variant="secondary" data-size="compact" type="button" on:click=${async () => {
+    return html`<section data-ui="calendar-board" class="ks-calendar-board" data-state=${status()} data-view=${view()} aria-label=${labels.title}>
+      <header data-ui="calendar-head" class="ks-calendar-head">
+        <div data-ui="calendar-heading" class="ks-calendar-heading"><h2 data-ui="calendar-title" class="ks-calendar-title">${labels.title}</h2><time data-ui="calendar-range" class="ks-calendar-range">${range.start} — ${addDays(range.stop, -1)}</time></div>
+        <div data-ui="calendar-navigation" class="ks-calendar-navigation">
+          <button data-ui="action" class="fd-action" data-variant="secondary" data-size="compact" type="button" on:click=${() => move(-1)}>${labels.previous}</button>
+          <button data-ui="action" class="fd-action" data-variant="secondary" data-size="compact" type="button" on:click=${async () => {
             cursor.set(localDate())
             await load()
           }}>${labels.today}</button>
-          <button data-ui="action" data-variant="secondary" data-size="compact" type="button" on:click=${() => move(1)}>${labels.next}</button>
+          <button data-ui="action" class="fd-action" data-variant="secondary" data-size="compact" type="button" on:click=${() => move(1)}>${labels.next}</button>
         </div>
-        <div data-ui="calendar-views" role="group" aria-label=${labels.title}>
+        <div data-ui="calendar-views" class="ks-calendar-views" role="group" aria-label=${labels.title}>
           ${each(
             ['agenda', 'week', 'month'],
             (name) => name,
             (name) =>
-              html`<button data-ui="action" data-variant="tertiary" data-size="compact" type="button" data-active=${view() === name} on:click=${() => chooseView(name)}>${labels[name]}</button>`,
+              html`<button data-ui="action" class="fd-action" data-variant="tertiary" data-size="compact" type="button" data-active=${view() === name} on:click=${() => chooseView(name)}>${labels[name]}</button>`,
           )}
         </div>
       </header>
-      <form data-ui="calendar-create" on:submit=${create}>
-        <h3 data-ui="calendar-create-title">${labels.create}</h3>
-        <label data-ui="calendar-field" data-span="full">${labels.name}<input data-ui="form-control" name="name" autocomplete="off" required maxlength="500" disabled=${busy()}></label>
-        <label data-ui="calendar-field">${labels.start}<input data-ui="form-control" type="datetime-local" name="start" autocomplete="off" required disabled=${busy()}></label>
-        <label data-ui="calendar-field">${labels.stop}<input data-ui="form-control" type="datetime-local" name="stop" autocomplete="off" required disabled=${busy()}></label>
-        <label data-ui="calendar-field">${labels.location}<input data-ui="form-control" name="location" autocomplete="off" disabled=${busy()}></label>
-        <label data-ui="calendar-all-day"><input data-ui="form-control" type="checkbox" name="allDay" autocomplete="off" disabled=${busy()}>${labels.allDay}</label>
-        <button data-ui="calendar-submit" data-control="action" data-variant="primary" data-size="compact" type="submit" disabled=${busy()}>${busy() ? labels.saving : labels.save}</button>
+      <form data-ui="calendar-create" class="ks-calendar-create" on:submit=${create}>
+        <h3 data-ui="calendar-create-title" class="ks-calendar-create-title">${labels.create}</h3>
+        <label data-ui="calendar-field" class="ks-calendar-field" data-span="full">${labels.name}<input data-ui="form-control" class="ks-form-control" name="name" autocomplete="off" required maxlength="500" disabled=${busy()}></label>
+        <label data-ui="calendar-field" class="ks-calendar-field">${labels.start}<input data-ui="form-control" class="ks-form-control" type="datetime-local" name="start" autocomplete="off" required disabled=${busy()}></label>
+        <label data-ui="calendar-field" class="ks-calendar-field">${labels.stop}<input data-ui="form-control" class="ks-form-control" type="datetime-local" name="stop" autocomplete="off" required disabled=${busy()}></label>
+        <label data-ui="calendar-field" class="ks-calendar-field">${labels.location}<input data-ui="form-control" class="ks-form-control" name="location" autocomplete="off" disabled=${busy()}></label>
+        <label data-ui="calendar-all-day" class="ks-calendar-all-day"><input data-ui="form-control" class="ks-form-control" type="checkbox" name="allDay" autocomplete="off" disabled=${busy()}>${labels.allDay}</label>
+        <button data-ui="calendar-submit" class="ks-calendar-submit" data-control="action" data-variant="primary" data-size="compact" type="submit" disabled=${busy()}>${busy() ? labels.saving : labels.save}</button>
       </form>
-      ${error() ? html`<div data-ui="calendar-error" role="alert">${error()} <button data-ui="action" data-variant="secondary" data-size="compact" type="button" on:click=${() => load()}>${labels.retry}</button></div>` : ''}
-      ${status() === 'loading' ? html`<p data-ui="calendar-loading">${labels.loading}</p>` : ''}
-      ${status() === 'ready' && events().length === 0 ? html`<p data-ui="calendar-empty">${labels.empty}</p>` : ''}
+      ${error() ? html`<div data-ui="calendar-error" class="ks-calendar-error" role="alert">${error()} <button data-ui="action" class="fd-action" data-variant="secondary" data-size="compact" type="button" on:click=${() => load()}>${labels.retry}</button></div>` : ''}
+      ${status() === 'loading' ? html`<p data-ui="calendar-loading" class="ks-calendar-loading">${labels.loading}</p>` : ''}
+      ${status() === 'ready' && events().length === 0 ? html`<p data-ui="calendar-empty" class="ks-calendar-empty">${labels.empty}</p>` : ''}
       ${
         view() === 'agenda'
-          ? html`<div data-ui="calendar-agenda">${each(
+          ? html`<div data-ui="calendar-agenda" class="ks-calendar-agenda">${each(
               events(),
               (entry) => entry.occurrenceId,
               (entry) => eventCard(entry),
             )}</div>`
-          : html`<div data-ui=${view() === 'week' ? 'calendar-week' : 'calendar-month'}>${each(
+          : // faifo-migrate-ignore: computed hook, the class is computed with it
+            html`<div data-ui=${view() === 'week' ? 'calendar-week' : 'calendar-month'} class=${view() === 'week' ? 'ks-calendar-week' : 'ks-calendar-month'}>${each(
               range.days,
               (day) => day,
               (
                 day,
-              ) => html`<section data-ui="calendar-day" data-today=${day === localDate()} data-outside=${view() === 'month' && day.slice(0, 7) !== cursor().slice(0, 7)}>
-                <time data-ui="calendar-day-label" datetime=${day}>${day}</time>
-                <div data-ui="calendar-day-events">${each(
+              ) => html`<section data-ui="calendar-day" class="ks-calendar-day" data-today=${day === localDate()} data-outside=${view() === 'month' && day.slice(0, 7) !== cursor().slice(0, 7)}>
+                <time data-ui="calendar-day-label" class="ks-calendar-day-label" datetime=${day}>${day}</time>
+                <div data-ui="calendar-day-events" class="ks-calendar-day-events">${each(
                   events().filter((entry) => entry.occurrenceDate === day),
                   (entry) => entry.occurrenceId,
                   (entry) => eventCard(entry),

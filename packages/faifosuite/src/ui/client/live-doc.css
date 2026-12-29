@@ -1,5 +1,5 @@
 @layer faifo.app {
-  [data-ui="flow-editor"] {
+  .ks-flow-editor {
     display: grid;
     min-inline-size: 0;
     max-inline-size: 52rem;
@@ -9,7 +9,7 @@
     overflow: hidden;
   }
 
-  [data-ui="flow-editor-toolbar"] {
+  .ks-flow-editor-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -18,21 +18,21 @@
     border-block-end: 1px solid var(--admin-line);
   }
 
-  [data-ui="flow-editor"][data-surface="plain"] {
+  .ks-flow-editor[data-surface="plain"] {
     border: 0;
     border-radius: 0;
     background: transparent;
   }
 
-  [data-ui="flow-editor"][data-surface="plain"] [data-ui="flow-editor-content"] {
+  .ks-flow-editor[data-surface="plain"] .ks-flow-editor-content {
     padding: 0;
   }
 
-  [data-ui="flow-editor"][data-toolbar="floating"] {
+  .ks-flow-editor[data-toolbar="floating"] {
     overflow: visible;
   }
 
-  [data-ui="flow-editor"][data-toolbar="floating"] [data-ui="flow-editor-toolbar"] {
+  .ks-flow-editor[data-toolbar="floating"] .ks-flow-editor-toolbar {
     position: fixed;
     z-index: var(--faifo-z-dropdown);
     inline-size: max-content;
@@ -44,45 +44,43 @@
     box-shadow: var(--faifo-shadow-popover);
   }
 
-  [data-ui="flow-editor-toolbar"][hidden] {
+  .ks-flow-editor-toolbar[hidden] {
     display: none;
   }
 
-  [data-ui="flow-editor"][data-surface="plain"]
-    [data-ui="flow-editor-presence"]:empty
-    + [data-ui="flow-editor-content"] {
+  .ks-flow-editor[data-surface="plain"] .ks-flow-editor-presence:empty + .ks-flow-editor-content {
     padding: 0;
   }
 
-  [data-ui="flow-editor-toolbar"] [data-ui="form-control"] {
+  .ks-flow-editor-toolbar .ks-form-control {
     inline-size: auto;
     min-inline-size: 9rem;
   }
 
-  [data-ui="flow-editor-divider"] {
+  .ks-flow-editor-divider {
     align-self: stretch;
     inline-size: 1px;
     margin-inline: var(--admin-gap-xs);
     background: var(--admin-line);
   }
 
-  [data-ui="flow-editor-mark"] {
+  .ks-flow-editor-mark {
     min-inline-size: 2rem;
     font-weight: 600;
   }
 
-  [data-ui="flow-editor-mark"] > [data-ui="icon"] {
+  .ks-flow-editor-mark > .fd-icon {
     inline-size: 18px;
     block-size: 18px;
   }
 
   /* A mark button reports the selection it is looking at, not the last thing clicked. */
-  [data-ui="flow-editor-mark"][aria-pressed="true"] {
+  .ks-flow-editor-mark[aria-pressed="true"] {
     background: var(--admin-accent-soft, var(--admin-surface-subtle));
     border-color: var(--admin-accent, var(--admin-line));
   }
 
-  [data-ui="flow-editor-content"] {
+  .ks-flow-editor-content {
     display: grid;
     align-content: start;
     gap: var(--admin-gap-sm);
@@ -97,13 +95,13 @@
     white-space: pre-wrap;
   }
 
-  [data-ui="flow-editor-content"]:focus-visible {
+  .ks-flow-editor-content:focus-visible {
     box-shadow: inset 0 0 0 2px var(--admin-focus-ring);
   }
 
   /* Blocks carry their own rhythm; the grid gap above supplies the spacing. */
-  [data-ui="flow-editor-content"] > *,
-  [data-ui="flow-editor-list"] {
+  .ks-flow-editor-content > *,
+  .ks-flow-editor-list {
     margin: 0;
   }
 
@@ -143,7 +141,7 @@
     overflow-x: auto;
   }
 
-  [data-ui="flow-editor-code"] {
+  .ks-flow-editor-code {
     padding: 0.1em 0.3em;
     border-radius: var(--admin-radius-sm, 3px);
     background: var(--admin-surface-subtle);
@@ -151,23 +149,23 @@
     font-size: 0.9em;
   }
 
-  [data-ui="flow-editor-link"] {
+  .ks-flow-editor-link {
     color: var(--admin-accent, currentColor);
     text-decoration: underline;
   }
 
-  [data-ui="flow-editor-list"] {
+  .ks-flow-editor-list {
     display: grid;
     gap: var(--admin-gap-xs);
     padding-inline-start: var(--admin-gap-lg);
   }
 
-  [data-ui="flow-editor-list"][data-kind="check"] {
+  .ks-flow-editor-list[data-kind="check"] {
     padding-inline-start: 0;
     list-style: none;
   }
 
-  [data-ui="flow-editor-list"][data-kind="ordered"] {
+  .ks-flow-editor-list[data-kind="ordered"] {
     /* Numbering comes from the wrapper, which is the whole reason a run of
        items shares one rather than each getting its own. */
     list-style: decimal;
@@ -179,7 +177,7 @@
     gap: var(--admin-gap-xs);
   }
 
-  [data-ui="flow-editor-check"] {
+  .ks-flow-editor-check {
     flex: none;
     inline-size: 1rem;
     block-size: 1rem;
@@ -190,32 +188,32 @@
     cursor: pointer;
   }
 
-  [data-ui="flow-editor-check"][aria-checked="true"] {
+  .ks-flow-editor-check[aria-checked="true"] {
     border-color: var(--admin-accent, var(--admin-line));
     background: var(--admin-accent, var(--admin-line));
   }
 
-  [data-ui="flow-editor-check"] > [data-ui="icon"] {
+  .ks-flow-editor-check > .fd-icon {
     display: none;
     inline-size: 100%;
     block-size: 100%;
     color: var(--admin-surface);
   }
 
-  [data-ui="flow-editor-check"][aria-checked="true"] > [data-ui="icon"] {
+  .ks-flow-editor-check[aria-checked="true"] > .fd-icon {
     display: block;
   }
 
-  [data-block="check"][data-checked="true"] [data-ui="flow-editor-line"] {
+  [data-block="check"][data-checked="true"] .ks-flow-editor-line {
     color: var(--admin-ink-muted);
     text-decoration: line-through;
   }
 
-  [data-ui="flow-editor-line"] {
+  .ks-flow-editor-line {
     min-inline-size: 0;
   }
 
-  [data-ui="flow-editor-presence"] {
+  .ks-flow-editor-presence {
     display: flex;
     align-items: center;
     gap: var(--admin-gap-xs);
@@ -225,15 +223,15 @@
   }
 
   /* Nothing at all when nobody else is here, rather than an empty strip. */
-  [data-ui="flow-editor-presence"]:empty {
+  .ks-flow-editor-presence:empty {
     display: none;
   }
 
-  [data-ui="flow-editor-presence"] + [data-ui="flow-editor-content"] {
+  .ks-flow-editor-presence + .ks-flow-editor-content {
     padding-block-start: var(--admin-gap-xs);
   }
 
-  [data-ui="flow-editor-viewer"] {
+  .ks-flow-editor-viewer {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -251,13 +249,13 @@
   }
 
   /* Inside a block it marks whose paragraph this is, and stays out of the text. */
-  [data-block] > [data-ui="flow-editor-viewer"] {
+  [data-block] > .ks-flow-editor-viewer {
     margin-inline-start: var(--admin-gap-xs);
     vertical-align: text-bottom;
     opacity: 0.85;
   }
 
-  [data-ui="flow-editor-link-dialog"] {
+  .ks-flow-editor-link-dialog {
     border: 1px solid var(--admin-line);
     border-radius: var(--admin-radius);
     background: var(--admin-surface);
@@ -265,53 +263,53 @@
     padding: 0;
   }
 
-  [data-ui="flow-editor-link-body"] {
+  .ks-flow-editor-link-body {
     display: grid;
     gap: var(--admin-gap-sm);
     padding: var(--admin-gap-md);
     min-inline-size: 20rem;
   }
 
-  [data-ui="flow-editor-link-label"] {
+  .ks-flow-editor-link-label {
     display: grid;
     gap: var(--admin-gap-xs);
   }
 
-  [data-ui="flow-editor-link-actions"] {
+  .ks-flow-editor-link-actions {
     display: flex;
     justify-content: flex-end;
     gap: var(--admin-gap-xs);
   }
 }
 
-[data-ui="flow-editor-content"] [data-block="image"] img {
+.ks-flow-editor-content [data-block="image"] img {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-[data-ui="flow-editor-content"] [data-block="image"] {
+.ks-flow-editor-content [data-block="image"] {
   min-width: 0;
   position: relative;
   outline: none;
 }
-[data-ui="flow-editor-content"] [data-live-image-box] {
+.ks-flow-editor-content [data-live-image-box] {
   position: relative;
   max-width: 100%;
 }
-[data-ui="flow-editor-content"] [data-live-image-box] img {
+.ks-flow-editor-content [data-live-image-box] img {
   width: 100%;
 }
-[data-ui="flow-editor-content"] [data-image-align="center"] [data-live-image-box] {
+.ks-flow-editor-content [data-image-align="center"] [data-live-image-box] {
   margin-inline: auto;
 }
-[data-ui="flow-editor-content"] [data-image-align="right"] [data-live-image-box] {
+.ks-flow-editor-content [data-image-align="right"] [data-live-image-box] {
   margin-inline-start: auto;
 }
-[data-ui="flow-editor-content"] [data-selected] [data-live-image-box] {
+.ks-flow-editor-content [data-selected] [data-live-image-box] {
   outline: 2px solid var(--admin-focus-ring);
 }
-[data-ui="flow-editor-content"] [data-live-image-tools] {
+.ks-flow-editor-content [data-live-image-tools] {
   display: none;
   position: absolute;
   inset-block-start: var(--admin-gap-xs);
@@ -328,18 +326,18 @@
   background: var(--admin-surface);
   box-shadow: var(--faifo-shadow-sm);
 }
-[data-ui="flow-editor-content"]
+.ks-flow-editor-content
   [data-block="image"]:is(:hover, :focus-within, [data-selected])
   [data-live-image-tools] {
   display: flex;
 }
-[data-ui="flow-editor-content"] [data-live-image-tools] label {
+.ks-flow-editor-content [data-live-image-tools] label {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--admin-gap-xs);
 }
-[data-ui="flow-editor-content"] [data-live-image-resize] {
+.ks-flow-editor-content [data-live-image-resize] {
   display: none;
   position: absolute;
   inset-inline-end: 0;
@@ -353,12 +351,12 @@
   cursor: nwse-resize;
   touch-action: none;
 }
-[data-ui="flow-editor-content"]
+.ks-flow-editor-content
   [data-block="image"]:is(:hover, :focus-within, [data-selected])
   [data-live-image-resize] {
   display: block;
 }
-[data-ui="flow-editor-content"] [data-image-align="right"] [data-live-image-resize] {
+.ks-flow-editor-content [data-image-align="right"] [data-live-image-resize] {
   inset-inline-start: 0;
   inset-inline-end: auto;
   cursor: nesw-resize;

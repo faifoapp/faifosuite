@@ -83,6 +83,7 @@ const control = (field: FormField, id: string, describedBy: string | null): Temp
     return (
       <textarea
         data-ui="form-control"
+        class="ks-form-control"
         id={id}
         name={field.name}
         placeholder={field.placeholder ?? null}
@@ -98,6 +99,7 @@ const control = (field: FormField, id: string, describedBy: string | null): Temp
     return (
       <select
         data-ui="form-control"
+        class="ks-form-control"
         id={id}
         name={field.name}
         required={field.required === true}
@@ -120,6 +122,7 @@ const control = (field: FormField, id: string, describedBy: string | null): Temp
     return (
       <input
         data-ui="form-control"
+        class="ks-form-control"
         id={id}
         type="checkbox"
         name={field.name}
@@ -135,6 +138,7 @@ const control = (field: FormField, id: string, describedBy: string | null): Temp
   return (
     <input
       data-ui="form-control"
+      class="ks-form-control"
       id={id}
       type={localized ? 'text' : field.type === 'decimal' ? 'number' : (field.type ?? 'text')}
       name={field.name}
@@ -166,27 +170,28 @@ export const formField = (field: FormField, scope = 'workflow'): TemplateResult 
   return (
     <label
       data-ui="form-field"
+      class="ks-form-field"
       data-span={field.span ?? 'half'}
       data-kind={field.type ?? (field.control === undefined ? 'text' : 'relation')}
       data-invalid={String(!!field.error)}
       for={id}
     >
-      <span data-ui="form-label">
+      <span data-ui="form-label" class="ks-form-label">
         {field.label}
         {field.required && (
-          <span data-ui="form-required" aria-hidden="true">
+          <span data-ui="form-required" class="ks-form-required" aria-hidden="true">
             {' *'}
           </span>
         )}
       </span>
       {control(field, id, describedBy)}
       {!!field.help && (
-        <small data-ui="form-help" id={helpId ?? undefined}>
+        <small data-ui="form-help" class="ks-form-help" id={helpId ?? undefined}>
           {field.help}
         </small>
       )}
       {!!field.error && (
-        <small data-ui="form-error" id={errorId ?? undefined}>
+        <small data-ui="form-error" class="ks-form-error" id={errorId ?? undefined}>
           {field.error}
         </small>
       )}
@@ -199,7 +204,7 @@ export const formFields = (
   scope = 'workflow',
   layout: 'grid' | 'record' = 'grid',
 ): TemplateResult => (
-  <div data-ui="form-grid" data-layout={layout}>
+  <div data-ui="form-grid" class="fd-form-grid" data-layout={layout}>
     {each(
       fields,
       (field) => field.name,
@@ -329,6 +334,7 @@ export const recordForm = (o: RecordFormOptions): TemplateResult => (
   <form
     id={o.id ?? undefined}
     data-ui="record-form"
+    class="fd-record-form"
     data-field-dependencies={
       o.fields.some((field) => field.readOnlyWhen || field.hiddenWhen)
         ? JSON.stringify(
@@ -358,7 +364,7 @@ export const recordForm = (o: RecordFormOptions): TemplateResult => (
           <p data-ui="form-errors-title">
             <strong>{o.errorTitle}</strong>
           </p>
-          <ul data-ui="form-errors">
+          <ul data-ui="form-errors" class="fd-form-errors">
             {each(
               o.errors,
               (error, index) => `${index}:${error}`,
@@ -369,7 +375,7 @@ export const recordForm = (o: RecordFormOptions): TemplateResult => (
           </ul>
         </div>
       ) : (
-        <ul data-ui="form-errors" role="alert">
+        <ul data-ui="form-errors" class="fd-form-errors" role="alert">
           {each(
             o.errors,
             (error, index) => `${index}:${error}`,
@@ -387,13 +393,19 @@ export const recordForm = (o: RecordFormOptions): TemplateResult => (
         o.columns ?? (o.layout === 'inline' ? 2 : undefined),
       )}
     {o.submitPlacement !== 'external' &&
-      (barless(o) ? submitRow(o) : <div data-ui="form-actions">{submitRow(o)}</div>)}
+      (barless(o) ? (
+        submitRow(o)
+      ) : (
+        <div data-ui="form-actions" class="fd-form-actions">
+          {submitRow(o)}
+        </div>
+      ))}
   </form>
 )
 
 /** Valid block-level grouping for related forms and their external controls. */
 export const formCluster = (o: { forms: readonly JSXChild[]; label?: string | null }): TemplateResult => (
-  <div data-ui="form-cluster" role="group" aria-label={o.label ?? null}>
+  <div data-ui="form-cluster" class="fd-form-cluster" role="group" aria-label={o.label ?? null}>
     {each(
       o.forms,
       (_, index) => index,
@@ -425,7 +437,7 @@ export const recordActions = (o: {
     )
 
   return (
-    <form data-ui="record-form" data-layout="actions" method="post" action={o.action}>
+    <form data-ui="record-form" class="fd-record-form" data-layout="actions" method="post" action={o.action}>
       {Object.entries(o.hidden ?? {}).map(([name, value]) => (
         <input type="hidden" name={name} value={value} autocomplete="off" />
       ))}
@@ -452,7 +464,11 @@ const recordFormFields = (
   scopeKey: string,
   columns?: RecordFormOptions['columns'],
 ): TemplateResult => (
-  <div data-ui="form-grid" data-columns={(columns ?? (threeAcross(fields) ? 3 : 2)) === 3 ? 3 : null}>
+  <div
+    data-ui="form-grid"
+    class="fd-form-grid"
+    data-columns={(columns ?? (threeAcross(fields) ? 3 : 2)) === 3 ? 3 : null}
+  >
     {each(
       fields,
       (field) => field.name,
@@ -463,10 +479,10 @@ const recordFormFields = (
         const errorId = field.error ? `${id}-error` : null
         const describedBy = [helpId, errorId].filter(Boolean).join(' ') || null
         const fieldLabel = (
-          <span data-ui="form-label">
+          <span data-ui="form-label" class="ks-form-label">
             {field.label}
             {field.required && (
-              <span data-ui="form-required" aria-hidden="true">
+              <span data-ui="form-required" class="ks-form-required" aria-hidden="true">
                 {' *'}
               </span>
             )}
@@ -474,7 +490,7 @@ const recordFormFields = (
         )
         if (field.fields)
           return (
-            <div data-ui="form-field" data-kind="group" data-span="full">
+            <div data-ui="form-field" class="ks-form-field" data-kind="group" data-span="full">
               <Disclosure
                 summary={field.label}
                 open={field.open}
@@ -490,26 +506,33 @@ const recordFormFields = (
           return (
             <div
               data-ui="form-field"
+              class="ks-form-field"
               data-span={field.span ?? 'half'}
               data-kind="checkbox-group"
               data-invalid={String(!!field.error)}
             >
-              <span data-ui="form-label" id={`${id}-label`}>
+              <span data-ui="form-label" class="ks-form-label" id={`${id}-label`}>
                 {field.label}
                 {field.required && (
-                  <span data-ui="form-required" aria-hidden="true">
+                  <span data-ui="form-required" class="ks-form-required" aria-hidden="true">
                     {' *'}
                   </span>
                 )}
               </span>
-              <div data-ui="form-options" role="group" aria-labelledby={`${id}-label`}>
+              <div
+                data-ui="form-options"
+                class="ks-form-options"
+                role="group"
+                aria-labelledby={`${id}-label`}
+              >
                 {each(
                   field.options ?? [],
                   (option) => option.name ?? option.value,
                   (option) => (
-                    <label data-ui="form-option">
+                    <label data-ui="form-option" class="ks-form-option">
                       <input
                         data-ui="form-option-input"
+                        class="ks-form-option-input"
                         type="checkbox"
                         name={option.name ?? `${field.name}[]`}
                         autocomplete="off"
@@ -525,12 +548,12 @@ const recordFormFields = (
                 )}
               </div>
               {!!field.help && (
-                <small data-ui="form-help" id={helpId ?? undefined}>
+                <small data-ui="form-help" class="ks-form-help" id={helpId ?? undefined}>
                   {field.help}
                 </small>
               )}
               {!!field.error && (
-                <small data-ui="form-error" id={errorId ?? undefined}>
+                <small data-ui="form-error" class="ks-form-error" id={errorId ?? undefined}>
                   {field.error}
                 </small>
               )}
@@ -540,26 +563,33 @@ const recordFormFields = (
           return (
             <div
               data-ui="form-field"
+              class="ks-form-field"
               data-span={field.span ?? 'half'}
               data-kind="radio"
               data-invalid={String(!!field.error)}
             >
-              <span data-ui="form-label" id={`${id}-label`}>
+              <span data-ui="form-label" class="ks-form-label" id={`${id}-label`}>
                 {field.label}
                 {field.required && (
-                  <span data-ui="form-required" aria-hidden="true">
+                  <span data-ui="form-required" class="ks-form-required" aria-hidden="true">
                     {' *'}
                   </span>
                 )}
               </span>
-              <div data-ui="form-options" role="radiogroup" aria-labelledby={`${id}-label`}>
+              <div
+                data-ui="form-options"
+                class="ks-form-options"
+                role="radiogroup"
+                aria-labelledby={`${id}-label`}
+              >
                 {each(
                   field.options ?? [],
                   (option) => option.value,
                   (option) => (
-                    <label data-ui="form-option">
+                    <label data-ui="form-option" class="ks-form-option">
                       <input
                         data-ui="form-option-input"
+                        class="ks-form-option-input"
                         type="radio"
                         name={field.name}
                         autocomplete="off"
@@ -576,12 +606,12 @@ const recordFormFields = (
                 )}
               </div>
               {!!field.help && (
-                <small data-ui="form-help" id={helpId ?? undefined}>
+                <small data-ui="form-help" class="ks-form-help" id={helpId ?? undefined}>
                   {field.help}
                 </small>
               )}
               {!!field.error && (
-                <small data-ui="form-error" id={errorId ?? undefined}>
+                <small data-ui="form-error" class="ks-form-error" id={errorId ?? undefined}>
                   {field.error}
                 </small>
               )}
@@ -589,7 +619,7 @@ const recordFormFields = (
           )
         if (field.control !== undefined && field.standaloneControl)
           return field.span === 'full' ? (
-            <div data-ui="form-field" data-span="full">
+            <div data-ui="form-field" class="ks-form-field" data-span="full">
               {field.control}
             </div>
           ) : (
@@ -599,6 +629,7 @@ const recordFormFields = (
           return (
             <div
               data-ui="form-field"
+              class="ks-form-field"
               data-span={field.span ?? 'half'}
               data-kind="relation"
               data-invalid={String(!!field.error)}
@@ -606,12 +637,12 @@ const recordFormFields = (
               {fieldLabel}
               {field.control}
               {!!field.help && (
-                <small data-ui="form-help" id={helpId ?? undefined}>
+                <small data-ui="form-help" class="ks-form-help" id={helpId ?? undefined}>
                   {field.help}
                 </small>
               )}
               {!!field.error && (
-                <small data-ui="form-error" id={errorId ?? undefined}>
+                <small data-ui="form-error" class="ks-form-error" id={errorId ?? undefined}>
                   {field.error}
                 </small>
               )}
@@ -620,6 +651,7 @@ const recordFormFields = (
         return (
           <label
             data-ui="form-field"
+            class="ks-form-field"
             data-span={field.span ?? 'half'}
             data-kind={field.type ?? 'text'}
             data-invalid={String(!!field.error)}
@@ -629,12 +661,12 @@ const recordFormFields = (
             {fieldLabel}
             {field.type !== 'checkbox' && control(field, id, describedBy)}
             {!!field.help && (
-              <small data-ui="form-help" id={helpId ?? undefined}>
+              <small data-ui="form-help" class="ks-form-help" id={helpId ?? undefined}>
                 {field.help}
               </small>
             )}
             {!!field.error && (
-              <small data-ui="form-error" id={errorId ?? undefined}>
+              <small data-ui="form-error" class="ks-form-error" id={errorId ?? undefined}>
                 {field.error}
               </small>
             )}

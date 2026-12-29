@@ -63,14 +63,16 @@ test('vendor bill FormPage keeps every document field, bundled relations, errors
     }),
   )
 
-  assert.match(html, /data-ui="form-page" data-scope="account-vendor-bill-form-page"/)
+  assert.match(html, /data-ui="form-page"(?: class="[^"]*")? data-scope="account-vendor-bill-form-page"/)
   assert.match(html, /id="vendor-bill-create-form"/)
   assert.match(html, /type="hidden" name="id" value="bill-request-1"/)
   for (const name of names) assert.match(html, new RegExp(`(?:name|data-name)="${name}"`), `missing ${name}`)
   assert.equal((html.match(/data-island="backend\.relation-select"/g) ?? []).length, 4)
-  assert.match(html, /data-ui="form-errors" role="alert"/)
+  assert.match(html, /data-ui="form-errors"(?: class="[^"]*")? role="alert"/)
   assert.deepEqual(
-    [...html.matchAll(/data-ui="section-title">(?:<!--.*?-->)?([^<]*)</g)].map((match) => match[1]),
+    [...html.matchAll(/data-ui="section-title"(?: class="[^"]*")?>(?:<!--.*?-->)?([^<]*)</g)].map(
+      (match) => match[1],
+    ),
     ['Chứng từ', 'Dòng hàng hoá, dịch vụ', 'Tài khoản hạch toán'],
   )
   assert.match(html, /form="vendor-bill-create-form"[\s\S]*?Tạo/)

@@ -161,12 +161,15 @@ test('relation select tags: typing filters and offers to create the typed name i
 
 test('disclosure: the leading image precedes the label and the toggle icon stays decorative', () => {
   const plain = renderToStaticString(Disclosure({ summary: 'Line', body: 'Body' }))
-  assert.match(plain, /<summary data-ui="disclosure-summary">Line<svg[^>]*aria-hidden="true"/)
+  assert.match(
+    plain,
+    /<summary data-ui="disclosure-summary"(?: class="[^"]*")?>Line<svg[^>]*aria-hidden="true"/,
+  )
   const led = renderToStaticString(
     Disclosure({ summary: '100ml', leading: <img alt="" src="/a.png" />, meta: 'XP-01A', body: 'Body' }),
   )
   assert.match(
     led,
-    /<span data-ui="disclosure-leading"><img[^>]*><\/span><span data-ui="disclosure-label">100ml<\/span><span data-ui="disclosure-meta">XP-01A<\/span>/,
+    /<span data-ui="disclosure-leading"(?: class="[^"]*")?><img[^>]*><\/span><span data-ui="disclosure-label"(?: class="[^"]*")?>100ml<\/span><span data-ui="disclosure-meta"(?: class="[^"]*")?>XP-01A<\/span>/,
   )
 })

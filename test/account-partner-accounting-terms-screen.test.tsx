@@ -49,7 +49,7 @@ test('partner accounting terms: FormPage keeps defaults, errors and locale-aware
 
   assert.match(
     html,
-    /data-ui="form-page" data-scope="partner-accounting-terms-form-page" data-has-aside="false"/,
+    /data-ui="form-page"(?: class="[^"]*")? data-scope="partner-accounting-terms-form-page" data-has-aside="false"/,
   )
   assert.match(html, /data-ui="form-page-title"[\s\S]*?Kế toán · Công ty Minh An/)
   assert.doesNotMatch(html, /form-page-description/)

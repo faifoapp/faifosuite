@@ -47,7 +47,7 @@ test('relation validation: a disabled picker disables its trigger and is styled 
   const { trigger } = render({ disabled: true })
   assert.equal(String(trigger.attrs?.disabled), 'true')
   const css = readFileSync('node_modules/faifo-design/dist/interactions/relation-select/styles.css', 'utf8')
-  const rule = /\[data-ui="relation-trigger"\]:disabled \{([^}]*)\}/u.exec(css)?.[1] ?? ''
+  const rule = /\.fd-relation-trigger:disabled \{([^}]*)\}/u.exec(css)?.[1] ?? ''
   for (const token of ['--faifo-panel-border', '--faifo-interactive-disabled', '--faifo-text-disabled'])
     assert.match(rule, new RegExp(`var\\(${token}\\)`, 'u'))
   assert.match(rule, /cursor: not-allowed/u)

@@ -34,7 +34,10 @@ const hasNonBulkActions = (actions: JSXChild): boolean => {
     .replace(/<form\b(?=[^>]*\bdata-ui="bulk-form")[^>]*>[\s\S]*?<\/form>/g, '')
   let remaining = markup
   for (;;) {
-    const next = remaining.replace(/<div data-ui="inline"(?:\s+data-[\w-]+="[^"]*")*>\s*<\/div>/g, '')
+    const next = remaining.replace(
+      /<div(?=[^>]*\sdata-ui="inline")(?:\s+(?:class="fd-inline"|data-[\w-]+="[^"]*"))*>\s*<\/div>/g,
+      '',
+    )
     if (next === remaining) return remaining.trim().length > 0
     remaining = next
   }

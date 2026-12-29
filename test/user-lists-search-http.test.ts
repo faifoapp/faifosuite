@@ -185,7 +185,7 @@ test('identity lists HTTP: checked people are made active or inactive together, 
   assert.match(page, /data-island="backend\.row-list"[^>]*data-props="[^"]*user-people-bulk/)
   assert.match(
     page,
-    /<form data-ui="bulk-form" id="user-people-bulk"[^>]*action="\/admin\/users\/bulk\?lang=vi"/,
+    /<form data-ui="bulk-form"(?: class="[^"]*")? id="user-people-bulk"[^>]*action="\/admin\/users\/bulk\?lang=vi"/,
   )
 
   assert.equal((await app.client.request(`${PEOPLE}/bulk?lang=vi`)).status, 405)

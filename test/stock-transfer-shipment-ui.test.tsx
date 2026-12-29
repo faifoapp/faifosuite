@@ -177,16 +177,19 @@ test("K48 the shipment dialog: the order's recipient, each carrier priced as typ
   // 20 000 đ and takes 4 500 đ to collect 300 000 đ; staff collect for VTP.
   assert.match(
     view,
-    /<label data-ui="choice-chip"><input type="radio" name="carrierFilter" value="all" checked/,
+    /<label data-ui="choice-chip"(?: class="[^"]*")?><input type="radio" name="carrierFilter" value="all" checked/,
   )
   assert.match(view, /name="carrierId" value="ghn" checked/)
   assert.doesNotMatch(view, /name="carrierId" value="vtp" checked/)
   // Each carrier is marked by its code's initials, never a brand's logo.
   assert.match(
     view,
-    /choice-card-party"><span data-ui="monogram" aria-hidden="true">GH<\/span><span>Giao Hàng Nhanh[\s\S]*?24\.500\s₫/,
+    /choice-card-party"><span data-ui="monogram"(?: class="[^"]*")? aria-hidden="true">GH<\/span><span>Giao Hàng Nhanh[\s\S]*?24\.500\s₫/,
   )
-  assert.match(view, /Viettel Post<\/span><\/span><span data-ui="choice-card-figure">30\.000\s₫/)
+  assert.match(
+    view,
+    /Viettel Post<\/span><\/span><span data-ui="choice-card-figure"(?: class="[^"]*")?>30\.000\s₫/,
+  )
   assert.match(view, /stock_backend\.shipment\.from\{&quot;fee&quot;:&quot;24\.500\s₫&quot;\}/)
   assert.doesNotMatch(view, /<img/)
   // The fees four to a row under the fields: carrying, collecting, what the shop pays, what the carrier collects.
@@ -318,7 +321,7 @@ test("K48 the delivery's facts: its customer alone at half the row, then where, 
   const body = html(transfer.body!(context(making)))
   assert.match(
     body,
-    /<dl data-ui="description-list" data-columns="2">.*?kind\.customer.*?Buyer.*?<\/dl><div data-ui="four-across">.*?field\.sourceLocation.*?field\.destinationLocation.*?transfer\.scheduled\.outgoing.*?field\.operationType.*?Giao hàng/s,
+    /<dl data-ui="description-list"(?: class="[^"]*")? data-columns="2">.*?kind\.customer.*?Buyer.*?<\/dl><div data-ui="four-across"(?: class="[^"]*")?>.*?field\.sourceLocation.*?field\.destinationLocation.*?transfer\.scheduled\.outgoing.*?field\.operationType.*?Giao hàng/s,
   )
   // A transfer dealing with no one starts at its places.
   assert.match(
@@ -340,7 +343,7 @@ test("K48 the delivery's facts: its customer alone at half the row, then where, 
         ),
       ),
     ),
-    /modal\.information.*?<div data-ui="four-across">(?:<div[^>]*>)+<dl[^>]*>.*?field\.sourceLocation/s,
+    /modal\.information.*?<div data-ui="four-across"(?: class="[^"]*")?>(?:<div[^>]*>)+<dl[^>]*>.*?field\.sourceLocation/s,
   )
 })
 

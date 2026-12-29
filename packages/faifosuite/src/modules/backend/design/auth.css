@@ -15,7 +15,7 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 @layer faifo.app {
-  [data-ui="login"] {
+  .ks-login {
     display: grid;
     min-block-size: 100dvh;
     place-items: center;
@@ -24,7 +24,7 @@
       radial-gradient(70rem 40rem at 50% -12rem, var(--admin-accent-soft), transparent 70%), var(--admin-bg);
   }
 
-  [data-ui="login-panel"] {
+  .ks-login-panel {
     display: grid;
     inline-size: min(24rem, 100%);
     gap: var(--admin-gap-lg);
@@ -33,18 +33,18 @@
 
   /* Height, not width, is what keeps the two variants the same size: the light and
      dark files differ by three pixels of trailing space. */
-  [data-ui="login-brand"] {
+  .ks-login-brand {
     display: block;
   }
 
-  [data-ui="login-logo"] {
+  .ks-login-logo {
     display: block;
     block-size: 3.25rem;
     inline-size: auto;
     max-inline-size: 100%;
   }
 
-  [data-ui="login-form"] {
+  .ks-login-form {
     display: grid;
     inline-size: 100%;
     gap: var(--admin-gap-md);
@@ -56,12 +56,12 @@
     box-shadow: var(--admin-shadow-float);
   }
 
-  [data-ui="login-heading"] {
+  .ks-login-heading {
     display: grid;
     gap: var(--admin-gap-xs);
   }
 
-  [data-ui="login-title"] {
+  .ks-login-title {
     margin: 0;
     color: var(--admin-ink);
     font-size: var(--admin-size-xl);
@@ -70,7 +70,7 @@
     line-height: 1.2;
   }
 
-  [data-ui="login-subtitle"] {
+  .ks-login-subtitle {
     margin: 0;
     color: var(--admin-ink-muted);
     font-size: var(--admin-size-sm);
@@ -78,7 +78,7 @@
   }
 
   /* role="alert", so it is announced as well as seen. */
-  [data-ui="login-error"] {
+  .ks-login-error {
     margin: 0;
     padding: var(--admin-gap-sm) var(--admin-gap-md);
     border: 1px solid var(--admin-danger-line);
@@ -90,18 +90,18 @@
   }
 
   /* A field is a label wrapping its input, so the whole thing is a click target. */
-  [data-ui="login"] [data-ui="field"] {
+  .ks-login .fd-field {
     display: grid;
     gap: var(--admin-gap-xs);
   }
 
-  [data-ui="login"] [data-ui="field-label"] {
+  .ks-login .fd-field-label {
     color: var(--admin-ink-secondary);
     font-size: var(--admin-size-sm);
     font-weight: 500;
   }
 
-  [data-ui="login"] [data-ui="field-input"] {
+  .ks-login .fd-field-input {
     min-block-size: var(--admin-field-height);
     padding-inline: 0.625rem;
     border: 1px solid var(--admin-control-border);
@@ -115,19 +115,19 @@
       box-shadow var(--admin-motion-fast);
   }
 
-  [data-ui="login"] [data-ui="field-input"]:focus-visible {
+  .ks-login .fd-field-input:focus-visible {
     border-color: var(--admin-focus-border);
     background: var(--admin-control-focus);
     box-shadow: 0 0 0 3px var(--admin-focus-ring);
     outline: none;
   }
 
-  [data-ui="login"] [data-ui="field-input"]:hover:not(:focus-visible) {
+  .ks-login .fd-field-input:hover:not(:focus-visible) {
     border-color: var(--admin-control-border-hover);
     background: var(--admin-control-hover);
   }
 
-  [data-ui="login-submit"] {
+  .ks-login-submit {
     min-block-size: var(--admin-control-height);
     border: 1px solid var(--admin-accent);
     border-radius: var(--admin-radius-sm);
@@ -140,16 +140,16 @@
     transition: background-color var(--admin-motion-fast);
   }
 
-  [data-ui="login-submit"]:hover {
+  .ks-login-submit:hover {
     background: var(--admin-accent-hover);
   }
 
-  [data-ui="login-providers"] {
+  .ks-login-providers {
     display: grid;
     gap: var(--admin-gap-sm);
   }
 
-  [data-ui="login-divider"] {
+  .ks-login-divider {
     display: flex;
     align-items: center;
     gap: var(--admin-gap-sm);
@@ -158,15 +158,15 @@
     text-transform: uppercase;
   }
 
-  [data-ui="login-divider"]::before,
-  [data-ui="login-divider"]::after {
+  .ks-login-divider::before,
+  .ks-login-divider::after {
     block-size: 1px;
     flex: 1;
     background: var(--admin-line);
     content: "";
   }
 
-  [data-ui="login-provider"] {
+  .ks-login-provider {
     display: grid;
     min-block-size: var(--admin-control-height);
     padding-inline: 0.75rem;
@@ -184,12 +184,12 @@
       background-color var(--admin-motion-fast);
   }
 
-  [data-ui="login-provider"]:hover {
+  .ks-login-provider:hover {
     border-color: var(--admin-accent);
     background: var(--admin-accent-soft);
   }
 
-  [data-ui="login-locales"] {
+  .ks-login-locales {
     display: flex;
     margin: 0;
     gap: var(--admin-gap-sm);
@@ -199,12 +199,12 @@
     letter-spacing: 0.04em;
   }
 
-  [data-ui="login-locale"] {
+  .ks-login-locale {
     color: var(--admin-ink-muted);
     text-decoration: none;
   }
 
-  [data-ui="login-locale"][data-active="true"] {
+  .ks-login-locale[data-active="true"] {
     color: var(--admin-accent-text);
     font-weight: 600;
   }
@@ -214,7 +214,7 @@
   /* The old KétViệt footer had one compact operational row, then Settings below
      a divider. FaifoSuite keeps that composition while the avatar opens a native
      account menu, so sign-out remains available without another permanent icon. */
-  [data-ui="sidebar-foot"] {
+  .ks-sidebar-foot {
     display: flex;
     position: relative;
     min-inline-size: 0;
@@ -225,7 +225,7 @@
     border-block-start: 1px solid var(--admin-line);
   }
 
-  [data-ui="sidebar-tools"] {
+  .ks-sidebar-tools {
     display: flex;
     min-inline-size: 0;
     min-block-size: var(--admin-control-height);
@@ -235,36 +235,36 @@
     border-block-end: 1px solid var(--admin-line);
   }
 
-  [data-ui="sidebar-tools"] [data-ui="action"][name="theme"] [data-theme-icon] {
+  .ks-sidebar-tools .fd-action[name="theme"] [data-theme-icon] {
     display: none;
     inline-size: 1rem;
     block-size: 1rem;
   }
 
-  [data-ui="sidebar-tools"] [data-ui="action"][name="theme"][aria-pressed="false"] [data-theme-icon="dark"],
-  [data-ui="sidebar-tools"] [data-ui="action"][name="theme"][aria-pressed="true"] [data-theme-icon="light"] {
+  .ks-sidebar-tools .fd-action[name="theme"][aria-pressed="false"] [data-theme-icon="dark"],
+  .ks-sidebar-tools .fd-action[name="theme"][aria-pressed="true"] [data-theme-icon="light"] {
     display: grid;
     place-items: center;
   }
 
-  [data-ui="indicators"] {
+  .ks-indicators {
     display: flex;
     min-inline-size: 0;
     align-items: center;
     gap: var(--admin-gap-xs);
   }
 
-  [data-ui="indicators"] > ket-island[data-island="mail.inbox-indicator"],
-  [data-ui="indicator"][data-kind="message"] {
+  .ks-indicators > ket-island[data-island="mail.inbox-indicator"],
+  .ks-indicator[data-kind="message"] {
     order: 1;
   }
 
-  [data-ui="indicators"] > ket-island[data-island="activity.indicator"],
-  [data-ui="indicator"][data-kind="activity"] {
+  .ks-indicators > ket-island[data-island="activity.indicator"],
+  .ks-indicator[data-kind="activity"] {
     order: 2;
   }
 
-  [data-ui="indicator"] {
+  .ks-indicator {
     display: inline-flex;
     min-inline-size: var(--admin-control-height);
     block-size: var(--admin-control-height);
@@ -285,13 +285,13 @@
       color var(--admin-motion-fast);
   }
 
-  [data-ui="indicator"]:hover {
+  .ks-indicator:hover {
     border-color: var(--admin-ink-muted);
     background: var(--admin-surface-hover);
     color: var(--admin-ink);
   }
 
-  [data-ui="indicator-icon"] {
+  .ks-indicator-icon {
     display: grid;
     inline-size: 0.875rem;
     block-size: 0.875rem;
@@ -299,7 +299,7 @@
     place-items: center;
   }
 
-  [data-ui="indicator-count"] {
+  .ks-indicator-count {
     min-inline-size: 0.75rem;
     color: var(--admin-ink);
     font-size: var(--admin-size-sm);
@@ -309,13 +309,13 @@
     text-align: center;
   }
 
-  [data-ui="viewer"] {
+  .ks-viewer {
     position: relative;
     min-inline-size: 0;
     margin-inline-start: auto;
   }
 
-  [data-ui="viewer-trigger"] {
+  .ks-viewer-trigger {
     position: relative;
     display: grid;
     inline-size: var(--admin-control-height);
@@ -326,11 +326,11 @@
     list-style: none;
   }
 
-  [data-ui="viewer-trigger"]::-webkit-details-marker {
+  .ks-viewer-trigger::-webkit-details-marker {
     display: none;
   }
 
-  [data-ui="viewer-trigger"] > [data-ui="avatar"] {
+  .ks-viewer-trigger > .fd-avatar {
     inline-size: var(--admin-control-height);
     block-size: var(--admin-control-height);
     border-radius: var(--admin-radius-sm);
@@ -340,7 +340,7 @@
     font-weight: 500;
   }
 
-  [data-ui="viewer-presence"] {
+  .ks-viewer-presence {
     position: absolute;
     inset-inline-end: -0.125rem;
     inset-block-end: -0.125rem;
@@ -351,7 +351,7 @@
     box-shadow: 0 0 0 2px var(--admin-bg);
   }
 
-  [data-ui="viewer-menu"] {
+  .ks-viewer-menu {
     position: absolute;
     inset-inline-end: 0;
     inset-block-end: calc(100% + var(--admin-gap-sm));
@@ -366,14 +366,14 @@
     box-shadow: var(--admin-shadow-float);
   }
 
-  [data-ui="viewer-who"] {
+  .ks-viewer-who {
     display: flex;
     min-inline-size: 0;
     flex: 1 1 auto;
     flex-direction: column;
   }
 
-  [data-ui="viewer-context-switcher"] {
+  .ks-viewer-context-switcher {
     display: flex;
     min-inline-size: 0;
     align-items: center;
@@ -387,13 +387,13 @@
       color var(--admin-motion-fast);
   }
 
-  [data-ui="viewer-context-switcher"]:hover,
-  [data-ui="viewer-context-switcher"]:focus-visible {
+  .ks-viewer-context-switcher:hover,
+  .ks-viewer-context-switcher:focus-visible {
     background: var(--admin-surface-hover);
     color: var(--admin-ink);
   }
 
-  [data-ui="viewer-context-icon"] {
+  .ks-viewer-context-icon {
     display: grid;
     inline-size: 1rem;
     block-size: 1rem;
@@ -402,7 +402,7 @@
     color: var(--admin-ink-muted);
   }
 
-  [data-ui="viewer-context-copy"] {
+  .ks-viewer-context-copy {
     display: flex;
     min-inline-size: 0;
     flex: 1 1 auto;
@@ -410,12 +410,12 @@
     gap: 0.125rem;
   }
 
-  [data-ui="viewer-context-label"] {
+  .ks-viewer-context-label {
     font-size: var(--admin-size-sm);
     font-weight: 600;
   }
 
-  [data-ui="viewer-name"] {
+  .ks-viewer-name {
     overflow: hidden;
     color: var(--admin-ink-secondary);
     font-size: var(--admin-size-sm);
@@ -426,7 +426,7 @@
 
   /* Only rendered when the account belongs to more than one company, so it is
    always meaningful when it is there. */
-  [data-ui="viewer-company"] {
+  .ks-viewer-company {
     overflow: hidden;
     color: var(--admin-ink-muted);
     font-size: var(--admin-size-xs);
@@ -435,11 +435,11 @@
     white-space: nowrap;
   }
 
-  [data-ui="signout"] {
+  .ks-signout {
     display: block;
   }
 
-  [data-ui="signout-button"] {
+  .ks-signout-button {
     display: flex;
     inline-size: 100%;
     min-block-size: 2.25rem;
@@ -459,43 +459,42 @@
       color var(--admin-motion-fast);
   }
 
-  [data-ui="signout-button"]:hover {
+  .ks-signout-button:hover {
     background: var(--admin-surface-hover);
     color: var(--admin-ink);
   }
 
-  [data-ui="signout-button"] > [data-ui="icon"] {
+  .ks-signout-button > .fd-icon {
     inline-size: 1rem;
     block-size: 1rem;
   }
 
-  [data-ui="signout-label"] {
+  .ks-signout-label {
     min-inline-size: 0;
   }
 }
 
 @layer faifo.app {
   @media (max-width: 47.9375rem) {
-    [data-ui="sidebar-foot"] {
+    .ks-sidebar-foot {
       --admin-control-height: var(--faifo-touch-target);
     }
   }
 }
 
 @layer faifo.app {
-  [data-ui="sidebar-foot"][data-placement="header"] {
+  .ks-sidebar-foot[data-placement="header"] {
     flex: 0 0 auto;
     margin: 0;
     padding: 0;
     border: 0;
   }
-  [data-ui="sidebar-foot"][data-placement="header"] [data-ui="sidebar-tools"] {
+  .ks-sidebar-foot[data-placement="header"] .ks-sidebar-tools {
     padding: 0;
     border: 0;
     gap: var(--faifo-space-2);
   }
-  [data-ui="sidebar-foot"][data-placement="header"]
-    :is([data-ui="action"][name="theme"], [data-ui="viewer-trigger"]) {
+  .ks-sidebar-foot[data-placement="header"] :is(.fd-action[name="theme"], .ks-viewer-trigger) {
     inline-size: var(--faifo-space-7);
     block-size: var(--faifo-space-7);
     min-inline-size: var(--faifo-space-7);
@@ -505,31 +504,31 @@
     background: transparent;
     border-radius: var(--faifo-radius-full);
   }
-  [data-ui="sidebar-foot"][data-placement="header"] [data-ui="viewer-trigger"] > [data-ui="avatar"] {
+  .ks-sidebar-foot[data-placement="header"] .ks-viewer-trigger > .fd-avatar {
     inline-size: var(--faifo-space-7);
     block-size: var(--faifo-space-7);
     border-radius: var(--faifo-radius-full);
     font-size: var(--faifo-text-xs);
   }
-  [data-ui="sidebar-foot"][data-placement="header"] [data-ui="viewer-presence"] {
+  .ks-sidebar-foot[data-placement="header"] .ks-viewer-presence {
     inline-size: var(--faifo-space-2);
     block-size: var(--faifo-space-2);
     inset-inline-end: calc((100% - var(--faifo-space-7)) / 2 - var(--faifo-space-0-5));
     inset-block-end: calc((100% - var(--faifo-space-7)) / 2 - var(--faifo-space-0-5));
   }
-  [data-ui="sidebar-foot"][data-placement="header"] [data-ui="viewer-menu"] {
+  .ks-sidebar-foot[data-placement="header"] .ks-viewer-menu {
     inset-block-start: calc(100% + var(--faifo-space-2));
     inset-block-end: auto;
     max-inline-size: calc(100vw - var(--faifo-space-4));
   }
   @media (max-width: 47.9375rem) {
-    [data-ui="sidebar-foot"][data-placement="header"]
-      [data-ui="sidebar-tools"]
-      :is([data-ui="action"], [data-ui="viewer-trigger"], [data-ui="indicator"]) {
+    .ks-sidebar-foot[data-placement="header"]
+      .ks-sidebar-tools
+      :is(.fd-action, .ks-viewer-trigger, .ks-indicator) {
       min-inline-size: var(--faifo-touch-target);
       min-block-size: var(--faifo-touch-target);
     }
-    [data-ui="sidebar-foot"][data-placement="header"] [data-ui="sidebar-tools"] {
+    .ks-sidebar-foot[data-placement="header"] .ks-sidebar-tools {
       gap: var(--faifo-space-1);
     }
   }

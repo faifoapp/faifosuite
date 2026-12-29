@@ -30,7 +30,7 @@ test('working context chooses one company and reads only its branches', () => {
       },
     ),
   )
-  assert.match(html, /data-ui="form-page" data-scope="working-context-page"/)
+  assert.match(html, /data-ui="form-page"(?: class="[^"]*")? data-scope="working-context-page"/)
   assert.match(html, /id="working-context-form"/)
   assert.match(html, /name="action" value="save"/)
   assert.match(html, /type="submit"[^>]*form="working-context-form"/)

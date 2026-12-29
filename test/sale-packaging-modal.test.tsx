@@ -151,7 +151,9 @@ test('a quotation edits its lines only in a grid card, with history too; without
     )
   // The lines table alone: the deliveries table further down has a delivered column of its own.
   const linesTable = (html: string) =>
-    /<table data-ui="table" aria-label="sale_backend\.modal\.lines">[\s\S]*?<\/table>/.exec(html)?.[0] ?? ''
+    /<table data-ui="table"(?: class="[^"]*")? aria-label="sale_backend\.modal\.lines">[\s\S]*?<\/table>/.exec(
+      html,
+    )?.[0] ?? ''
   const grid = { addLine: true, applyLineGrid: true }
   const delivery = { moves: [{ id: 'move', quantity: '1', state: 'done' }] }
   for (const [state, history] of [

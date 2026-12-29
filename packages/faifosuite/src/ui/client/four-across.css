@@ -4,6 +4,6 @@
  * list of `columns="auto"` (at most four, as many 12rem tracks as the width holds), so this sheet only lets the
  * group shrink inside a flex or grid parent and restyles no design-system element.
  */
-[data-ui="four-across"] {
+.ks-four-across {
   min-width: 0;
 }

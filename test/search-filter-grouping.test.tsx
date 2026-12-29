@@ -13,7 +13,7 @@ test('expanded search filter exposes labelled quick controls and opens the rule 
     }).view(),
   )
   assert.match(html, /data-presentation="expanded"/)
-  assert.match(html, /data-ui="search-filter-expanded" role="group" aria-label="Filters"/)
+  assert.match(html, /data-ui="search-filter-expanded"(?: class="[^"]*")? role="group" aria-label="Filters"/)
   assert.doesNotMatch(html, /data-ui="custom-filter"/)
   assert.match(html, /data-ui="search-filter-rule-toggle"[^>]*aria-expanded="false"/)
   assert.match(html, /aria-controls="expanded-filter-groupBy-panel"/)
@@ -53,7 +53,7 @@ test('expanded preset groups use consumer labels without changing option IDs or 
       },
     }).view(),
   )
-  assert.match(html, /data-ui="menu-panel" role="group" aria-label="Status"/)
+  assert.match(html, /data-ui="menu-panel"(?: class="[^"]*")? role="group" aria-label="Status"/)
   assert.match(html, /<summary[\s\S]*?Status:[\s\S]*?Open/)
   assert.match(html, /aria-pressed="true"/)
   assert.match(html, /Open/)
@@ -94,12 +94,12 @@ test('search filter: active groups render in the chip row and retain their order
   )
 
   assert.match(html, /data-ui="search-filter-grouping"/)
-  assert.match(html, /data-ui="search-filter-grouping-order">[\s\S]*?1</)
-  assert.match(html, /data-ui="search-filter-grouping-label">[\s\S]*?Customer/)
+  assert.match(html, /data-ui="search-filter-grouping-order"(?: class="[^"]*")?>[\s\S]*?1</)
+  assert.match(html, /data-ui="search-filter-grouping-label"(?: class="[^"]*")?>[\s\S]*?Customer/)
   assert.match(html, /data-ui="search-filter-grouping-clear"[\s\S]*?Clear all/)
   assert.match(
     html,
-    /data-ui="search-filter-facet" data-type="groupBy"/,
+    /data-ui="search-filter-facet"(?: class="[^"]*")? data-type="groupBy"/,
     'grouping is visible outside the popup without consuming the search input',
   )
 })

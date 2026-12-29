@@ -64,7 +64,7 @@ test('company list uses public ListPage chrome, hierarchy/archive actions and en
   )
 
   assert.match(html, /data-ui="list-page"/)
-  assert.match(html, /data-ui="list-chrome" data-layout="command"/)
+  assert.match(html, /data-ui="list-chrome"(?: class="[^"]*")? data-layout="command"/)
   assert.doesNotMatch(html, /name="q"[^>]*data-ui="chrome-search-input"/)
   assert.match(html, /data-ui="pager-range"[^>]*>[\s\S]*?1-1 \/ 31/)
   assert.match(html, /href="\/admin\/companies\/new\?lang=vi"/)

@@ -46,7 +46,6 @@ export const PaymentDialogForm = (props: {
 }): TemplateResult => (
   <form
     id={props.id}
-    class="sale-pay-form"
     data-ui="record-form"
     data-record-kind={props.kind}
     data-sale-pay-dialog={props.dialog}
@@ -54,6 +53,7 @@ export const PaymentDialogForm = (props: {
     action=""
     novalidate
     {...Object.fromEntries(Object.entries(props.dataset ?? {}).map(([k, v]) => [`data-${k}`, v]))}
+    class="sale-pay-form fd-record-form"
   >
     <input type="hidden" name={RECORD_COMMAND_FIELD} value={props.command} autocomplete="off" />
     {Object.entries(props.hidden ?? {}).map(([name, value]) => (
@@ -307,6 +307,7 @@ export const PaymentProofSection = (props: {
         control={
           <input
             data-ui="field-control"
+            class="fd-field-control"
             id="sale-pay-reference"
             name="reference"
             type="text"
@@ -420,6 +421,7 @@ export const PaymentReasonSection = (props: {
       control={
         <input
           data-ui="field-control"
+          class="fd-field-control"
           id="sale-refund-reason"
           name="reason"
           type="text"

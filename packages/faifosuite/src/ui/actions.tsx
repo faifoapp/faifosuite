@@ -44,8 +44,16 @@ export type LinkButtonSpec = ActionBase & { href: string }
 const content = (o: ActionBase, iconOnly = false): TemplateResult => (
   <>
     {o.loading === true && <Spinner label={o.label} size="small" decorative />}
-    {o.loading !== true && !!o.icon && <span data-ui="action-icon">{icon(o.icon)}</span>}
-    {!iconOnly && <span data-ui="action-label">{o.label}</span>}
+    {o.loading !== true && !!o.icon && (
+      <span data-ui="action-icon" class="ks-action-icon">
+        {icon(o.icon)}
+      </span>
+    )}
+    {!iconOnly && (
+      <span data-ui="action-label" class="fd-action-label">
+        {o.label}
+      </span>
+    )}
   </>
 )
 
@@ -53,6 +61,7 @@ const content = (o: ActionBase, iconOnly = false): TemplateResult => (
 export const button = (o: ButtonSpec): TemplateResult => (
   <button
     data-ui="action"
+    class="fd-action"
     data-variant={o.variant ?? 'secondary'}
     data-size={o.size ?? 'default'}
     type={o.type ?? 'button'}
@@ -75,6 +84,7 @@ export const linkButton = (o: LinkButtonSpec): TemplateResult =>
   o.disabled ? (
     <button
       data-ui="action"
+      class="fd-action"
       data-variant={o.variant ?? 'secondary'}
       data-size={o.size ?? 'default'}
       type="button"
@@ -86,6 +96,7 @@ export const linkButton = (o: LinkButtonSpec): TemplateResult =>
   ) : (
     <a
       data-ui="action"
+      class="fd-action"
       data-variant={o.variant ?? 'secondary'}
       data-size={o.size ?? 'default'}
       href={o.href}
@@ -101,6 +112,7 @@ export const iconButton = (o: (ButtonSpec | LinkButtonSpec) & { icon: string }):
     o.disabled ? (
       <button
         data-ui="action"
+        class="fd-action"
         data-icon-only="true"
         data-variant={o.variant ?? 'tertiary'}
         data-size={o.size ?? 'default'}
@@ -114,6 +126,7 @@ export const iconButton = (o: (ButtonSpec | LinkButtonSpec) & { icon: string }):
     ) : (
       <a
         data-ui="action"
+        class="fd-action"
         data-icon-only="true"
         data-variant={o.variant ?? 'tertiary'}
         data-size={o.size ?? 'default'}
@@ -127,6 +140,7 @@ export const iconButton = (o: (ButtonSpec | LinkButtonSpec) & { icon: string }):
   ) : (
     <button
       data-ui="action"
+      class="fd-action"
       data-icon-only="true"
       data-variant={o.variant ?? 'tertiary'}
       data-size={o.size ?? 'default'}
@@ -145,7 +159,7 @@ export const actionGroup = (o: {
   actions: readonly TemplateResult[]
   label?: string | null
 }): TemplateResult => (
-  <div data-ui="action-group" role="group" aria-label={o.label ?? null}>
+  <div data-ui="action-group" class="fd-action-group" role="group" aria-label={o.label ?? null}>
     {each(
       o.actions,
       (_, i) => i,

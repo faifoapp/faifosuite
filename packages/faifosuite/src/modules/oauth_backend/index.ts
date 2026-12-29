@@ -38,7 +38,7 @@ export default defineModule({
   messages,
   fills: {
     'backend:runtime': '{% island "oauth.provider-modal" %}{% island "oauth.identity-modal" %}',
-    'user_backend:user.external-identities': `<a data-ui="action" data-variant="secondary" data-size="default" href="/admin/oauth/identities?user={{ userId }}">{{ 'oauth_backend.action.viewIdentities' | _ }}</a>`,
-    'user_backend:profile.external-identities': `<a data-ui="action" data-variant="secondary" data-size="default" href="/admin/oauth/link">{{ 'oauth_backend.link.action' | _ }}</a>`,
+    'user_backend:user.external-identities': `<a data-ui="action" class="fd-action" data-variant="secondary" data-size="default" href="/admin/oauth/identities?user={{ userId }}">{{ 'oauth_backend.action.viewIdentities' | _ }}</a>`,
+    'user_backend:profile.external-identities': `<a data-ui="action" class="fd-action" data-variant="secondary" data-size="default" href="/admin/oauth/link">{{ 'oauth_backend.link.action' | _ }}</a>`,
   },
 })

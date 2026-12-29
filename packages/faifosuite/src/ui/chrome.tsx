@@ -161,21 +161,31 @@ const searchForm = (
 ): TemplateResult => (
   <form
     data-ui="chrome-search"
+    class="ks-chrome-search"
     data-presentation={presentation}
     method="get"
     role="search"
     autocomplete="off"
   >
-    <div data-ui="chrome-search-query">
-      <span data-ui="chrome-search-icon">{icon('search')}</span>
+    <div data-ui="chrome-search-query" class="ks-chrome-search-query">
+      <span data-ui="chrome-search-icon" class="ks-chrome-search-icon">
+        {icon('search')}
+      </span>
       {queryFields(search.keep)}
       {each(
         search.facets ?? [],
         (facet) => facet.label,
         (facet) => (
-          <span data-ui="facet">
-            <span data-ui="facet-label">{facet.label}</span>
-            <a data-ui="facet-remove" href={facet.without} aria-label={_('backend.chrome.removeFilter')}>
+          <span data-ui="facet" class="ks-facet">
+            <span data-ui="facet-label" class="ks-facet-label">
+              {facet.label}
+            </span>
+            <a
+              data-ui="facet-remove"
+              class="ks-facet-remove"
+              href={facet.without}
+              aria-label={_('backend.chrome.removeFilter')}
+            >
               {icon('x')}
             </a>
           </span>
@@ -183,6 +193,7 @@ const searchForm = (
       )}
       <input
         data-ui="chrome-search-input"
+        class="ks-chrome-search-input"
         type="search"
         name={search.name}
         value={search.value ?? ''}
@@ -191,7 +202,7 @@ const searchForm = (
         autocomplete="off"
       />
     </div>
-    <div data-ui="chrome-search-menus">
+    <div data-ui="chrome-search-menus" class="ks-chrome-search-menus">
       {each(
         search.menus ?? [],
         (menu) => menu.id,
@@ -199,8 +210,8 @@ const searchForm = (
       )}
     </div>
     {presentation === 'modal' && (
-      <div data-ui="chrome-search-actions">
-        <button data-ui="chrome-search-apply" type="submit">
+      <div data-ui="chrome-search-actions" class="ks-chrome-search-actions">
+        <button data-ui="chrome-search-apply" class="ks-chrome-search-apply" type="submit">
           {_('backend.chrome.apply')}
         </button>
       </div>
@@ -215,6 +226,7 @@ export const topbarSearch = (_: Translator, chrome: ListChrome): TemplateResult 
       {searchForm(_, search, 'inline')}
       <button
         data-ui="chrome-search-toggle"
+        class="ks-chrome-search-toggle"
         type="button"
         aria-label={_('backend.chrome.globalFilter')}
         aria-controls={GLOBAL_FILTER_ID}
@@ -225,12 +237,13 @@ export const topbarSearch = (_: Translator, chrome: ListChrome): TemplateResult 
       </button>
       <dialog
         data-ui="chrome-search-modal"
+        class="ks-chrome-search-modal"
         id={GLOBAL_FILTER_ID}
         aria-labelledby={`${GLOBAL_FILTER_ID}-title`}
       >
-        <section data-ui="chrome-search-panel">
-          <header data-ui="modal-head">
-            <h2 data-ui="modal-title" id={`${GLOBAL_FILTER_ID}-title`}>
+        <section data-ui="chrome-search-panel" class="ks-chrome-search-panel">
+          <header data-ui="modal-head" class="fd-modal-head">
+            <h2 data-ui="modal-title" class="fd-modal-title" id={`${GLOBAL_FILTER_ID}-title`}>
               {_('backend.chrome.globalFilter')}
             </h2>
           </header>
@@ -248,12 +261,17 @@ const menuItems = (items: SearchMenuItem[]): TemplateResult => (
       (item) => item.id,
       (item) =>
         item.children?.length ? (
-          <div data-ui="search-menu-item" data-nested="true">
+          <div data-ui="search-menu-item" class="ks-search-menu-item" data-nested="true">
             <span>{item.label}</span>
             {menuItems(item.children)}
           </div>
         ) : (
-          <a data-ui="search-menu-item" data-active={String(item.active === true)} href={item.path ?? '#'}>
+          <a
+            data-ui="search-menu-item"
+            class="ks-search-menu-item"
+            data-active={String(item.active === true)}
+            href={item.path ?? '#'}
+          >
             <span aria-hidden="true">{item.active ? icon('check') : null}</span>
             {item.label}
           </a>
@@ -263,20 +281,25 @@ const menuItems = (items: SearchMenuItem[]): TemplateResult => (
 )
 
 const searchMenu = (menu: SearchMenu): TemplateResult => (
-  <details data-ui="search-menu">
+  <details data-ui="search-menu" class="ks-search-menu">
     <summary
       data-ui="search-menu-open"
+      class="ks-search-menu-open"
       data-icon-only={menu.icon ? 'true' : null}
       aria-label={menu.ariaLabel ?? menu.label}
       title={menu.ariaLabel ?? menu.label}
     >
       {menu.icon ? icon(menu.icon) : menu.label}
-      {menu.badge != null && <span data-ui="search-menu-badge">{String(menu.badge)}</span>}
+      {menu.badge != null && (
+        <span data-ui="search-menu-badge" class="ks-search-menu-badge">
+          {String(menu.badge)}
+        </span>
+      )}
       {icon('chevron-down')}
     </summary>
-    <div data-ui="search-menu-content">
+    <div data-ui="search-menu-content" class="ks-search-menu-content">
       {!!menu.search && (
-        <div data-ui="search-menu-query">
+        <div data-ui="search-menu-query" class="ks-search-menu-query">
           <input
             type="search"
             name={menu.search.name}
@@ -292,7 +315,7 @@ const searchMenu = (menu: SearchMenu): TemplateResult => (
       )}
       {menuItems(menu.items)}
       {!!menu.customFilter && (
-        <fieldset data-ui="custom-filter">
+        <fieldset data-ui="custom-filter" class="fd-custom-filter">
           <select name="filterField" aria-label={menu.customFilter.fieldLabel}>
             {each(
               menu.customFilter.fields,
@@ -333,13 +356,17 @@ export const listChrome = (
   chrome: ListChrome,
   titled = true,
 ): TemplateResult => (
-  <section data-ui="list-chrome" data-layout={chrome.layout ?? null}>
-    <span data-ui="list-context">{chrome.section ?? ''}</span>
-    <div data-ui="list-chrome-row">
+  <section data-ui="list-chrome" class="fd-list-chrome" data-layout={chrome.layout ?? null}>
+    <span data-ui="list-context" class="ks-list-context">
+      {chrome.section ?? ''}
+    </span>
+    <div data-ui="list-chrome-row" class="fd-list-chrome-row">
       {chromeLead(_, title, chrome, titled)}
-      <div data-ui="chrome-tools">
+      <div data-ui="chrome-tools" class="ks-chrome-tools">
         {chrome.searchContent !== undefined ? (
-          <div data-ui="chrome-search-content">{chrome.searchContent}</div>
+          <div data-ui="chrome-search-content" class="ks-chrome-search-content">
+            {chrome.searchContent}
+          </div>
         ) : (
           !!chrome.search && topbarSearch(_, chrome)
         )}
@@ -356,7 +383,14 @@ export const listChrome = (
  * the shared client reveals it only when that form has selected rows.
  */
 export const bulkActions = (_: Translator, selection: TableSelection): TemplateResult => (
-  <form data-ui="bulk-form" id={selection.formId} method="post" action={selection.action} hidden>
+  <form
+    data-ui="bulk-form"
+    class="ks-bulk-form"
+    id={selection.formId}
+    method="post"
+    action={selection.action}
+    hidden
+  >
     {each(
       Object.entries(selection.hidden ?? {}),
       ([key]) => key,
@@ -378,17 +412,22 @@ export const bulkActions = (_: Translator, selection: TableSelection): TemplateR
         }))}
       />
     ) : (
-      <details data-ui="bulk-actions">
-        <summary data-ui="bulk-actions-open" aria-label={_('backend.chrome.more')}>
+      <details data-ui="bulk-actions" class="fd-bulk-actions">
+        <summary
+          data-ui="bulk-actions-open"
+          class="ks-bulk-actions-open"
+          aria-label={_('backend.chrome.more')}
+        >
           …
         </summary>
-        <div data-ui="bulk-actions-menu">
+        <div data-ui="bulk-actions-menu" class="ks-bulk-actions-menu">
           {each(
             selection.actions,
             (action) => action.id,
             (action) => (
               <button
                 data-ui="bulk-action"
+                class="ks-bulk-action"
                 data-tone={action.tone ?? 'default'}
                 type="submit"
                 name="action"
@@ -410,17 +449,23 @@ const selectedSummary = (_: Translator): TemplateResult => {
   return (
     <span>
       {before}
-      <span data-ui="bulk-count">0</span>
+      <span data-ui="bulk-count" class="fd-bulk-count">
+        0
+      </span>
       {after}
     </span>
   )
 }
 
 const chromeLead = (_: Translator, title: string, chrome: ListChrome, titled: boolean): TemplateResult => (
-  <div data-ui="chrome-lead">
-    {titled && <h1 data-ui="title">{title}</h1>}
+  <div data-ui="chrome-lead" class="ks-chrome-lead">
+    {titled && (
+      <h1 data-ui="title" class="ks-title">
+        {title}
+      </h1>
+    )}
     {!!chrome.create && (
-      <a data-ui="chrome-create" href={chrome.create.path}>
+      <a data-ui="chrome-create" class="ks-chrome-create" href={chrome.create.path}>
         {chrome.create.label}
       </a>
     )}
@@ -434,11 +479,11 @@ const pagerStep = (
   label: string,
 ): TemplateResult =>
   href ? (
-    <a data-ui="pager-step" data-dir={direction} href={href} aria-label={label}>
+    <a data-ui="pager-step" class="ks-pager-step" data-dir={direction} href={href} aria-label={label}>
       {icon(direction === 'prev' ? 'chevron-left' : 'chevron-right')}
     </a>
   ) : (
-    <span data-ui="pager-step" data-dir={direction} aria-disabled="true">
+    <span data-ui="pager-step" class="ks-pager-step" data-dir={direction} aria-disabled="true">
       {icon(direction === 'prev' ? 'chevron-left' : 'chevron-right')}
     </span>
   )
@@ -456,22 +501,24 @@ const pagerStep = (
  */
 export const pagerBar = (_: Translator, pager: Pager): TemplateResult | undefined =>
   pager.total === 0 ? undefined : (
-    <div data-ui="pager">
-      <span data-ui="pager-range">{pagerLabel(pager)}</span>
+    <div data-ui="pager" class="ks-pager">
+      <span data-ui="pager-range" class="ks-pager-range">
+        {pagerLabel(pager)}
+      </span>
       {pagerStep('prev', pager.prev, _('backend.chrome.previous'))}
       {pagerStep('next', pager.next, _('backend.chrome.next'))}
     </div>
   )
 
 const chromeTail = (_: Translator, chrome: ListChrome): TemplateResult => (
-  <div data-ui="chrome-tail">
+  <div data-ui="chrome-tail" class="ks-chrome-tail">
     {!!chrome.pager && pagerBar(_, chrome.pager)}
 
     {each(
       chrome.tailMenus ?? [],
       (menu) => menu.id,
       (menu) => (
-        <form data-ui="chrome-tail-menu" method="get" autocomplete="off">
+        <form data-ui="chrome-tail-menu" class="ks-chrome-tail-menu" method="get" autocomplete="off">
           {queryFields(menu.keep)}
           {searchMenu(menu)}
         </form>
@@ -479,13 +526,14 @@ const chromeTail = (_: Translator, chrome: ListChrome): TemplateResult => (
     )}
 
     {(chrome.views ?? []).length > 1 && (
-      <div data-ui="view-switch" role="group" aria-label={_('backend.chrome.views')}>
+      <div data-ui="view-switch" class="ks-view-switch" role="group" aria-label={_('backend.chrome.views')}>
         {each(
           chrome.views!,
           (view) => view.id,
           (view) => (
             <a
               data-ui="view-kind"
+              class="ks-view-kind"
               data-kind={view.id}
               data-active={String(view.active)}
               href={view.path}

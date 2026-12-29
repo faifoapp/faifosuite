@@ -45,7 +45,10 @@ test('project Gantt remains specialized and uses server-owned locale-safe issue 
   assert.match(html, /data-ui="board-page"[^>]*data-variant="operational"/)
   assert.doesNotMatch(html, /data-ui="board-page-context"|data-ui="breadcrumbs"/)
   assert.match(html, /data-ui="board-page-toolbar"/)
-  assert.match(html, /data-ui="gantt-row" href="\/admin\/flow\/issues\/issue%2Fa\?lang=en"/)
+  assert.match(
+    html,
+    /data-ui="gantt-row"(?: class="[^"]*")? href="\/admin\/flow\/issues\/issue%2Fa\?lang=en"/,
+  )
   assert.match(html, /201-201 \/ 201/)
   assert.doesNotMatch(withoutGlobalSearchDialog(html), /data-ui="record-workspace"|data-ui="modal-layer"/)
 })

@@ -110,33 +110,33 @@ export function createFlowBoardView(runtime, props, seed = {}) {
 
   const boardColumn = (column) => {
     const columnRows = rows().filter((row) => row.columnId === column.id)
-    return html`<section data-ui="flow-board-column" data-column=${column.id}
+    return html`<section data-ui="flow-board-column" class="ks-flow-board-column" data-column=${column.id}
       on:dragover=${(event) => event.preventDefault()}
       on:drop=${() => {
         const entry = rows().find((row) => row.id === dragId())
         if (entry) move(entry, column.id)
       }}>
-      <header data-ui="flow-board-heading">
+      <header data-ui="flow-board-heading" class="ks-flow-board-heading">
         <h2>${column.name}</h2>
         <span>${columnRows.length} / ${column.total ?? columnRows.length}</span>
       </header>
-      <div data-ui="flow-board-cards">
-        ${columnRows.length === 0 ? html`<p data-ui="flow-board-empty">${labels.empty}</p>` : ''}
+      <div data-ui="flow-board-cards" class="ks-flow-board-cards">
+        ${columnRows.length === 0 ? html`<p data-ui="flow-board-empty" class="ks-flow-board-empty">${labels.empty}</p>` : ''}
         ${each(
           columnRows,
           (entry) => entry.id,
-          (entry) => html`<article data-ui="flow-board-card" draggable="true"
+          (entry) => html`<article data-ui="flow-board-card" class="ks-flow-board-card" draggable="true"
           on:dragstart=${() => dragId.set(entry.id)} data-priority=${String(entry.priority ?? 'normal')} data-busy=${busy() === entry.id}>
           <h3><a href=${localized(`/admin/flow/issues/${entry.id}`, initial.locale)}>${entry.title}</a></h3>
-          <p data-ui="flow-board-figures">
+          <p data-ui="flow-board-figures" class="ks-flow-board-figures">
             <small>${entry.assigneeName ?? labels.unassigned}</small>
             ${entry.dueDate ? html`<small>${entry.dueDate}</small>` : ''}
           </p>
-          <form data-ui="flow-board-move" method="post" action=${localized(`/admin/flow/projects/${entry.projectId}/board/move`, initial.locale)}>
+          <form data-ui="flow-board-move" class="ks-flow-board-move" method="post" action=${localized(`/admin/flow/projects/${entry.projectId}/board/move`, initial.locale)}>
             <input type="hidden" name="id" value=${entry.id} autocomplete="off">
             <input type="hidden" name="expectedVersion" value=${String(entry.version)} autocomplete="off">
             <input type="hidden" name="idempotencyKey" value=${`board:${entry.id}:${entry.version}`} autocomplete="off">
-            <select data-ui="form-control" name="columnId" aria-label=${labels.move} on:change=${(event) => move(entry, event.target.value)} disabled=${busy() === entry.id}>
+            <select data-ui="form-control" class="ks-form-control" name="columnId" aria-label=${labels.move} on:change=${(event) => move(entry, event.target.value)} disabled=${busy() === entry.id}>
               ${each(
                 initial.columns,
                 (option) => option.id,
@@ -144,17 +144,17 @@ export function createFlowBoardView(runtime, props, seed = {}) {
                   html`<option value=${option.id} selected=${option.id === entry.columnId}>${option.name}</option>`,
               )}
             </select>
-            <button type="submit" data-ui="action" data-variant="tertiary" data-size="compact" title=${labels.move} disabled=${busy() === entry.id}>${busy() === entry.id ? labels.moving : labels.moveShort}</button>
+            <button type="submit" data-ui="action" class="fd-action" data-variant="tertiary" data-size="compact" title=${labels.move} disabled=${busy() === entry.id}>${busy() === entry.id ? labels.moving : labels.moveShort}</button>
           </form>
         </article>`,
         )}
       </div>
-      ${column.loadMoreHref ? html`<a data-ui="action" data-variant="secondary" data-size="compact" href=${localized(column.loadMoreHref, initial.locale)}>${labels.loadMore}</a>` : ''}
+      ${column.loadMoreHref ? html`<a data-ui="action" class="fd-action" data-variant="secondary" data-size="compact" href=${localized(column.loadMoreHref, initial.locale)}>${labels.loadMore}</a>` : ''}
     </section>`
   }
 
   return () => html`<section data-ui="flow-board" aria-live="polite">
-    ${error() ? html`<div data-ui="flow-board-error" role="alert">${error()}</div>` : ''}
-    <div data-ui="flow-board-columns">${each(initial.columns, (column) => column.id, boardColumn)}</div>
+    ${error() ? html`<div data-ui="flow-board-error" class="ks-flow-board-error" role="alert">${error()}</div>` : ''}
+    <div data-ui="flow-board-columns" class="ks-flow-board-columns">${each(initial.columns, (column) => column.id, boardColumn)}</div>
   </section>`
 }

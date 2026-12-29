@@ -33,7 +33,7 @@ export default defineModule({
     'record.related': { props: { caseId: 'id', lang: 'text' }, multiple: true },
   },
   fills: {
-    'partner_backend:record.salesActions': `<a data-ui="action" data-variant="secondary" href="/admin/crm/cases/new?kind=lead&amp;partnerId={{ partnerId }}&amp;lang={{ lang }}"><span data-ui="action-label">{{ 'crm_backend.action.createLead' | _ }}</span></a>`,
+    'partner_backend:record.salesActions': `<a data-ui="action" class="fd-action" data-variant="secondary" href="/admin/crm/cases/new?kind=lead&amp;partnerId={{ partnerId }}&amp;lang={{ lang }}"><span data-ui="action-label" class="fd-action-label">{{ 'crm_backend.action.createLead' | _ }}</span></a>`,
   },
   menus: {
     crm: { label: 'menu.app', icon: 'contact-round', sequence: 18 },

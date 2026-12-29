@@ -3,14 +3,14 @@
  * apart in an inset panel, radio cards three to a row, scrolling within a bounded height when there are many.
  * Plain rules: the design system's sit in cascade layers, so these win where they meet.
  */
-[data-ui="choice-picker"] {
+.ks-choice-picker {
   display: grid;
   gap: var(--faifo-space-3);
   min-width: 0;
 }
 
 /* The filter: one line of compact pills, lighter than the cards they filter. */
-[data-ui="choice-chips"] {
+.ks-choice-chips {
   display: flex;
   gap: var(--faifo-space-1-5);
   overflow-x: auto;
@@ -18,16 +18,16 @@
   scrollbar-width: thin;
 }
 
-[data-ui="choice-chip"],
-[data-ui="choice-card"] {
+.ks-choice-chip,
+.ks-choice-card {
   position: relative;
   color: var(--faifo-color-ink);
   cursor: pointer;
 }
 
 /* The radio stays in the form and the accessibility tree; the pill or card is its visible control. */
-[data-ui="choice-chip"] > input[type="radio"],
-[data-ui="choice-card"] > input[type="radio"] {
+.ks-choice-chip > input[type="radio"],
+.ks-choice-card > input[type="radio"] {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -36,13 +36,13 @@
   pointer-events: none;
 }
 
-[data-ui="choice-chip"]:has(input:focus-visible),
-[data-ui="choice-card"]:has(input:focus-visible) {
+.ks-choice-chip:has(input:focus-visible),
+.ks-choice-card:has(input:focus-visible) {
   outline: 2px solid var(--faifo-color-focus);
   outline-offset: 2px;
 }
 
-[data-ui="choice-chip"] {
+.ks-choice-chip {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -54,21 +54,21 @@
   color: var(--faifo-color-ink-secondary);
 }
 
-[data-ui="choice-chip"][data-monogram] {
+.ks-choice-chip[data-monogram] {
   padding-inline-start: var(--faifo-space-1);
 }
 
-[data-ui="choice-chip"]:hover {
+.ks-choice-chip:hover {
   background: var(--faifo-color-surface-hover);
 }
 
-[data-ui="choice-chip"]:has(input:checked) {
+.ks-choice-chip:has(input:checked) {
   border-color: var(--faifo-color-accent);
   background: var(--faifo-color-accent-soft);
   color: var(--faifo-color-ink);
 }
 
-[data-ui="monogram"] {
+.ks-monogram {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
@@ -82,13 +82,13 @@
   font-weight: 600;
 }
 
-[data-ui="choice-chip-label"] {
+.ks-choice-chip-label {
   font-size: var(--faifo-text-sm);
   font-weight: 500;
   white-space: nowrap;
 }
 
-[data-ui="choice-chip-meta"] {
+.ks-choice-chip-meta {
   color: var(--faifo-color-ink-muted);
   font-size: var(--faifo-text-xs);
   font-variant-numeric: tabular-nums;
@@ -96,7 +96,7 @@
 }
 
 /* The cards: their own inset panel, captioned with what the filter shows. */
-[data-ui="choice-panel"] {
+.ks-choice-panel {
   display: grid;
   gap: var(--faifo-space-2);
   padding: var(--faifo-space-3);
@@ -105,14 +105,14 @@
   background: var(--faifo-color-surface-subtle);
 }
 
-[data-ui="choice-caption"] {
+.ks-choice-caption {
   color: var(--faifo-color-ink-secondary);
   font-size: var(--faifo-text-xs);
   font-weight: 500;
 }
 
 /* About three rows show at once; more scroll inside the list, never the dialog. */
-[data-ui="choice-cards"] {
+.ks-choice-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--faifo-space-2);
@@ -122,7 +122,7 @@
   scrollbar-width: thin;
 }
 
-[data-ui="choice-card"] {
+.ks-choice-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
@@ -138,28 +138,28 @@
 }
 
 /* Across several parties, each card names its party first. */
-[data-ui="choice-card"][data-party] {
+.ks-choice-card[data-party] {
   grid-template-areas:
     "party figure"
     "label label"
     "meta meta";
 }
 
-[data-ui="choice-card"]:hover {
+.ks-choice-card:hover {
   border-color: var(--faifo-color-line-strong);
 }
 
-[data-ui="choice-card"]:has(input:checked) {
+.ks-choice-card:has(input:checked) {
   border-color: var(--faifo-color-accent);
   box-shadow: inset 0 0 0 1px var(--faifo-color-accent);
   background: var(--faifo-color-accent-soft);
 }
 
-[data-ui="choice-card"][hidden] {
+.ks-choice-card[hidden] {
   display: none;
 }
 
-[data-ui="choice-card-party"] {
+.ks-choice-card-party {
   grid-area: party;
   display: flex;
   align-items: center;
@@ -169,12 +169,12 @@
   font-size: var(--faifo-text-xs);
 }
 
-[data-ui="choice-card-party"] [data-ui="monogram"] {
+.ks-choice-card-party .ks-monogram {
   inline-size: 1.25rem;
   block-size: 1.25rem;
 }
 
-[data-ui="choice-card-figure"] {
+.ks-choice-card-figure {
   grid-area: figure;
   font-size: var(--faifo-text-sm);
   font-weight: 600;
@@ -182,33 +182,33 @@
   white-space: nowrap;
 }
 
-[data-ui="choice-card-label"],
-[data-ui="choice-card-meta"] {
+.ks-choice-card-label,
+.ks-choice-card-meta {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-[data-ui="choice-card-label"] {
+.ks-choice-card-label {
   grid-area: label;
   font-size: var(--faifo-text-sm);
   font-weight: 600;
 }
 
-[data-ui="choice-card-meta"] {
+.ks-choice-card-meta {
   grid-area: meta;
   color: var(--faifo-color-ink-muted);
   font-size: var(--faifo-text-xs);
 }
 
 @media (width < 48rem) {
-  [data-ui="choice-cards"] {
+  .ks-choice-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (width < 30rem) {
-  [data-ui="choice-cards"] {
+  .ks-choice-cards {
     grid-template-columns: minmax(0, 1fr);
   }
 }

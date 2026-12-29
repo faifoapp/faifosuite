@@ -162,7 +162,7 @@ export function createThemeLogo(ctx: StudioContext) {
                           ) : null
                         }
                         picker={
-                          <label data-ui="image-drop-picker">
+                          <label data-ui="image-drop-picker" class="fd-image-drop-picker">
                             <input
                               id="themes-logo-file"
                               name="logo-file"

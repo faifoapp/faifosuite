@@ -70,13 +70,13 @@ export type Tone = 'neutral' | 'info' | 'positive' | 'warning' | 'danger'
  * looking for anyway: the number, not a label beside it.
  */
 export const deadline = (o: { date: string; late?: boolean }): TemplateResult => (
-  <span data-ui="deadline" data-late={String(o.late === true)}>
+  <span data-ui="deadline" class="ks-deadline" data-late={String(o.late === true)}>
     {o.date}
   </span>
 )
 
 export const badge = (label: string, tone: Tone = 'neutral', value?: string): TemplateResult => (
-  <span data-ui="badge" data-tone={tone} data-value={value ?? ''}>
+  <span data-ui="badge" class="fd-badge" data-tone={tone} data-value={value ?? ''}>
     {label}
   </span>
 )
@@ -87,10 +87,15 @@ export const tag = (o: {
   removeHref?: string | null
   removeLabel?: string
 }): TemplateResult => (
-  <span data-ui="tag">
+  <span data-ui="tag" class="fd-tag">
     {o.label}
     {!!o.removeHref && (
-      <a data-ui="tag-remove" href={o.removeHref} aria-label={o.removeLabel ?? `Bỏ ${o.label}`}>
+      <a
+        data-ui="tag-remove"
+        class="fd-tag-remove"
+        href={o.removeHref}
+        aria-label={o.removeLabel ?? `Bỏ ${o.label}`}
+      >
         <Icon icon={iconX} size="small" />
       </a>
     )}
@@ -119,7 +124,7 @@ export const initials = (name: string): string => {
 }
 
 export const avatar = (name: string): TemplateResult => (
-  <span data-ui="avatar" title={name} aria-hidden="true">
+  <span data-ui="avatar" class="fd-avatar" title={name} aria-hidden="true">
     {initials(name)}
   </span>
 )
@@ -140,7 +145,12 @@ export const thumbnail = (options: {
   /** `row` for a list cell, `card` for the wider crop a kanban card carries. */
   size?: 'row' | 'card'
 }): TemplateResult => (
-  <span data-ui="thumbnail" data-size={options.size ?? 'row'} data-empty={String(!options.src)}>
+  <span
+    data-ui="thumbnail"
+    class="fd-thumbnail"
+    data-size={options.size ?? 'row'}
+    data-empty={String(!options.src)}
+  >
     {options.src ? (
       <img src={options.src} alt={options.alt ?? ''} loading="lazy" decoding="async" />
     ) : (
@@ -151,9 +161,11 @@ export const thumbnail = (options: {
 
 /** A name with its avatar — the shape a person's column takes in every list. */
 export const person = (name: string): TemplateResult => (
-  <span data-ui="person">
+  <span data-ui="person" class="fd-person">
     {avatar(name)}
-    <span data-ui="person-name">{name}</span>
+    <span data-ui="person-name" class="ks-person-name">
+      {name}
+    </span>
   </span>
 )
 
@@ -168,6 +180,7 @@ export const qrCode = (
   return (
     <svg
       data-ui="qr-code"
+      class="fd-qr-code"
       viewBox={`0 0 ${size} ${size}`}
       width={pixels}
       height={pixels}

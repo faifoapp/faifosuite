@@ -76,36 +76,44 @@ export const loginScreen = (
   const password = o.password !== false
   const brand = o.brand ?? plainBrand
   const heading = (
-    <div data-ui="login-heading">
-      <h1 data-ui="login-title">{_('user.login.title')}</h1>
-      <p data-ui="login-subtitle">{_('user.login.subtitle')}</p>
+    <div data-ui="login-heading" class="ks-login-heading">
+      <h1 data-ui="login-title" class="ks-login-title">
+        {_('user.login.title')}
+      </h1>
+      <p data-ui="login-subtitle" class="ks-login-subtitle">
+        {_('user.login.subtitle')}
+      </p>
     </div>
   )
   const errors = [
     o.failed === true && (
-      <p data-ui="login-error" role="alert">
+      <p data-ui="login-error" class="ks-login-error" role="alert">
         {_('user.login.failed')}
       </p>
     ),
     o.oauthFailed === true && (
-      <p data-ui="login-error" role="alert">
+      <p data-ui="login-error" class="ks-login-error" role="alert">
         {_('oauth.login.failed')}
       </p>
     ),
     o.unavailable === true && (
-      <p data-ui="login-error" role="alert">
+      <p data-ui="login-error" class="ks-login-error" role="alert">
         {_('oauth.login.providerUnavailable')}
       </p>
     ),
   ]
   const providers = (o.providers?.length ?? 0) > 0 && (
-    <div data-ui="login-providers">
-      {password && <span data-ui="login-divider">{_('oauth.login.or')}</span>}
+    <div data-ui="login-providers" class="ks-login-providers">
+      {password && (
+        <span data-ui="login-divider" class="ks-login-divider">
+          {_('oauth.login.or')}
+        </span>
+      )}
       {each(
         o.providers ?? [],
         (provider) => provider.code,
         (provider) => (
-          <a data-ui="login-provider" href={provider.href}>
+          <a data-ui="login-provider" class="ks-login-provider" href={provider.href}>
             {_('oauth.login.continueWith', { provider: provider.name })}
           </a>
         ),
@@ -113,32 +121,57 @@ export const loginScreen = (
     </div>
   )
   return (
-    <div data-ui="login">
-      <main data-ui="login-panel">
-        <picture data-ui="login-brand">
+    <div data-ui="login" class="ks-login">
+      <main data-ui="login-panel" class="ks-login-panel">
+        <picture data-ui="login-brand" class="ks-login-brand">
           <source srcset={brand.dark} media="(prefers-color-scheme: dark)" />
-          <img data-ui="login-logo" src={brand.light} alt={_('user.login.brand')} width="600" height="160" />
+          <img
+            data-ui="login-logo"
+            class="ks-login-logo"
+            src={brand.light}
+            alt={_('user.login.brand')}
+            width="600"
+            height="160"
+          />
         </picture>
         {password ? (
-          <form data-ui="login-form" method="post" action="/login">
+          <form data-ui="login-form" class="ks-login-form" method="post" action="/login">
             {heading}
             {errors}
-            <label data-ui="field">
-              <span data-ui="field-label">{_('user.login.login')}</span>
-              <input data-ui="field-input" name="login" autocomplete="off" autofocus required />
+            <label data-ui="field" class="fd-field">
+              <span data-ui="field-label" class="fd-field-label">
+                {_('user.login.login')}
+              </span>
+              <input
+                data-ui="field-input"
+                class="fd-field-input"
+                name="login"
+                autocomplete="off"
+                autofocus
+                required
+              />
             </label>
-            <label data-ui="field">
-              <span data-ui="field-label">{_('user.login.password')}</span>
-              <input data-ui="field-input" name="password" type="password" autocomplete="off" required />
+            <label data-ui="field" class="fd-field">
+              <span data-ui="field-label" class="fd-field-label">
+                {_('user.login.password')}
+              </span>
+              <input
+                data-ui="field-input"
+                class="fd-field-input"
+                name="password"
+                type="password"
+                autocomplete="off"
+                required
+              />
             </label>
             {o.next !== undefined && <input type="hidden" name="next" value={o.next} autocomplete="off" />}
-            <button data-ui="login-submit" type="submit">
+            <button data-ui="login-submit" class="ks-login-submit" type="submit">
               {_('user.login.submit')}
             </button>
             {providers}
           </form>
         ) : (
-          <div data-ui="login-form">
+          <div data-ui="login-form" class="ks-login-form">
             {heading}
             {errors}
             {providers}
@@ -147,12 +180,17 @@ export const loginScreen = (
         {/* Beside the card, not in it: picking a language is navigation away from
           this form, not a field of it. */}
         {(o.locales?.length ?? 0) > 1 && (
-          <p data-ui="login-locales">
+          <p data-ui="login-locales" class="ks-login-locales">
             {each(
               o.locales ?? [],
               (l) => l,
               (l) => (
-                <a data-ui="login-locale" data-active={String(l === o.locale)} href={`/login?lang=${l}`}>
+                <a
+                  data-ui="login-locale"
+                  class="ks-login-locale"
+                  data-active={String(l === o.locale)}
+                  href={`/login?lang=${l}`}
+                >
                   {l}
                 </a>
               ),
@@ -216,14 +254,16 @@ export const authHandoffScreen = (options: {
   approve: string
   hidden: Record<string, string>
 }): TemplateResult => (
-  <div data-faifo-design data-ui="login" data-presentation="grouped" data-density="compact">
-    <main data-ui="login-panel">
-      <section data-ui="login-form" aria-labelledby="native-handoff-title">
-        <div data-ui="login-heading">
-          <h1 id="native-handoff-title" data-ui="login-title">
+  <div data-faifo-design data-ui="login" class="ks-login" data-presentation="grouped" data-density="compact">
+    <main data-ui="login-panel" class="ks-login-panel">
+      <section data-ui="login-form" class="ks-login-form" aria-labelledby="native-handoff-title">
+        <div data-ui="login-heading" class="ks-login-heading">
+          <h1 id="native-handoff-title" data-ui="login-title" class="ks-login-title">
             {options.title}
           </h1>
-          <p data-ui="login-subtitle">{options.description}</p>
+          <p data-ui="login-subtitle" class="ks-login-subtitle">
+            {options.description}
+          </p>
         </div>
         {recordForm({
           action: options.action,

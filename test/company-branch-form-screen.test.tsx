@@ -36,7 +36,7 @@ test('branch detail uses full-route FormPage with external save and lifecycle ac
     ),
   )
 
-  assert.match(html, /data-ui="form-page" data-scope="branch-form-page"/)
+  assert.match(html, /data-ui="form-page"(?: class="[^"]*")? data-scope="branch-form-page"/)
   assert.match(html, /form="branch-record-form"/)
   assert.match(html, /name="action" value="save"/)
   assert.match(html, /name="id" value="branch\/a"/)
@@ -66,5 +66,5 @@ test('branch create preserves a rejected parent and stable command id', () => {
     html,
     /<option value="missing-parent" selected="true">[\s\S]*?missing-parent[\s\S]*?<\/option>/,
   )
-  assert.match(html, /data-ui="form-errors" role="alert"/)
+  assert.match(html, /data-ui="form-errors"(?: class="[^"]*")? role="alert"/)
 })

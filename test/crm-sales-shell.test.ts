@@ -104,18 +104,18 @@ test('crm sales shell: each screen serves its island, its help and its menu entr
     )
     assert.ok(page.includes(`&quot;screen&quot;:&quot;${screen}&quot;`), `${path} names ${screen}`)
     assert.ok(page.includes(`&quot;query&quot;:&quot;${query}&quot;`), `${path} carries ${query}`)
-    assert.match(page, /data-ui="help-drawer" id="crm-sales-help"/, path)
+    assert.match(page, /data-ui="help-drawer"(?: class="[^"]*")? id="crm-sales-help"/, path)
     // The application switcher offers help because this screen has some.
     assert.match(page, /Hướng dẫn màn hình/, path)
   }
   const css = readFileSync('packages/faifosuite/src/modules/backend/design/lists.css', 'utf8')
   // The rule that drops the pane's padding names the island's host and, inside it, an operational board.
-  const edgeToEdge = [...css.matchAll(/\[data-ui="content"\]:has\(([^{}]*)\)\s*\{\s*padding: 0;\s*\}/g)]
+  const edgeToEdge = [...css.matchAll(/\.ks-content:has\(([^{}]*)\)\s*\{\s*padding: 0;\s*\}/g)]
   const hosts = edgeToEdge.flatMap(([, selectors]) => [
     ...selectors!.matchAll(/> :is\(([^()]*\[data-ket-island\][^()]*)\)\s*> :is\(([^()]*)\)/g),
   ])
   assert.ok(
-    hosts.some(([, , pages]) => pages!.includes('[data-ui="board-page"][data-variant="operational"]')),
+    hosts.some(([, , pages]) => pages!.includes('.fd-board-page[data-variant="operational"]')),
     'an operational board inside an island runs to the edges of the pane',
   )
   // The record page lights up the list it belongs to.

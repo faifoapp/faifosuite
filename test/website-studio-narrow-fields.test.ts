@@ -22,7 +22,7 @@ test('narrow Builder panels stack fields but keep a checkbox beside its label', 
   const block = css.slice(start, css.indexOf('/* A select and its chevron', start))
   // Stacking a checkbox field put its label in a second, zero-width column under the box: the
   // template confirmation read "ôi đồng ý" with the box over the first letter.
-  const stacked = block.split('\n').filter((line) => line.trim().startsWith('[data-ui="field"]'))
+  const stacked = block.split('\n').filter((line) => /^\.fd-field(?![\w-])/u.test(line.trim()))
   assert.equal(stacked.length, 2)
   for (const line of stacked) assert.match(line, /:not\(\[data-kind="checkbox"\], \[data-kind="switch"\]\)/)
 })

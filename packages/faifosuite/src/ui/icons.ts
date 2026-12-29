@@ -23,7 +23,8 @@ export const hasIcon = (name: string): boolean =>
 export const icon = (name: string | null | undefined): Markup => {
   if (!name) return trustedMarkup('')
 
-  const start = '<svg xmlns="http://www.w3.org/2000/svg" data-ui="icon" aria-hidden="true"'
+  // faifo-migrate-ignore: the tag is finished below and names its class here
+  const start = '<svg xmlns="http://www.w3.org/2000/svg" data-ui="icon" class="fd-icon" aria-hidden="true"'
   if (Object.hasOwn(symbols, name)) {
     return trustedMarkup(`${start} viewBox="0 0 20 20" fill="currentColor">${symbols[name]![20]}</svg>`)
   }

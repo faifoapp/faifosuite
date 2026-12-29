@@ -90,7 +90,10 @@ const options: StockRouteDetailOptions = {
 test('stock route detail: uses RecordPage with compact state, summary and external route save', () => {
   const html = renderToString(stockRouteDetailScreen(translate, options, {}))
 
-  assert.match(html, /data-ui="record-page" data-scope="stock-route-page"[^>]*data-has-aside="false"/)
+  assert.match(
+    html,
+    /data-ui="record-page"(?: class="[^"]*")? data-scope="stock-route-page"[^>]*data-has-aside="false"/,
+  )
   assert.match(html, /data-ui="record-page-title"[^>]*>[\s\S]*?Giao hàng hai bước/)
   assert.match(html, /data-ui="record-page-meta"[\s\S]*?Thứ tự: 10/)
   assert.match(html, /data-ui="record-page-status"[\s\S]*?Đang hoạt động/)

@@ -3,32 +3,32 @@
 @layer faifo.app {
   /* Section and ModalSheet are public DS components. Their typography,
      spacing and responsive geometry must not be overridden here. */
-  [data-ui="surface"] {
+  .fd-surface {
     min-inline-size: 0;
     border: 1px solid var(--admin-divider-subtle);
     border-radius: var(--admin-radius);
     background: var(--admin-card);
     box-shadow: var(--admin-shadow-card);
   }
-  [data-ui="surface"][data-tone="subtle"] {
+  .fd-surface[data-tone="subtle"] {
     background: var(--admin-surface-subtle);
     box-shadow: none;
   }
-  [data-ui="surface"][data-padding="compact"] {
+  .fd-surface[data-padding="compact"] {
     padding: var(--admin-gap);
   }
-  [data-ui="surface"][data-padding="none"] {
+  .fd-surface[data-padding="none"] {
     padding: 0;
   }
 
   /* Durable record attachments. The upload stays compact, while long file
      names wrap inside the panel instead of widening the page. */
-  [data-ui="attachments"] {
+  .fd-attachments {
     display: grid;
     min-inline-size: 0;
     gap: var(--admin-gap);
   }
-  [data-ui="attachment-list"] {
+  .ks-attachment-list {
     display: grid;
     min-inline-size: 0;
     gap: 0;
@@ -40,7 +40,7 @@
     background: var(--admin-card);
     list-style: none;
   }
-  [data-ui="attachment-item"] {
+  .ks-attachment-item {
     display: flex;
     min-inline-size: 0;
     align-items: center;
@@ -48,10 +48,10 @@
     gap: var(--admin-gap);
     padding: var(--admin-gap-sm) var(--admin-gap);
   }
-  [data-ui="attachment-item"] + [data-ui="attachment-item"] {
+  .ks-attachment-item + .ks-attachment-item {
     border-block-start: 1px solid var(--admin-line);
   }
-  [data-ui="attachment-link"] {
+  .ks-attachment-link {
     min-inline-size: 0;
     overflow-wrap: anywhere;
     color: var(--admin-accent-text);
@@ -59,20 +59,20 @@
     font-weight: 600;
     text-decoration: none;
   }
-  [data-ui="attachment-meta"] {
+  .ks-attachment-meta {
     flex: 0 0 auto;
     color: var(--admin-ink-secondary);
     font-size: var(--admin-size-xs);
     white-space: nowrap;
   }
-  [data-ui="attachment-upload"] {
+  .ks-attachment-upload {
     display: flex;
     min-inline-size: 0;
     flex-wrap: wrap;
     align-items: end;
     gap: var(--admin-gap-sm);
   }
-  [data-ui="attachment-upload"] > label {
+  .ks-attachment-upload > label {
     display: grid;
     min-inline-size: min(18rem, 100%);
     flex: 1 1 18rem;
@@ -81,7 +81,7 @@
     font-size: var(--admin-size-sm);
     font-weight: 600;
   }
-  [data-ui="attachment-input"] {
+  .ks-attachment-input {
     inline-size: 100%;
     min-block-size: var(--admin-field-height);
     min-inline-size: 0;
@@ -89,7 +89,7 @@
     font: inherit;
   }
 
-  [data-ui="media"] {
+  .ks-media {
     display: grid;
     min-inline-size: 0;
     max-inline-size: 44rem;
@@ -97,7 +97,7 @@
     align-items: start;
     gap: var(--admin-gap);
   }
-  [data-ui="media-primary"] {
+  .ks-media-primary {
     display: block;
     inline-size: 100%;
     aspect-ratio: 1;
@@ -106,7 +106,7 @@
     object-fit: contain;
     background: var(--admin-surface-subtle);
   }
-  [data-ui="media-placeholder"] {
+  .ks-media-placeholder {
     display: grid;
     grid-column: 1 / -1;
     min-block-size: 10rem;
@@ -119,12 +119,12 @@
   }
   /* The legacy media widget's gallery only. The public MediaGallery (design system,
      record/media) owns its own grid, items and image ratio wherever it stands alone. */
-  [data-ui="media"] > [data-ui="media-gallery"] {
+  .ks-media > .fd-media-gallery {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(7rem, 100%), 1fr));
     gap: var(--admin-gap-sm);
   }
-  [data-ui="media"] [data-ui="media-item"] {
+  .ks-media .fd-media-item {
     display: grid;
     inline-size: 100%;
     gap: var(--admin-gap-xs);
@@ -133,39 +133,39 @@
     border-radius: var(--admin-radius);
     background: var(--admin-card);
   }
-  [data-ui="media"] [data-ui="media-item"][data-primary="true"] {
+  .ks-media .fd-media-item[data-primary="true"] {
     border-color: var(--admin-accent-line);
     box-shadow: 0 0 0 2px var(--admin-focus-ring);
   }
-  [data-ui="media"] [data-ui="media-item"] > img {
+  .ks-media .fd-media-item > img {
     display: block;
     inline-size: 100%;
     aspect-ratio: 1;
     border-radius: calc(var(--admin-radius) - var(--admin-gap-xs));
     object-fit: cover;
   }
-  [data-ui="media-item-actions"] {
+  .ks-media-item-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--admin-gap-xs);
   }
-  [data-ui="media-item-actions"] > form {
+  .ks-media-item-actions > form {
     display: inline-flex;
   }
-  [data-ui="media-actions"] {
+  .ks-media-actions {
     display: flex;
     grid-column: 1 / -1;
     flex-wrap: wrap;
     gap: var(--admin-gap-sm);
   }
-  [data-ui="media-upload"] {
+  .ks-media-upload {
     display: flex;
     flex-wrap: wrap;
     align-items: end;
     gap: var(--admin-gap-sm);
   }
-  [data-ui="media-file-label"] {
+  .ks-media-file-label {
     display: inline-flex;
     block-size: var(--admin-field-height);
     min-block-size: var(--admin-field-height);
@@ -181,11 +181,11 @@
     font-weight: 600;
     line-height: 1;
   }
-  [data-ui="media-file-label"]:focus-within {
+  .ks-media-file-label:focus-within {
     outline: 2px solid var(--admin-focus-border);
     outline-offset: 2px;
   }
-  [data-ui="media-file-input"] {
+  .ks-media-file-input {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -196,21 +196,21 @@
     overflow: hidden;
     white-space: nowrap;
   }
-  [data-ui="media-extension"] {
+  .ks-media-extension {
     min-inline-size: 0;
     grid-column: 1 / -1;
   }
 
-  [data-ui="media"] > :is([data-ui="loading"], [data-ui="error"]) {
+  .ks-media > :is(.fd-loading, .ks-error) {
     grid-column: 1 / -1;
   }
 
-  [data-ui="record-form"] {
+  .fd-record-form {
     display: grid;
     min-inline-size: 0;
     gap: var(--admin-gap);
   }
-  [data-ui="form-cluster"] {
+  .fd-form-cluster {
     display: flex;
     inline-size: 100%;
     min-inline-size: 0;
@@ -219,10 +219,10 @@
     justify-content: flex-end;
     gap: var(--admin-gap-sm);
   }
-  [data-ui="record-form"][data-layout="actions"] {
+  .fd-record-form[data-layout="actions"] {
     display: block;
   }
-  [data-ui="record-form"][data-layout="inline"] {
+  .fd-record-form[data-layout="inline"] {
     display: grid;
     min-inline-size: min(100%, 14rem);
     max-inline-size: 22rem;
@@ -231,24 +231,24 @@
     align-items: end;
     gap: var(--admin-gap-sm);
   }
-  [data-ui="record-form"][data-layout="inline"][data-has-fields="false"] {
+  .fd-record-form[data-layout="inline"][data-has-fields="false"] {
     display: inline-flex;
     min-inline-size: auto;
     max-inline-size: none;
     flex: 0 0 auto;
   }
-  [data-ui="record-form"][data-layout="inline"] > [data-ui="form-grid"] {
+  .fd-record-form[data-layout="inline"] > .fd-form-grid {
     display: block;
   }
-  [data-ui="record-form"][data-layout="inline"] > [data-ui="form-grid"]:empty {
+  .fd-record-form[data-layout="inline"] > .fd-form-grid:empty {
     display: none;
   }
-  [data-ui="record-form"][data-layout="inline"] > [data-ui="form-actions"] {
+  .fd-record-form[data-layout="inline"] > .fd-form-actions {
     grid-column: 2;
     align-self: end;
   }
   /* A picker's long value is cut short in its own column instead of widening the form. */
-  [data-ui="form-field"] {
+  .ks-form-field {
     display: grid;
     min-inline-size: 0;
     /* A picker holding a long name is cut short, not pushed past the edge of a phone. */
@@ -259,22 +259,22 @@
     gap: 0.125rem;
   }
   /* Peers in one row keep their controls level when only one of them has help below it. */
-  [data-ui="form-grid"] > [data-ui="form-field"] {
+  .fd-form-grid > .ks-form-field {
     align-content: start;
   }
-  [data-ui="form-field"][data-span="full"] {
+  .ks-form-field[data-span="full"] {
     grid-column: 1 / -1;
   }
-  [data-ui="form-label"] {
+  .ks-form-label {
     color: var(--admin-ink);
     font-size: var(--admin-size-sm);
     font-weight: 600;
   }
-  [data-ui="form-required"] {
+  .ks-form-required {
     color: var(--admin-danger);
     font-weight: 700;
   }
-  [data-ui="form-control"] {
+  .ks-form-control {
     inline-size: 100%;
     min-block-size: var(--admin-field-height);
     min-inline-size: 0;
@@ -290,73 +290,72 @@
       border-color var(--admin-motion-fast),
       box-shadow var(--admin-motion-fast);
   }
-  :is(input, select)[data-ui="form-control"]:not([type="checkbox"]) {
+  :is(input, select).ks-form-control:not([type="checkbox"]) {
     block-size: var(--admin-field-height);
   }
-  [data-ui="form-control"]:focus-visible {
+  .ks-form-control:focus-visible {
     border-color: var(--admin-focus-border);
     background: var(--admin-control-focus);
     box-shadow: 0 0 0 3px var(--admin-focus-ring);
     outline: none;
   }
-  [data-ui="form-control"]:hover:not(:focus-visible):not(:disabled) {
+  .ks-form-control:hover:not(:focus-visible):not(:disabled) {
     border-color: var(--admin-control-border-hover);
     background: var(--admin-control-hover);
   }
-  [data-ui="form-control"]:disabled {
+  .ks-form-control:disabled {
     border-color: var(--admin-line);
     background: light-dark(var(--admin-surface-subtle), var(--color-control-disabled));
     color: var(--admin-ink-disabled);
     cursor: not-allowed;
   }
-  [data-ui="form-field"][data-invalid="true"] [data-ui="form-control"] {
+  .ks-form-field[data-invalid="true"] .ks-form-control {
     border-color: var(--admin-danger);
   }
-  textarea[data-ui="form-control"] {
+  textarea.ks-form-control {
     min-block-size: 6.875rem;
     resize: vertical;
   }
   /* The browser draws the calendar and clock glyphs in its own colour, which on a
      dark canvas is a dark mark on a dark field. `color-scheme` on the root tells it
      which set to use; this makes the mark follow the ink like every other glyph. */
-  [data-ui="form-control"]::-webkit-calendar-picker-indicator {
+  .ks-form-control::-webkit-calendar-picker-indicator {
     opacity: 0.6;
     cursor: pointer;
     filter: invert(var(--admin-picker-invert, 0));
   }
-  [data-ui="form-control"]::-webkit-calendar-picker-indicator:hover {
+  .ks-form-control::-webkit-calendar-picker-indicator:hover {
     opacity: 1;
   }
 
-  input[type="checkbox"][data-ui="form-control"] {
+  input[type="checkbox"].ks-form-control {
     inline-size: 1rem;
     min-block-size: 1rem;
     padding: 0;
     accent-color: var(--admin-focus-border);
   }
-  [data-ui="form-field"][data-kind="checkbox"] {
+  .ks-form-field[data-kind="checkbox"] {
     grid-template-columns: 1rem minmax(0, 1fr);
     align-content: start;
     align-items: start;
     column-gap: var(--admin-gap-sm);
   }
-  [data-ui="form-field"][data-kind="checkbox"] [data-ui="form-control"] {
+  .ks-form-field[data-kind="checkbox"] .ks-form-control {
     grid-column: 1;
     grid-row: 1;
     margin-block-start: 0.0625rem;
   }
-  [data-ui="form-field"][data-kind="checkbox"]
-    :is([data-ui="form-label"], [data-ui="form-help"], [data-ui="form-error"]) {
+  .ks-form-field[data-kind="checkbox"] :is(.ks-form-label, .ks-form-help, .ks-form-error) {
     grid-column: 2;
   }
-  [data-ui="form-options"] {
+  .ks-form-options {
     display: flex;
     min-inline-size: 0;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--admin-gap);
   }
-  [data-ui="form-option"] {
+  .ks-form-option {
     display: inline-flex;
     align-items: center;
     gap: var(--admin-gap-xs);
@@ -365,34 +364,34 @@
     font-weight: 600;
     cursor: pointer;
   }
-  [data-ui="form-option-input"] {
+  .ks-form-option-input {
     inline-size: 1rem;
     block-size: 1rem;
     margin: 0;
     accent-color: var(--admin-focus-border);
   }
-  [data-ui="form-option-input"]:disabled {
+  .ks-form-option-input:disabled {
     opacity: 0.8;
     cursor: not-allowed;
   }
-  [data-ui="form-help"] {
+  .ks-form-help {
     color: var(--admin-ink-secondary);
     font-size: var(--admin-size-xs);
   }
-  [data-ui="form-error"] {
+  .ks-form-error {
     color: var(--admin-danger-strong);
     font-size: var(--admin-size-sm);
     font-weight: 600;
   }
 
-  [data-ui="date-picker"]:not([data-date-mode]) {
+  .fd-date-picker:not([data-date-mode]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
     gap: var(--admin-gap-sm);
     min-inline-size: 0;
   }
-  [data-ui="date-picker"]:not([data-date-mode]) fieldset {
+  .fd-date-picker:not([data-date-mode]) fieldset {
     display: grid;
     min-inline-size: 0;
     margin: 0;
@@ -400,45 +399,45 @@
     border: 0;
     gap: var(--admin-gap-sm);
   }
-  [data-ui="date-picker-label"] {
+  .ks-date-picker-label {
     padding: 0;
     color: var(--admin-ink);
     font-size: var(--admin-size-sm);
     font-weight: 700;
   }
-  [data-ui="date-picker-fields"] {
+  .ks-date-picker-fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(10rem, 1fr));
     gap: var(--admin-gap-sm);
   }
-  [data-ui="date-picker"]:not([data-date-mode])[data-range="false"] [data-ui="date-picker-fields"] {
+  .fd-date-picker:not([data-date-mode])[data-range="false"] .ks-date-picker-fields {
     grid-template-columns: minmax(10rem, 18rem);
   }
-  [data-ui="date-picker-field"] {
+  .ks-date-picker-field {
     display: grid;
     min-inline-size: 0;
     grid-template-columns: minmax(4.5rem, 6rem) minmax(0, 1fr);
     align-items: center;
     gap: 0.125rem var(--admin-gap-sm);
   }
-  [data-ui="date-picker-field-label"] {
+  .ks-date-picker-field-label {
     grid-column: 1;
     color: var(--admin-ink-secondary);
     font-size: var(--admin-size-xs);
     font-weight: 600;
   }
-  [data-ui="date-picker-required"] {
+  .ks-date-picker-required {
     color: var(--admin-danger);
     font-weight: 700;
   }
-  [data-ui="date-picker-control-wrap"] {
+  .ks-date-picker-control-wrap {
     position: relative;
     display: grid;
     align-items: center;
     min-inline-size: 0;
     grid-column: 2;
   }
-  [data-ui="date-picker-icon"] {
+  .ks-date-picker-icon {
     position: absolute;
     inset-inline-start: var(--admin-gap-sm);
     z-index: 1;
@@ -449,7 +448,7 @@
     color: var(--admin-ink-muted);
     pointer-events: none;
   }
-  [data-ui="date-picker-control"] {
+  .ks-date-picker-control {
     inline-size: 100%;
     block-size: var(--admin-field-height);
     min-block-size: var(--admin-field-height);
@@ -467,34 +466,34 @@
       border-color var(--admin-motion-fast),
       box-shadow var(--admin-motion-fast);
   }
-  [data-ui="date-picker-control"]:focus-visible {
+  .ks-date-picker-control:focus-visible {
     border-color: var(--admin-focus-border);
     box-shadow: 0 0 0 3px var(--admin-focus-ring);
     outline: none;
   }
-  [data-ui="date-picker-control"]:disabled {
+  .ks-date-picker-control:disabled {
     background: var(--admin-surface-subtle);
     color: var(--admin-ink-disabled);
     cursor: not-allowed;
   }
-  [data-ui="date-picker-field"][data-invalid="true"] [data-ui="date-picker-control"] {
+  .ks-date-picker-field[data-invalid="true"] .ks-date-picker-control {
     border-color: var(--admin-danger);
   }
-  [data-ui="date-picker-help"] {
+  .ks-date-picker-help {
     grid-column: 2;
     color: var(--admin-ink-secondary);
     font-size: var(--admin-size-xs);
   }
-  [data-ui="date-picker-error"] {
+  .ks-date-picker-error {
     grid-column: 2;
     color: var(--admin-danger-strong);
     font-size: var(--admin-size-sm);
     font-weight: 600;
   }
-  [data-ui="date-picker-actions"] {
+  .ks-date-picker-actions {
     padding-block-end: 0.0625rem;
   }
-  [data-ui="form-errors"] {
+  .fd-form-errors {
     margin: 0;
     padding: var(--admin-gap-sm) var(--admin-gap);
     border: 1px solid var(--admin-danger-line);
@@ -504,19 +503,19 @@
     color: var(--admin-status-fixed-ink);
     font-size: var(--admin-size-sm);
   }
-  [data-ui="form-actions"] {
+  .fd-form-actions {
     display: flex;
     justify-content: flex-end;
   }
 
   /* FormPage keeps Chatter as a true page rail. The island supplies behaviour;
      the page supplies its border, padding and one-third measure. */
-  [data-ui="form-page-aside"] > :is(ket-island, [data-ui="chatter"]),
-  [data-ui="form-page-aside"] > ket-island > [data-ui="chatter"] {
+  .fd-form-page-aside > :is(ket-island, .ks-chatter),
+  .fd-form-page-aside > ket-island > .ks-chatter {
     inline-size: 100%;
     max-inline-size: none;
   }
-  [data-ui="form-page-aside"] > ket-island > [data-ui="chatter"] {
+  .fd-form-page-aside > ket-island > .ks-chatter {
     padding: 0;
     border: 0;
     background: transparent;
@@ -524,90 +523,90 @@
   }
 
   @media (max-width: 47.9375rem) {
-    [data-ui="date-picker"]:not([data-date-mode]) {
+    .fd-date-picker:not([data-date-mode]) {
       grid-template-columns: minmax(0, 1fr);
       align-items: stretch;
     }
-    [data-ui="date-picker-fields"],
-    [data-ui="date-picker"]:not([data-date-mode])[data-range="false"] [data-ui="date-picker-fields"] {
+    .ks-date-picker-fields,
+    .fd-date-picker:not([data-date-mode])[data-range="false"] .ks-date-picker-fields {
       grid-template-columns: minmax(0, 1fr);
     }
-    [data-ui="date-picker-actions"],
-    [data-ui="date-picker-actions"] [data-ui="action-group"] {
+    .ks-date-picker-actions,
+    .ks-date-picker-actions .fd-action-group {
       inline-size: 100%;
     }
-    [data-ui="date-picker-actions"] [data-ui="action"] {
+    .ks-date-picker-actions .fd-action {
       flex: 1 1 8rem;
     }
-    [data-ui="media"] {
+    .ks-media {
       max-inline-size: none;
       grid-template-columns: minmax(0, 1fr);
     }
-    [data-ui="media"] > [data-ui="media-gallery"],
-    [data-ui="media-actions"],
-    [data-ui="media-extension"],
-    [data-ui="media"] > :is([data-ui="loading"], [data-ui="error"]) {
+    .ks-media > .fd-media-gallery,
+    .ks-media-actions,
+    .ks-media-extension,
+    .ks-media > :is(.fd-loading, .ks-error) {
       grid-column: 1;
     }
-    [data-ui="form-grid"] {
+    .fd-form-grid {
       grid-template-columns: minmax(0, 1fr);
     }
-    [data-ui="form-field"][data-span="full"] {
+    .ks-form-field[data-span="full"] {
       grid-column: auto;
     }
-    [data-ui="form-actions"],
-    [data-ui="form-actions"] [data-ui="action-group"] {
+    .fd-form-actions,
+    .fd-form-actions .fd-action-group {
       inline-size: 100%;
     }
-    [data-ui="form-actions"] [data-ui="action-group"] {
+    .fd-form-actions .fd-action-group {
       flex-wrap: wrap;
     }
-    [data-ui="form-actions"] [data-ui="action"] {
+    .fd-form-actions .fd-action {
       flex: 1 1 auto;
     }
-    [data-ui="form-cluster"] {
+    .fd-form-cluster {
       align-items: stretch;
     }
-    [data-ui="record-form"][data-layout="inline"] {
+    .fd-record-form[data-layout="inline"] {
       min-inline-size: 100%;
       max-inline-size: none;
       flex-basis: 100%;
     }
-    [data-ui="record-form"][data-layout="inline"][data-has-fields="false"] {
+    .fd-record-form[data-layout="inline"][data-has-fields="false"] {
       min-inline-size: 100%;
     }
-    [data-ui="relation-menu"] {
+    .fd-relation-menu {
       position: fixed;
       inset: auto var(--admin-gap-sm) var(--admin-gap-sm);
       max-block-size: min(28rem, calc(100dvh - var(--admin-gap-lg)));
     }
-    [data-ui="relation-options"] {
+    .fd-relation-options {
       max-block-size: min(18rem, 45dvh);
     }
-    [data-ui="relation-dialog-toolbar"],
-    [data-ui="relation-dialog-row"] {
+    .fd-relation-dialog-toolbar,
+    .fd-relation-dialog-row {
       grid-template-columns: minmax(0, 1fr);
     }
-    [data-ui="relation-dialog-toolbar"] {
+    .fd-relation-dialog-toolbar {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
     }
-    [data-ui="relation-dialog-row"] {
+    .fd-relation-dialog-row {
       align-items: stretch;
     }
-    [data-ui="relation-dialog-actions"] {
+    .fd-relation-dialog-actions {
       justify-content: flex-end;
     }
-    [data-ui="relation-dialog-actions"] [data-ui="action"] {
+    .fd-relation-dialog-actions .fd-action {
       flex: 0 0 auto;
     }
   }
 
   @media (max-width: 63.9375rem) {
-    [data-ui="form-page"] [data-ui="record-form"][data-layout="default"] > [data-ui="form-grid"] {
+    .fd-form-page .fd-record-form[data-layout="default"] > .fd-form-grid {
       grid-template-columns: minmax(0, 1fr);
     }
-    [data-ui="form-page"] [data-ui="form-field"][data-span="full"] {
+    .fd-form-page .ks-form-field[data-span="full"] {
       grid-column: auto;
     }
   }
@@ -615,34 +614,32 @@
 
 @layer faifo.app {
   /* A disclosure groups fields; it is not a label/control pair. */
-  [data-ui="record-form"][data-layout="default"]
-    > [data-ui="form-grid"]
-    > [data-ui="form-field"][data-kind="group"] {
+  .fd-record-form[data-layout="default"] > .fd-form-grid > .ks-form-field[data-kind="group"] {
     display: block;
     grid-column: 1 / -1;
     min-inline-size: 0;
   }
-  [data-ui="form-field"][data-kind="group"] > [data-ui="disclosure"] {
+  .ks-form-field[data-kind="group"] > .fd-disclosure {
     inline-size: 100%;
     min-inline-size: 0;
   }
 
   /* The image owns a column beside the form. Both remain in flow, so adding
      identity fields or wrapping image actions cannot cover an input. */
-  [data-ui="record-form-with-image"] {
+  .ks-record-form-with-image {
     --record-image-size: 6rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--record-image-size);
     gap: var(--space-4, 16px);
     align-items: start;
   }
-  [data-ui="record-form-with-image"] > [data-ui="record-image"] {
+  .ks-record-form-with-image > .ks-record-image {
     position: static;
   }
-  [data-ui="record-form-with-image"] > [data-ui="record-form"] {
+  .ks-record-form-with-image > .fd-record-form {
     min-inline-size: 0;
   }
-  [data-ui="record-image"] {
+  .ks-record-image {
     display: grid;
     justify-items: center;
     gap: var(--space-1, 4px);
@@ -650,10 +647,10 @@
   }
 
   @media (max-width: 47.9375rem) {
-    [data-ui="record-form-with-image"] > [data-ui="record-image"] {
+    .ks-record-form-with-image > .ks-record-image {
       margin-block-end: 0;
     }
-    [data-ui="record-form-with-image"] {
+    .ks-record-form-with-image {
       display: flex;
       flex-direction: column-reverse;
       align-items: stretch;
