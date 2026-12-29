@@ -33,14 +33,13 @@ for deployment selection and secure provisioning.
 
 ## Development and releases
 
-Source development happens in `ketviet/faifosuite/`. This repository receives
-committed public snapshots and owns their release gates and npm publication.
-`UPSTREAM.json` identifies the source commit and subtree of each snapshot.
-Product changes are made in the development source and exported again.
+FaifoSuite is developed in this repository, which also owns its release gates and
+npm publication. Changes land through pull requests into `integration`.
+`UPSTREAM.json` records where the first import came from.
 
 The branch flow is `integration` → `develop` → `master`. Integration has no
 full CI; promotion and release pull requests run the broad verification gate.
-[RELEASING.md](RELEASING.md) describes snapshot export, package checks,
+[RELEASING.md](RELEASING.md) describes package checks,
 credentials, versioning and retrying a partial publication.
 
 ## Build the public workspace

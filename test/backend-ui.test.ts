@@ -1493,21 +1493,29 @@ test('backend layout: canonical screen wrappers leave context to the shell and f
   assert.doesNotMatch(rich, /data-ui="record-page-context"|data-ui="breadcrumbs"/)
 
   const css = ADMIN_CSS
-  assert.match(css, /\[data-ui="record-page"\]:has\([\s\S]*?\[data-ui="record-workspace"\]/)
+  // The page header leaves a rich record from the header itself, not from the page (test/has-anchors).
+  assert.match(
+    css,
+    /\[data-ui="record-page"\]\s+> \[data-ui="record-page-header"\]:has\(\s*~ [\s\S]*?\[data-ui="record-workspace"\]\s*\)/,
+  )
 })
 
 test('record workspace: collaboration aligns with the sheet when the topbar collapses', () => {
   const css = ADMIN_CSS
   assert.match(css, /\[data-ui="record-aside"\][\s\S]*?inset-block-start: 0/)
-  // A filled topbar reaches the aside through its content sibling, so the
+  // app-main notes a filled topbar on itself and the aside reads the note, so the
   // aside's height drops by exactly the topbar and stays level with the sheet.
   assert.match(
     css,
-    /\[data-ket-slot="backend\.topbar"\]:has\(> \[data-ui="topbar"\] > \*\)\s+~ \[data-ui="content"\]\s+\[data-ui="record-aside"\] \{[^}]*?max-block-size: calc\(100dvh - var\(--admin-topbar-height\) - 2 \* var\(--admin-gap\)\)/,
+    /\[data-ui="app-main"\]:has\(> \[data-ket-slot="backend\.topbar"\] > \[data-ui="topbar"\] > \*\) \{\s+--ks-pane-under-topbar: true;/,
   )
-  // Non-subject :has() on app-main restyles the whole page on every change
-  // under the main area; the topbar anchor must not come back there.
-  assert.doesNotMatch(css, /\[data-ui="app-main"\]:has\(> \[data-ket-slot="backend\.topbar"\]/)
+  assert.match(
+    css,
+    /@container style\(--ks-pane-under-topbar: true\) \{[\s\S]*?max-block-size: calc\(100dvh - var\(--admin-topbar-height\) - 2 \* var\(--admin-gap\)\)/,
+  )
+  // A :has() on app-main in front of a selector for its content restyles the page
+  // on every change under the main area; only app-main itself may be styled.
+  assert.doesNotMatch(css, /\[data-ui="app-main"\]:has\([^{]*?\)\s*[>~+]?\s*\[data-ui="content"\]/)
 })
 
 test('record workspace: stacked collaboration keeps the same page gutter as the record body', () => {

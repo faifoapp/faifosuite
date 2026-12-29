@@ -9,8 +9,8 @@ has priority over other repository design guidance. Do not duplicate its rules h
 
 ## Source and release ownership
 
-- Product source is developed in `ketviet/faifosuite/` and exported as a committed snapshot.
-- This public repository records provenance in `UPSTREAM.json`; do not maintain independent product patches here.
+- Product source is developed in this repository; changes go through pull requests into `integration`.
+- `UPSTREAM.json` records the origin of the first import. Do not update it or export over this tree.
 - Use the branch and publishing flow in [RELEASING.md](RELEASING.md).
 - KetJS is an npm dependency, not source owned by this workspace.
 

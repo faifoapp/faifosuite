@@ -1,39 +1,22 @@
 # Releasing FaifoSuite
 
-FaifoSuite is developed in `ketviet/faifosuite/`. This public repository receives
-committed snapshots; its source is not an independent development branch.
-`UPSTREAM.json` records the source commit, public subtree hash and version.
+FaifoSuite is developed in this repository. `UPSTREAM.json` records the source
+commit, public subtree hash and version of the first import only.
 
-## Prepare in the development repository
+## Prepare a release
 
-1. Merge the product change into KetViet `integration`. Broad verification belongs
-   to its promotion into `develop`; local work uses focused producer and deployment
-   checks. Do not run unrelated deployments locally to prepare a snapshot.
-2. Prepare the version of `faifosuite`. It is stated in `tools/faifosuite/rename.mjs` (`VERSION`), and
-   the export writes it into the manifests, the lockfile and the scaffold.
-   Existing npm versions are immutable; changed source needs a new version.
+1. Merge the product change into `integration`. Broad verification belongs to its
+   promotion into `develop`; local work uses focused producer and deployment
+   checks. Do not run unrelated deployments locally.
+2. Set the version in the root manifest, the package manifests, the lockfile and
+   the scaffold. Existing npm versions are immutable; changed source needs a new
+   version.
 3. Run focused checks for the affected package and inspect the packed artifacts.
    Commit the source, release tooling and documentation together.
-4. From the KetViet checkout, preview the export into a clean public checkout:
-
-```sh
-# Run from: /path/to/ketviet
-node tools/faifosuite/export.mjs --ref <source-commit> --target /path/to/faifosuite
-node tools/faifosuite/export.mjs --ref <source-commit> --target /path/to/faifosuite --apply --stage
-```
-
-The exporter copies only committed files under `faifosuite/`, refuses private content
-and secrets, preserves Git metadata, removes obsolete tracked files and refuses
-a dirty target. Machine-local `.claude/` and `.codex/` configuration is excluded;
-the public address dataset's required attribution remains intact.
-`--stage` stages exactly the exported files and tracked removals, including existing
-upstream documentation assets that match ignore rules. Local dependencies and build
-outputs are not staged. It does not commit, push or publish. Review and commit the snapshot
-on a sync branch, then open a pull request into public `integration`.
 
 ## Promotion and release
 
-- `integration` receives reviewed snapshots and has no automatic full CI.
+- `integration` receives reviewed changes and has no automatic full CI.
 - Promote `integration` into `develop`; `verify.yml` owns the broad verification gate (HTTP and unit). Read the latest `browser.yml` run on the promoted commit too; it is not a gate.
 - Require the stable `verification gate` check on `develop` and `master`, plus
   `permission coverage` on `develop`. The gate rejects failed, cancelled or skipped
@@ -42,7 +25,7 @@ on a sync branch, then open a pull request into public `integration`.
   framework S3-provider tests and their MinIO fixture belong to the KetJS repository.
   The Suite storage benchmark's optional S3 endpoint is not part of this gate.
 - Create `release/<version>` from verified `develop`, then open a release PR into
-  `master`. Keep the coordinated version and source provenance in that PR.
+  `master`. Keep the coordinated version in that PR.
 - After the release gate passes and the PR is merged, create GitHub release
   `v<version>` at that exact `master` commit. The tag must match the root version.
 - `release.yml` checks that the tagged commit belongs to `master`, runs verification
@@ -51,8 +34,6 @@ on a sync branch, then open a pull request into public `integration`.
   live-Postgres contracts do not skip because the runner has no local database.
 
 The first release of `faifosuite` is `0.4.0`; preparing the version does not publish it.
-Source changes made while reviewing a snapshot must be fixed in KetViet and exported
-again. Do not maintain a second set of product patches in this repository.
 
 ## npm publishing setup
 
@@ -66,10 +47,10 @@ a GitHub-hosted runner and npm CLI 11.5.1 or newer; see the
 
 The `npm` environment permits the `master` branch and `v*` tags. A release is
 triggered only by publishing a GitHub release or dispatching an existing tag;
-pushing a snapshot does not publish packages.
+pushing commits does not publish packages.
 
 No credentials are stored in the source tree. Missing npm authorization prevents
-publication; it does not prevent preparing and checking the snapshot.
+publication; it does not prevent preparing and checking a release.
 
 ## Package checks
 

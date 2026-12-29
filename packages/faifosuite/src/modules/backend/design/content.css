@@ -34,7 +34,8 @@
      card carried a third line, which reads as a label folded into five words and
      an amount squeezed under the glyph. The figures are pinned to the text
      column instead, so a card is the same shape whatever it happens to carry. */
-  [data-ui="metric"]:has(> [data-ui="metric-icon"]) > :not([data-ui="metric-icon"]) {
+  [data-ui="metric"] > [data-ui="metric-icon"] ~ :not([data-ui="metric-icon"]),
+  [data-ui="metric"] > :not([data-ui="metric-icon"]):has(~ [data-ui="metric-icon"]) {
     grid-column: 2;
   }
   [data-ui="metric-icon"] {
@@ -113,7 +114,8 @@
       display: none;
     }
     [data-ui="metric"]:has(> [data-ui="metric-icon"]),
-    [data-ui="metric"]:has(> [data-ui="metric-icon"]) > :not([data-ui="metric-icon"]) {
+    [data-ui="metric"] > [data-ui="metric-icon"] ~ :not([data-ui="metric-icon"]),
+    [data-ui="metric"] > :not([data-ui="metric-icon"]):has(~ [data-ui="metric-icon"]) {
       grid-column: auto;
       grid-template-columns: 1fr;
     }
