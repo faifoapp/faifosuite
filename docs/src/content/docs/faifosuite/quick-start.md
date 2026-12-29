@@ -11,10 +11,10 @@ Suite modules use the same public KetJS and KetJS View package boundaries availa
 Clone the repository, switch to the development branch, and install the locked dependencies:
 
 ```bash
-# Run from: /path/to/ketjs
-git clone https://github.com/ketvietlab/ketjs.git
-cd ketjs
-git switch develop
+# Run from: /path/to/projects
+git clone https://github.com/faifoapp/faifosuite.git
+cd faifosuite
+git switch integration
 npm ci
 npm run build
 ```
@@ -22,7 +22,7 @@ npm run build
 Start the composed repository application with file watching:
 
 ```bash
-# Run from: /path/to/ketjs
+# Run from: /path/to/faifosuite
 npm run dev
 ```
 
@@ -33,7 +33,7 @@ packaged SQLite default is `.ket/faifosuite.db`.
 Run a focused test after the first build:
 
 ```bash
-# Run from: /path/to/ketjs
+# Run from: /path/to/faifosuite
 npm run test:one -- test/partner-e2e.test.ts
 ```
 
@@ -92,14 +92,15 @@ CRM leads and opportunities, warehouses, sales and purchase orders, and a few ex
 suite has something real to click through instead of every list being empty. Also idempotent — it seeds
 once and leaves the dataset alone on later starts.
 
-## Provisioning behavior under test
+## Provision an administrator
 
 `npm start` runs `faifosuite serve` and never creates `admin` / `admin`. To initialize a blank database
-with a strong credential, pipe the provisioning payload through standard input so the password does
-not appear in the process list:
+with a strong credential, run the `provision` script of a generated application (not of the monorepo)
+and pipe the payload through standard input, so the password does not appear in the process list.
+Run it before the first `npm run dev`, while the database is still empty:
 
 ```bash
-# Run from: /path/to/ketjs
+# Run from: /path/to/projects/my_suite
 npm run provision <<'JSON'
 {
   "companyName": "Example Company",
@@ -112,6 +113,8 @@ npm run provision <<'JSON'
 }
 JSON
 ```
+
+Then set `KET_SECRET` to one stable random value and run `npm start`.
 
 Provisioning succeeds only while both the company and user tables are empty. The normal password policy
 still applies; the short `admin` password is accepted only through the explicit local development

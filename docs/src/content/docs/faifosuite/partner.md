@@ -222,7 +222,7 @@ trình duyệt headless thật, cả tiếng Việt và tiếng Anh.
 
 ## Kiểm thử thay đổi liên quan
 
-Khi phát triển cụm này, chạy test đúng phần thay đổi theo `AGENT.md`:
+Khi phát triển cụm này, chạy test đúng phần thay đổi theo `AGENTS.md`:
 
 ```sh
 # Run from: /path/to/ketjs
