@@ -8,7 +8,7 @@ on:
   # Browser suites are not part of this gate while the product settles: they run
   # on a schedule in browser.yml (started by browser-schedule.yml).
   # Other pull requests into develop carry no CI: whoever changes a part runs
-  # that part's tests locally (AGENT.md), and `permission coverage` answers
+  # that part's tests locally (AGENTS.md), and `permission coverage` answers
   # from permission-coverage.yml.
   pull_request:
     branches: [develop, master]

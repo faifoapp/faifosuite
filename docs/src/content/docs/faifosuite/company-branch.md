@@ -322,7 +322,7 @@ xác nhận chỉ có một Company, một root Branch, một Company membership
 membership cho mỗi Branch. HTTP E2E đi qua login, cookie, permission, routes,
 context switch và live membership revocation.
 
-Theo `AGENT.md`, full suite không chạy cục bộ; CI chạy full suite khi PR target
+Theo `AGENTS.md`, full suite không chạy cục bộ; CI chạy full suite khi PR target
 `develop`. Benchmark PostgreSQL phải chạy ngay trước mỗi commit.
 
 ## Benchmark PostgreSQL

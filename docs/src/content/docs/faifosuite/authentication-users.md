@@ -398,7 +398,7 @@ actor, mã i18n và rollback toàn transaction. `test/user-provision-cli.test.ts
 kiểm tra stdin secret hygiene, exit code và tenant selection. Engine/session
 regressions nằm trong `engine-primitives.test.ts` và `session.test.ts`.
 
-Theo `AGENT.md`, local chỉ chạy test đúng phạm vi thay đổi. Full suite chạy trên CI
+Theo `AGENTS.md`, local chỉ chạy test đúng phạm vi thay đổi. Full suite chạy trên CI
 khi PR release target `master`.
 
 ## Benchmark PostgreSQL

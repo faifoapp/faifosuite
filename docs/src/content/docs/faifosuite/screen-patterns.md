@@ -128,7 +128,7 @@ same concern has the same name in every screen.
 ## Lead back
 
 The shell says where the reader is, so no FaifoSuite page draws a breadcrumb. This is the rule of
-`faifosuite/AGENT.md`, applied to each kind of screen:
+`AGENTS.md`, applied to each kind of screen:
 
 - Lists, dashboards, settings directories, boards, room plans, POS workspaces, KétChat and the softphone
   have a title and no way back.
