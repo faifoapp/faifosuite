@@ -3,8 +3,9 @@ title: Screen patterns
 description: The one standard for choosing a FaifoSuite screen's pattern, naming its files, reading, writing, caching and leading back from it.
 ---
 
-Start here when you add or change a screen. This page owns four rules: which pattern a screen uses,
-how its files are named, how it reads, writes and caches, and how it leads back. The other guides
+Start here when you add or change a screen. This page owns five rules: which pattern a screen uses,
+what its page frame and collections hold, how its files are named, how it reads, writes and caches, and
+how it leads back. The other guides
 explain one part in depth and do not restate these rules; where one disagrees, this page is right and
 the other needs fixing.
 
@@ -40,6 +41,22 @@ Paths in the tables are relative to these roots:
   state. It still follows the rules below for files, permissions, forms and company scope.
 - The POS modules here are for administration. The selling screen runs on the POS device through
   `/api/pos/v1`, and is not a FaifoSuite page.
+
+- `Framed` is deprecated and does not appear in production screen code.
+
+## Page frame and collections
+
+- A screen uses the FaifoSuite page boundary, so navigation and organisation context come from
+  `Frame`. The shell location band owns company context; an operational page renders no breadcrumb
+  and no page context band.
+- Every operational page renders one identity header. Disable the shell topbar when the page owns
+  that identity; never render a second page title.
+- Record context belongs in one aside, not repeated in the shell rail.
+- A table navigates through its rows, with one keyboard link per record and no row action buttons.
+  Selection is separate from navigation, and bulk commands are collection controls outside the table.
+- Collection controls sit in `ListChrome` above the body, including the result context and `pager`.
+  Do not add a pagination panel in `ListPage.footer`; prefer the visible record range with previous
+  and next.
 
 ### Choose the list engine
 
@@ -127,8 +144,8 @@ same concern has the same name in every screen.
 
 ## Lead back
 
-The shell says where the reader is, so no FaifoSuite page draws a breadcrumb. This is the rule of
-`AGENTS.md`, applied to each kind of screen:
+The shell says where the reader is, so no FaifoSuite page draws a breadcrumb. Applied to each kind of
+screen:
 
 - Lists, dashboards, settings directories, boards, room plans, POS workspaces, KétChat and the softphone
   have a title and no way back.
