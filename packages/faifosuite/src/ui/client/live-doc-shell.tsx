@@ -470,7 +470,10 @@ export function liveDocShell(o: {
       <div
         data-ui="flow-editor-content"
         id={o.containerId}
-        contenteditable={o.readOnly ? 'false' : 'true'}
+        // Locked until the mount has content to show: whatever is typed into an
+        // empty box is lost when the first render replaces it.
+        contenteditable="false"
+        aria-busy={o.readOnly ? undefined : 'true'}
         role="textbox"
         tabindex="0"
         aria-multiline="true"

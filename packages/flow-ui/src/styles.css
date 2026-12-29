@@ -5230,7 +5230,7 @@
   display: grid;
   align-content: start;
   gap: var(--faifo-space-2);
-  min-block-size: 10rem;
+  min-block-size: var(--flow-editor-min-block-size, 10rem);
   padding: var(--faifo-space-2) var(--faifo-space-4);
   outline: none;
   line-height: 1.6;

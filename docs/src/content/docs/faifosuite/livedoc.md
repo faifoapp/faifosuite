@@ -18,6 +18,25 @@ shell is pure; document transport or persistence remains with its owner.
 - `readOnly` makes the server-rendered textbox read-only and hides commands.
   The runtime never attaches floating interactions for a read-only editor.
 
+The writing area is at least `10rem` tall. An embedder that shows short text,
+such as a task description, sets `--flow-editor-min-block-size` on the editor or
+on any ancestor, for example `--flow-editor-min-block-size: 3rem`; do not override
+the `flow-editor-content` hook.
+
+## Loading
+
+The textbox is not editable until it shows the document: the server-rendered
+shell carries `contenteditable="false"` and, unless `readOnly`, `aria-busy="true"`.
+An embedded (`local`) editor unlocks at mount; a collaborative one unlocks after
+the first successful content read, so typing can neither be discarded by that
+read nor overwrite stored content. An embedder needs no lock of its own. If the
+editor had focus while locked, the caret lands at the end of the document. A read refused with 401 or 403 leaves the
+textbox locked and no longer busy.
+
+A later read, after a reconnect or stream rotation, merges into the Yjs document
+and does not lock the textbox: edits that are not yet acknowledged stay on screen
+and in the send queue.
+
 Public presentation hooks are `data-ui="flow-editor"` with `data-toolbar` and
 `data-surface`; the toolbar retains its existing `role="toolbar"` and accessible
 names. A kit embedding the editor supplies its semantic tokens through its

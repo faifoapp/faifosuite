@@ -1322,8 +1322,8 @@ export function createLiveDocView(props: LiveDocProps) {
         ready = true
         reconnectDelay = 500
         clearTimeout(reconnectTimer)
-        container?.setAttribute('contenteditable', String(!props.readOnly))
         if (initial) render(null)
+        unlock()
         connectLive(topic)
         if (!heartbeat) {
           void announce(0)
@@ -1341,6 +1341,8 @@ export function createLiveDocView(props: LiveDocProps) {
             source?.close()
             props.readOnly = true
             container?.setAttribute('contenteditable', 'false')
+            // Nothing more will be read, so the editor is not loading any longer.
+            container?.removeAttribute('aria-busy')
             container?.replaceChildren()
             toolbarElement()?.setAttribute('hidden', '')
             transport.dispose()
@@ -1371,6 +1373,22 @@ export function createLiveDocView(props: LiveDocProps) {
       resyncing = null
     })
     return resyncing
+  }
+
+  /** Opens the editor for typing, once what it shows is the document. */
+  function unlock() {
+    if (!container) return
+    const locked = container.getAttribute('aria-busy') === 'true'
+    container.setAttribute('contenteditable', String(!props.readOnly))
+    container.removeAttribute('aria-busy')
+    // Somebody who clicked into the locked box gets a caret, not a second click.
+    if (!locked || props.readOnly || document.activeElement !== container) return
+    const blocks = blocksOf()
+    const last = blocks[blocks.length - 1]
+    if (last)
+      restoreSelection(
+        caretAt({ index: blocks.length - 1, offset: plainLength(last.text.toDelta() as Delta) }),
+      )
   }
 
   function connectLive(topic: string) {
@@ -1428,6 +1446,8 @@ export function createLiveDocView(props: LiveDocProps) {
       })
       button.addEventListener('mousedown', (event) => event.preventDefault())
       button.addEventListener('click', () => {
+        // Before the first read there is no document to put a table into.
+        if (!ready) return
         restoreToolbarSelection()
         if (name === 'image') {
           if (!props.readOnly && !props.imageDisabled && props.local)
@@ -1685,9 +1705,14 @@ export function createLiveDocView(props: LiveDocProps) {
 
     if (props.local) {
       render(null)
+      unlock()
       return
     }
     window.addEventListener('online', onOnline)
+    if (!ready) {
+      el.setAttribute('contenteditable', 'false')
+      el.setAttribute('aria-busy', 'true')
+    }
     await resync()
   }
   const onPageHide = () => {

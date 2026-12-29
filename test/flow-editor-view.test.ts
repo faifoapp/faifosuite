@@ -284,3 +284,12 @@ test('flow editor: image editing controls stay out of readonly output and sizes 
   assert.match(edit, /aria-label="Kích thước ảnh \(%\)"/)
   assert.match(documentHtml([{ ...blocks[0], width: 1000 }], 'vi'), /width:100%/)
 })
+
+test('flow editor: the server shell is locked until mounted and its height is a token', () => {
+  const editable = renderToString(liveDocShell({ containerId: 'doc' }))
+  assert.match(editable, /contenteditable="false"/)
+  assert.match(editable, /aria-busy="true"/)
+  assert.doesNotMatch(renderToString(liveDocShell({ containerId: 'doc', readOnly: true })), /aria-busy/)
+  const css = readFileSync('packages/faifosuite/src/ui/client/live-doc.css', 'utf8')
+  assert.match(css, /min-block-size: var\(--flow-editor-min-block-size, 10rem\);/)
+})
