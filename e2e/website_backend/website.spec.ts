@@ -161,16 +161,27 @@ test('customer Channel API supports isolated browser and bearer sessions', async
   })
   expect(bearerMe.status()).toBe(200)
   expect((await bearerMe.json()).data.customer.email).toBe(email)
-  const genericTransport = await page.request.post('/_ket/fn/website.resolveSite', {
-    headers: { Authorization: `Bearer ${token.accessToken}` },
-    data: { host: '127.0.0.1' },
-  })
-  // 403, not 400: statusForError maps E_FN_NOT_PERMITTED deliberately, because a
-  // client and a monitor both need to tell a missing grant from a malformed body.
-  // The property under test is unchanged — a customer bearer token cannot reach
-  // the generic function transport.
-  expect(genericTransport.status()).toBe(403)
-  expect((await genericTransport.json()).code).toBe('E_FN_NOT_PERMITTED')
+  // A customer credential is not a staff session: on the generic function transport
+  // its holder is a stranger. Public functions such as website.resolveSite answer
+  // anyone, so the grant is proven on functions that need one, a read and a write,
+  // and on an internal function that only its trusted route may call.
+  const refused = [
+    { name: 'website.listSites', status: 403, code: 'E_FN_NOT_PERMITTED' },
+    { name: 'user.createUser', status: 403, code: 'E_FN_NOT_PERMITTED' },
+    { name: 'website.revokeAllCustomerSessions', status: 400, code: 'E_FUNCTION_INTERNAL' },
+  ]
+  const credentials: Record<string, string>[] = [
+    { Authorization: `Bearer ${token.accessToken}` },
+    // No header of its own: page.request still holds the customer's session cookie.
+    { Origin: origin },
+  ]
+  for (const headers of credentials) {
+    for (const { name, status, code } of refused) {
+      const response = await page.request.post(`/_ket/fn/${name}`, { headers, data: {} })
+      expect(response.status(), name).toBe(status)
+      expect((await response.json()).code, name).toBe(code)
+    }
+  }
 
   const refreshed = await page.request.post('/api/customer/v1/auth/token/refresh', {
     headers: { 'Idempotency-Key': 'customer-e2e-refresh-1' },
