@@ -6,11 +6,16 @@ name: browser
 # develop when their head moved, and its checks (`browser / …`, `playwright / …`) land on that
 # commit, where a promotion pull request shows them without being held by them. Start it by hand
 # on any branch to run the lane now. No job waits for another, so one run says all that is broken.
+# It also runs when this file changes on integration: GitHub lists a workflow, and lets one be
+# started, only after an event has named it, and `workflow_dispatch` alone never does.
 #
 # GitHub-hosted only: the suites find Chrome where the Ubuntu image installs it.
 
 on:
   workflow_dispatch:
+  push:
+    branches: [integration]
+    paths: [.github/workflows/browser.yml]
 
 concurrency:
   group: browser-${{ github.ref }}

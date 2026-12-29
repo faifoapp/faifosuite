@@ -8,8 +8,9 @@ name: browser schedule
 # every head, or start `browser.yml` on one branch.
 #
 # GitHub runs a schedule, and starts a workflow by hand, from the default branch's copy of these
-# files, so this takes effect once it reaches develop. A branch that does not have `browser.yml`
-# yet is skipped and said so.
+# files, so this takes effect once it reaches integration, the default branch. A branch that does
+# not have `browser.yml` yet is skipped and said so. GitHub must also have registered `browser.yml`
+# (it shows in `gh workflow list`), or asking for its runs answers 404 and this job fails.
 
 on:
   schedule:
