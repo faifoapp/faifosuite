@@ -32,6 +32,19 @@ const files = spawnSync(
   .filter((path) => path && !path.startsWith(BUILD_OUTPUT) && existsSync(path))
 
 const stylesheets = files.filter((path) => path.endsWith('.css'))
+// Some CSS is written in a `*style.ts` or `*styles.ts` module, in the packages and in the apps.
+const embeddedStylesheets = spawnSync(
+  'git',
+  ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', 'apps', ...ROOTS],
+  { encoding: 'utf8' },
+)
+  .stdout.split('\0')
+  .filter(
+    (path) =>
+      /(?:^|[/-])styles?\.(?:[cm]?[jt]s|[jt]sx)$|^apps\/.*\.css$/u.test(path) &&
+      !path.startsWith(BUILD_OUTPUT) &&
+      existsSync(path),
+  )
 const sources = files.filter((path) => /(?<!\.d)\.(?:[cm]?[jt]sx?)$/u.test(path))
 
 const withoutComments = (css: string): string => css.replace(/\/\*[\s\S]*?\*\//gu, ' ')
@@ -82,8 +95,22 @@ const missingClasses = (source: string): string[] => {
   return missing
 }
 
+/** Where a stylesheet selects by `data-ui`, as `line text`. */
+const dataUiSelectors = (source: string): string[] => {
+  // `:not([data-ui])` stays: it styles a plain control that no component owns. Newlines are kept, so
+  // that the line numbers are those of the file.
+  const css = source
+    .replace(/\/\*[\s\S]*?\*\//gu, (comment) => comment.replace(/[^\n]/gu, ' '))
+    .replace(/:not\(\s*\[\s*data-ui\s*\]\s*\)/gu, '')
+  return [...css.matchAll(/\[\s*data-ui/gu)].map((match) => {
+    const line = css.slice(0, match.index).split('\n').length
+    return `${line} ${source.split('\n')[line - 1]!.trim()}`
+  })
+}
+
 test('the sources are found', () => {
   assert.ok(sources.length > 100 && stylesheets.length > 10)
+  assert.ok(embeddedStylesheets.includes('apps/design-system/demo-styles.ts'))
 })
 
 test('the scanner finds a hook written without its class', () => {
@@ -111,13 +138,16 @@ test('every design-system hook is written with its class', () => {
   assert.equal(result.status, 0, `${result.stdout}${result.stderr}`.slice(-6000))
 })
 
+test('the scanner finds a selector by data-ui, spaced or not', () => {
+  assert.equal(dataUiSelectors('[data-ui="x"] {}').length, 1)
+  assert.equal(dataUiSelectors('[ data-ui="x"] {}').length, 1)
+  assert.equal(dataUiSelectors('.a [\n  data-ui ] {}').length, 1)
+  assert.equal(dataUiSelectors('input:not( [ data-ui ] ) {} /* [data-ui] */').length, 0)
+})
+
 test('no stylesheet selects an element by data-ui', () => {
-  // `:not([data-ui])` stays: it styles a plain control that no component owns.
-  const offenders = stylesheets.flatMap((file) =>
-    withoutComments(readFileSync(file, 'utf8'))
-      .replaceAll(':not([data-ui])', '')
-      .split('\n')
-      .flatMap((line, index) => (line.includes('[data-ui') ? [`${file}:${index + 1} ${line.trim()}`] : [])),
+  const offenders = [...new Set([...stylesheets, ...embeddedStylesheets])].flatMap((file) =>
+    dataUiSelectors(readFileSync(file, 'utf8')).map((at) => `${file}:${at}`),
   )
   assert.deepEqual(offenders, [])
 })
